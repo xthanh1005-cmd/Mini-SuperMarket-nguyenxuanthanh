@@ -1,17 +1,22 @@
+
+using System;
+using System.Windows.Forms;
+
 namespace MiniSupermarket.WinForms
 {
     internal static class Program
     {
         /// <summary>
-        ///  The main entry point for the application.
+        /// The main entry point for the application.
         /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
+            // Khởi tạo cấu hình ứng dụng
             ApplicationConfiguration.Initialize();
-            Application.Run(new FormCustomerManagement());
+
+            // Mở màn hình đăng nhập đầu tiên
+            Application.Run(new FormLogin());
         }
     }
 }
