@@ -1,102 +1,241 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MiniSupermarket.API.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MiniSupermarket.API.Controllers
 {
-    [Route("api/[controller]")] // Định tuyến cơ sở: /api/categories
+    [Route("api/[controller]")]
     [ApiController]
+    [Authorize] // Tất cả API yêu cầu JWT Token hợp lệ
     public class CategoriesController : ControllerBase
     {
-
-        // Dữ liệu mẫu lưu tạm trên bộ nhớ RAM (In-Memory) phục vụ kiểm thử khi chưa có Database
-        private static readonly List<Category> _categories = new() {
-            new Category { CategoryId = 1, CategoryName = "Bánh kẹo & Đồ ăn vặt", Description = "Snack, bánh quy, kẹo dẻo" },
-            new Category { CategoryId = 2, CategoryName = "Nước giải khát & Trà", Description = "Nước ngọt, nước khoáng, trà" },
-            new Category { CategoryId = 3, CategoryName = "Sữa & Sản phẩm từ sữa", Description = "Sữa tươi, sữa chua, phô mai" },
-            new Category { CategoryId = 4, CategoryName = "Mì gói & Thực phẩm ăn liền", Description = "Mì ăn liền, phở khô, cháo gói" },
-            new Category { CategoryId = 5, CategoryName = "Gia vị & Dầu ăn", Description = "Nước mắm, hạt nêm, dầu thực vật" }
+        // Dữ liệu mẫu lưu tạm trên bộ nhớ RAM (In-Memory)
+        private static readonly List<Category> _categories = new()
+        {
+            new Category
+            {
+                CategoryId = 1,
+                CategoryName = "Bánh kẹo & Đồ ăn vặt",
+                Description = "Snack, bánh quy, kẹo dẻo"
+            },
+            new Category
+            {
+                CategoryId = 2,
+                CategoryName = "Nước giải khát & Trà",
+                Description = "Nước ngọt, nước khoáng, trà"
+            },
+            new Category
+            {
+                CategoryId = 3,
+                CategoryName = "Sữa & Sản phẩm từ sữa",
+                Description = "Sữa tươi, sữa chua, phô mai"
+            },
+            new Category
+            {
+                CategoryId = 4,
+                CategoryName = "Mì gói & Thực phẩm ăn liền",
+                Description = "Mì ăn liền, phở khô, cháo gói"
+            },
+            new Category
+            {
+                CategoryId = 5,
+                CategoryName = "Gia vị & Dầu ăn",
+                Description = "Nước mắm, hạt nêm, dầu thực vật"
+            }
         };
 
-        // 1. READ: Lấy toàn bộ danh sách nhóm hàng (GET /api/categories)
+        // ==========================================
+        // 1. READ: LẤY TOÀN BỘ DANH SÁCH NHÓM HÀNG
+        // GET /api/categories
+        // Admin và Cashier đều được phép
+        // ==========================================
         [HttpGet]
         public IActionResult GetAll()
         {
-            // Trả về mã 200 OK kèm theo danh sách JSON
             return Ok(_categories);
         }
 
-        // 2. READ: Lấy chi tiết một nhóm hàng theo ID (GET /api/categories/{id})
+        // ==========================================
+        // 2. READ: LẤY CHI TIẾT NHÓM HÀNG THEO ID
+        // GET /api/categories/{id}
+        // Admin và Cashier đều được phép
+        // ==========================================
         [HttpGet("{id}")]
         public IActionResult GetById(int id)
         {
-            var cat = _categories.FirstOrDefault(c => c.CategoryId == id);
+            var cat = _categories.FirstOrDefault(
+                c => c.CategoryId == id
+            );
+
             if (cat == null)
             {
-                // Trả về mã lỗi 404 nếu không tìm thấy ID tương ứng
-                return NotFound(new { message = "Không tìm thấy nhóm hàng!" });
+                return NotFound(new
+                {
+                    message = "Không tìm thấy nhóm hàng!"
+                });
             }
+
             return Ok(cat);
         }
 
-        // 3. SEARCH: Tìm kiếm nhóm hàng theo từ khóa qua Query String (GET /api/categories/search?keyword=...)
+        // ==========================================
+        // 3. SEARCH: TÌM KIẾM NHÓM HÀNG
+        // GET /api/categories/search?keyword=...
+        // Admin và Cashier đều được phép
+        // ==========================================
         [HttpGet("search")]
         public IActionResult Search([FromQuery] string keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))
             {
-                return BadRequest(new { message = "Vui lòng nhập từ khóa!" });
+                return BadRequest(new
+                {
+                    message = "Vui lòng nhập từ khóa!"
+                });
             }
-            // Lọc danh sách theo tên chứa từ khóa (không phân biệt chữ hoa/thường)
+
             var result = _categories
-                .Where(c => c.CategoryName.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+                .Where(c => c.CategoryName.Contains(
+                    keyword,
+                    StringComparison.OrdinalIgnoreCase
+                ))
                 .ToList();
+
             return Ok(result);
         }
 
-        // 4. CREATE: Thêm mới nhóm hàng (POST /api/categories)
+        // ==========================================
+        // 4. CREATE: THÊM MỚI NHÓM HÀNG
+        // POST /api/categories
+        // ADMIN VÀ CASHIER ĐƯỢC PHÉP
+        // ==========================================
         [HttpPost]
+        [Authorize(Roles = "Admin,Cashier")]
         public IActionResult Create([FromBody] Category newCat)
         {
-            if (string.IsNullOrWhiteSpace(newCat.CategoryName))
+            if (newCat == null ||
+                string.IsNullOrWhiteSpace(newCat.CategoryName))
             {
-                return BadRequest(new { message = "Tên không được trống!" });
+                return BadRequest(new
+                {
+                    message = "Tên không được trống!"
+                });
             }
+
+            newCat.CategoryName = newCat.CategoryName.Trim();
+            newCat.Description = newCat.Description?.Trim();
+
             // Tự động tăng ID tiếp theo
-            newCat.CategoryId = _categories.Count > 0 ? _categories.Max(c => c.CategoryId) + 1 : 1;
+            newCat.CategoryId = _categories.Count > 0
+                ? _categories.Max(c => c.CategoryId) + 1
+                : 1;
+
             _categories.Add(newCat);
 
-            // Trả về mã 201 Created kèm đường dẫn dẫn tới bản ghi mới tạo
-            return CreatedAtAction(nameof(GetById), new { id = newCat.CategoryId }, newCat);
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = newCat.CategoryId },
+                newCat
+            );
         }
 
-        // 5. UPDATE: Cập nhật thông tin nhóm hàng (PUT /api/categories/{id})
+        // ==========================================
+        // 5. UPDATE: CẬP NHẬT NHÓM HÀNG
+        // PUT /api/categories/{id}
+        // ADMIN VÀ CASHIER ĐƯỢC PHÉP
+        // ==========================================
         [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Category updateCat)
+        [Authorize(Roles = "Admin,Cashier")]
+        public IActionResult Update(
+            int id,
+            [FromBody] Category updateCat)
         {
-            var cat = _categories.FirstOrDefault(c => c.CategoryId == id);
+            var cat = _categories.FirstOrDefault(
+                c => c.CategoryId == id
+            );
+
             if (cat == null)
             {
-                return NotFound(new { message = "Không tìm thấy nhóm hàng cần sửa!" });
+                return NotFound(new
+                {
+                    message = "Không tìm thấy nhóm hàng cần sửa!"
+                });
             }
-            // Cập nhật giá trị mới
-            cat.CategoryName = updateCat.CategoryName;
-            cat.Description = updateCat.Description;
 
-            // Trả về mã 204 NoContent biểu thị cập nhật thành công nhưng không cần trả về dữ liệu mới
+            if (updateCat == null ||
+                string.IsNullOrWhiteSpace(updateCat.CategoryName))
+            {
+                return BadRequest(new
+                {
+                    message = "Tên không được trống!"
+                });
+            }
+
+            // Cập nhật giá trị mới
+            cat.CategoryName = updateCat.CategoryName.Trim();
+            cat.Description = updateCat.Description?.Trim();
+
             return NoContent();
         }
 
-        // 6. DELETE: Xóa nhóm hàng theo ID (DELETE /api/categories/{id})
+        // ==========================================
+        // 6. DELETE: XÓA NHÓM HÀNG
+        // DELETE /api/categories/{id}
+        // CHỈ ADMIN ĐƯỢC PHÉP
+        // ==========================================
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
-            var cat = _categories.FirstOrDefault(c => c.CategoryId == id);
+            var cat = _categories.FirstOrDefault(
+                c => c.CategoryId == id
+            );
+
             if (cat == null)
             {
-                return NotFound(new { message = "Không tìm thấy nhóm hàng cần xóa!" });
+                return NotFound(new
+                {
+                    message = "Không tìm thấy nhóm hàng cần xóa!"
+                });
             }
+
             _categories.Remove(cat);
+
             return NoContent();
+        }
+
+        // ==========================================
+        // 7. ADMIN DASHBOARD
+        // GET /api/categories/admin-dashboard
+        // CHỈ ADMIN ĐƯỢC PHÉP
+        // ==========================================
+        [HttpGet("admin-dashboard")]
+        [Authorize(Roles = "Admin")]
+        public IActionResult GetAdminDashboard()
+        {
+            return Ok(new
+            {
+                message = "Chào mừng Admin! Bạn có toàn quyền quản trị hệ thống siêu thị mini."
+            });
+        }
+
+        // ==========================================
+        // 8. STAFF POS
+        // GET /api/categories/staff-pos
+        // ADMIN VÀ CASHIER ĐƯỢC PHÉP
+        // ==========================================
+        [HttpGet("staff-pos")]
+        [Authorize(Roles = "Admin,Cashier")]
+        public IActionResult GetStaffPos()
+        {
+            return Ok(new
+            {
+                message = "Màn hình POS Thu ngân sẵn sàng phục vụ bán hàng."
+            });
         }
     }
 }

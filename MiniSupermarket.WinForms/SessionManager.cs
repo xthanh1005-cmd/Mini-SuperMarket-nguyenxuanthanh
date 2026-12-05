@@ -1,0 +1,140 @@
+﻿
+using System;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+namespace MiniSupermarket.WinForms
+{
+    // Lớp tĩnh lưu trữ phiên làm việc (Token & Vai trò)
+    // Dùng chung cho toàn bộ các Form
+    public static class SessionManager
+    {
+        // Lưu trữ JWT Token sau khi đăng nhập thành công
+        public static string JwtToken { get; set; } = string.Empty;
+
+        // Lưu trữ vai trò người dùng (Admin / Cashier)
+        public static string CurrentRole { get; set; } = string.Empty;
+
+        // Kiểm tra trạng thái đăng nhập
+        public static bool IsLoggedIn =>
+            !string.IsNullOrWhiteSpace(JwtToken);
+
+        // Xóa thông tin phiên làm việc khi đăng xuất
+        public static void Logout()
+        {
+            JwtToken = string.Empty;
+            CurrentRole = string.Empty;
+        }
+    }
+
+    // Lớp dịch vụ hỗ trợ gọi API đăng nhập và lấy dữ liệu
+    public static class ApiClientService
+    {
+        // Khởi tạo HttpClient dùng chung
+        private static readonly HttpClient _client = new HttpClient
+        {
+            BaseAddress = new Uri("https://localhost:7128/api/")
+        };
+
+        // Hàm gọi API đăng nhập và lấy Token
+        public static async Task<bool> LoginAsync(
+            string username,
+            string password)
+        {
+            try
+            {
+                var loginObj = new
+                {
+                    Username = username,
+                    Password = password
+                };
+
+                var response = await _client.PostAsJsonAsync(
+                    "auth/login",
+                    loginObj
+                );
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    return false;
+                }
+
+                var jsonString = await response.Content.ReadAsStringAsync();
+
+                using var doc = JsonDocument.Parse(jsonString);
+
+                // Lưu JWT Token
+                SessionManager.JwtToken =
+                    doc.RootElement.GetProperty("token").GetString()
+                    ?? string.Empty;
+
+                // Lưu Role
+                SessionManager.CurrentRole =
+                    doc.RootElement.GetProperty("role").GetString()
+                    ?? string.Empty;
+
+                return SessionManager.IsLoggedIn;
+            }
+            catch (Exception)
+            {
+                SessionManager.Logout();
+                throw;
+            }
+        }
+
+        // Hàm gọi API GET có đính kèm Bearer Token
+        public static async Task<string> GetDataWithTokenAsync(
+            string endpoint)
+        {
+            if (!SessionManager.IsLoggedIn)
+            {
+                throw new Exception(
+                    "Bạn chưa đăng nhập hoặc chưa có Token!"
+                );
+            }
+
+            // Tạo request và gắn Bearer Token
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                endpoint
+            );
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue(
+                    "Bearer",
+                    SessionManager.JwtToken
+                );
+
+            var response = await _client.SendAsync(request);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return await response.Content.ReadAsStringAsync();
+            }
+
+            if (response.StatusCode == HttpStatusCode.Unauthorized)
+            {
+                SessionManager.Logout();
+
+                throw new Exception(
+                    "Phiên làm việc hết hạn hoặc chưa đăng nhập!"
+                );
+            }
+
+            if (response.StatusCode == HttpStatusCode.Forbidden)
+            {
+                throw new Exception(
+                    "Bạn không có quyền truy cập chức năng này!"
+                );
+            }
+
+            throw new Exception(
+                $"Lỗi khi gọi dữ liệu từ Server. HTTP {(int)response.StatusCode}"
+            );
+        }
+    }
+}
