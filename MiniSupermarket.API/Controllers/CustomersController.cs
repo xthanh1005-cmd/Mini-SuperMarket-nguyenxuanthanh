@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
@@ -140,8 +141,9 @@ namespace MiniSupermarket.API.Controllers
             return NoContent();
         }
 
-        // 6. DELETE: Xóa khách hàng khỏi SQL Server (DELETE /api/customers/{id})
+        // 6. DELETE: Xóa khách hàng khỏi SQL Server (DELETE /api/customers/{id}) - Chỉ Admin
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var customer = await _context.Customers.FindAsync(id);
@@ -156,6 +158,31 @@ namespace MiniSupermarket.API.Controllers
             _context.Customers.Remove(customer);
             await _context.SaveChangesAsync();
             return NoContent();
+        }
+
+        private static string? ValidateCustomer(Customer customer)
+        {
+            if (string.IsNullOrWhiteSpace(customer.CustomerName))
+            {
+                return "Tên khách hàng không được để trống!";
+            }
+
+            if (string.IsNullOrWhiteSpace(customer.PhoneNumber))
+            {
+                return "Số điện thoại không được để trống!";
+            }
+
+            if (!Regex.IsMatch(customer.PhoneNumber, @"^0\d{9,10}$"))
+            {
+                return "Số điện thoại không hợp lệ (phải bắt đầu bằng 0 và gồm 10-11 chữ số)!";
+            }
+
+            if (customer.RewardPoints < 0)
+            {
+                return "Điểm tích lũy không được nhỏ hơn 0!";
+            }
+
+            return null;
         }
     }
 }

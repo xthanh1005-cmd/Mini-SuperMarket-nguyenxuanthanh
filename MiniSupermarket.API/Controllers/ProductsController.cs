@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
@@ -148,8 +149,9 @@ namespace MiniSupermarket.API.Controllers
             return NoContent();
         }
 
-        // 7. DELETE: Xóa sản phẩm khỏi SQL Server (DELETE /api/products/{id})
+        // 7. DELETE: Xóa sản phẩm khỏi SQL Server (DELETE /api/products/{id}) - Chỉ Admin
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var product = await _context.Products.FindAsync(id);

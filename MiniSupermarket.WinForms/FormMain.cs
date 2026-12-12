@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -7,23 +6,22 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormMain : Form
     {
-        private Panel pnlSidebar;
-        private Panel pnlHeader;
-        private Panel pnlContent;
-        private Label lblWelcome;
-        private Button btnCustomers;
-        private Button btnCategories;
-        private Button btnLogout;
+        private Panel pnlSidebar = null!;
+        private Panel pnlHeader = null!;
+        private Panel pnlContent = null!;
+        private Label lblWelcome = null!;
+        private Button btnCategories = null!;
+        private Button btnProducts = null!;
+        private Button btnCustomers = null!;
+        private Button btnLogout = null!;
 
-        private Form currentChildForm;
+        private Form? currentChildForm;
 
         public FormMain()
         {
             InitializeComponent();
             InitializeMainForm();
-
-            // Mở trang khách hàng mặc định
-            OpenChildForm(new FormCustomerManagement());
+            UpdateAuthState();
         }
 
         private void InitializeMainForm()
@@ -62,32 +60,38 @@ namespace MiniSupermarket.WinForms
                 Size = new Size(190, 30)
             };
 
-            btnCustomers = CreateMenuButton(
-                "Khách hàng", 150);
+            btnCategories = CreateMenuButton("Danh mục", 150);
+            btnProducts = CreateMenuButton("Sản phẩm", 210);
+            btnCustomers = CreateMenuButton("Khách hàng", 270);
 
-            btnCategories = CreateMenuButton(
-                "Nhóm hàng", 210);
-
-            btnLogout = CreateMenuButton(
-                "Đăng xuất", 700);
+            btnLogout = CreateMenuButton("Đăng xuất", 700);
             btnLogout.Dock = DockStyle.Bottom;
-
-            btnCustomers.Click += (s, e) =>
-            {
-                OpenChildForm(new FormCustomerManagement());
-            };
 
             btnCategories.Click += (s, e) =>
             {
+                if (!EnsureLoggedIn()) return;
                 OpenChildForm(new FormCategoryManagement());
+            };
+
+            btnProducts.Click += (s, e) =>
+            {
+                if (!EnsureLoggedIn()) return;
+                OpenChildForm(new FormProductManagement());
+            };
+
+            btnCustomers.Click += (s, e) =>
+            {
+                if (!EnsureLoggedIn()) return;
+                OpenChildForm(new FormCustomerManagement());
             };
 
             btnLogout.Click += BtnLogout_Click;
 
             pnlSidebar.Controls.Add(lblLogo);
             pnlSidebar.Controls.Add(lblMenu);
-            pnlSidebar.Controls.Add(btnCustomers);
             pnlSidebar.Controls.Add(btnCategories);
+            pnlSidebar.Controls.Add(btnProducts);
+            pnlSidebar.Controls.Add(btnCustomers);
             pnlSidebar.Controls.Add(btnLogout);
 
             // ================= HEADER =================
@@ -110,7 +114,7 @@ namespace MiniSupermarket.WinForms
 
             lblWelcome = new Label
             {
-                Text = "Xin chào: " + SessionManager.CurrentRole,
+                Text = "Chưa đăng nhập",
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(31, 50, 78),
                 Dock = DockStyle.Right,
@@ -134,6 +138,42 @@ namespace MiniSupermarket.WinForms
             // ================= ADD TO FORM =================
             Controls.Add(pnlContent);
             Controls.Add(pnlSidebar);
+        }
+
+        private bool EnsureLoggedIn()
+        {
+            if (SessionManager.IsLoggedIn)
+            {
+                return true;
+            }
+
+            MessageBox.Show(
+                "Vui lòng đăng nhập để sử dụng chức năng quản lý!",
+                "Thông báo",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return false;
+        }
+
+        private void UpdateAuthState()
+        {
+            bool isLoggedIn = SessionManager.IsLoggedIn;
+
+            btnCategories.Enabled = isLoggedIn;
+            btnProducts.Enabled = isLoggedIn;
+            btnCustomers.Enabled = isLoggedIn;
+            btnLogout.Visible = isLoggedIn;
+
+            if (isLoggedIn)
+            {
+                lblWelcome.Text = "Xin chào: " + SessionManager.CurrentRole;
+                OpenChildForm(new FormCategoryManagement());
+            }
+            else
+            {
+                lblWelcome.Text = "Chưa đăng nhập";
+                OpenChildForm(new FormLogin(UpdateAuthState));
+            }
         }
 
         // Tạo nút menu
@@ -183,7 +223,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Đăng xuất
-        private void BtnLogout_Click(object sender, EventArgs e)
+        private void BtnLogout_Click(object? sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
                 "Bạn có chắc chắn muốn đăng xuất?",

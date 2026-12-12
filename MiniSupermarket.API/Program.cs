@@ -1,14 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using MiniSupermarket.API.Data;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Thêm Controllers và dịch vụ Swagger Gen
 builder.Services.AddControllers();
 
-// 4. Cấu hình Swagger hỗ trợ JWT Bearer
+// Cấu hình Swagger hỗ trợ JWT Bearer
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(); // Bắt buộc phải có dòng này
 
 // Lấy chuỗi kết nối từ appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -16,6 +19,29 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 // Đăng ký DbContext sử dụng SQL Server qua cơ chế Dependency Injection (DI)
 builder.Services.AddDbContext<SupermarketDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+// Cấu hình xác thực JWT Bearer
+var jwtSecret = builder.Configuration["JwtSettings:Secret"]
+    ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
+var key = Encoding.ASCII.GetBytes(jwtSecret);
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.RequireHttpsMetadata = false;
+    options.SaveToken = true;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(key),
+        ValidateIssuer = false,
+        ValidateAudience = false
+    };
+});
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -47,25 +73,25 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// 5. Khởi tạo ứng dụng
+// Khởi tạo ứng dụng
 var app = builder.Build();
 
 // Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(); // Bắt buộc phải có dòng này để bật giao diện web
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
 
-// 7. Middleware xác thực JWT
+// Middleware xác thực JWT
 app.UseAuthentication();
 
-// 8. Middleware phân quyền
+// Middleware phân quyền
 app.UseAuthorization();
 
-// 9. Ánh xạ Controllers
+// Ánh xạ Controllers
 app.MapControllers();
 
 app.Run();

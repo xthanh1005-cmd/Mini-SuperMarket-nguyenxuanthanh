@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
@@ -74,8 +75,9 @@ namespace MiniSupermarket.API.Controllers {
             return NoContent();
         }
 
-        // 6. DELETE: Xóa nhóm hàng khỏi Database
+        // 6. DELETE: Xóa nhóm hàng khỏi Database (Chỉ Admin)
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id) {
             var cat = await _context.Categories.FindAsync(id);
             if (cat == null) {

@@ -1,14 +1,16 @@
-﻿
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace MiniSupermarket.WinForms
 {
     public partial class FormLogin : Form
     {
-        public FormLogin()
+        private readonly Action? _onLoginSuccess;
+
+        public FormLogin(Action? onLoginSuccess = null)
         {
             InitializeComponent();
+            _onLoginSuccess = onLoginSuccess;
 
             // Ẩn mật khẩu
             txtPassword.PasswordChar = '*';
@@ -18,7 +20,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // ================= XỬ LÝ ĐĂNG NHẬP =================
-        private async void btnLogin_Click(object sender, EventArgs e)
+        private async void btnLogin_Click(object? sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
@@ -58,7 +60,14 @@ namespace MiniSupermarket.WinForms
                         MessageBoxIcon.Information
                     );
 
-                    // Tạo màn hình quản lý chính
+                    if (_onLoginSuccess != null)
+                    {
+                        txtPassword.Clear();
+                        _onLoginSuccess();
+                        return;
+                    }
+
+                    // Tạo màn hình quản lý chính khi chạy FormLogin độc lập
                     FormMain mainForm = new FormMain();
 
                     // Khi FormMain đóng (đăng xuất),

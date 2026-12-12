@@ -1,4 +1,3 @@
-
 using System;
 using System.Windows.Forms;
 
@@ -12,11 +11,9 @@ namespace MiniSupermarket.WinForms
         [STAThread]
         static void Main()
         {
-            // Khởi tạo cấu hình ứng dụng
+            // Khởi tạo cấu hình ứng dụng và mở FormLogin trước để đăng nhập
             ApplicationConfiguration.Initialize();
-            Application.Run(new FormProductManagement());
-            // Application.Run(new FormCategoryManagement());
-            // Application.Run(new FormCustomerManagement());
+            Application.Run(new FormLogin());
         }
     }
 }
