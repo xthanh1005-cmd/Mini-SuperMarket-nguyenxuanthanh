@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -10,22 +11,63 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormProductManagement : Form
     {
-        // Kết nối đến Web API
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7128/api/")
-        };
-
         private bool _isLoadingCategories;
+
+        // Khởi tạo HttpClient có đính kèm JWT Token từ SessionManager
+        private static HttpClient GetAuthenticatedClient()
+        {
+            var client = new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:7128/api/")
+            };
+
+            if (!string.IsNullOrWhiteSpace(SessionManager.JwtToken))
+            {
+                client.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+            }
+
+            return client;
+        }
 
         public FormProductManagement()
         {
             InitializeComponent();
+            ApplyPermissions();
         }
 
-        // LOAD FORM: Tự động tải danh mục và danh sách sản phẩm
-        private async void FormProductManagement_Load(object sender, EventArgs e)
+        // Phân quyền người dùng: chỉ Admin được phép xóa sản phẩm
+        private void ApplyPermissions()
         {
+            bool isAdmin = string.Equals(
+                SessionManager.CurrentRole,
+                "Admin",
+                StringComparison.OrdinalIgnoreCase);
+
+            bool canAddOrEdit = isAdmin || string.Equals(
+                SessionManager.CurrentRole,
+                "Cashier",
+                StringComparison.OrdinalIgnoreCase);
+
+            btnAdd.Enabled = canAddOrEdit;
+            btnUpdate.Enabled = canAddOrEdit;
+            btnDelete.Enabled = isAdmin;
+            btnDelete.Text = isAdmin ? "Xóa" : "Xóa (Chỉ Admin)";
+            btnDelete.Width = isAdmin ? 130 : 150;
+
+            btnSearch.Enabled = true;
+            btnLoad.Enabled = true;
+
+            if (SessionManager.IsLoggedIn)
+            {
+                Text = $"Quản lý sản phẩm - Quyền hiện tại: {SessionManager.CurrentRole}";
+            }
+        }
+
+        // LOAD FORM: Áp dụng phân quyền, tải danh mục và danh sách sản phẩm
+        private async void FormProductManagement_Load(object? sender, EventArgs e)
+        {
+            ApplyPermissions();
             await LoadCategoriesAsync();
             await LoadProductsAsync();
         }
@@ -36,9 +78,10 @@ namespace MiniSupermarket.WinForms
             try
             {
                 _isLoadingCategories = true;
+                using var client = GetAuthenticatedClient();
 
                 var categories =
-                    await _client.GetFromJsonAsync<List<CategoryDto>>("categories")
+                    await client.GetFromJsonAsync<List<CategoryDto>>("categories")
                     ?? new List<CategoryDto>();
 
                 cboCategory.DataSource = new List<CategoryDto>(categories);
@@ -75,12 +118,13 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
+                using var client = GetAuthenticatedClient();
                 string endpoint = categoryId.HasValue && categoryId.Value > 0
                     ? $"products/by-category/{categoryId.Value}"
                     : "products";
 
                 var products =
-                    await _client.GetFromJsonAsync<List<ProductDto>>(endpoint)
+                    await client.GetFromJsonAsync<List<ProductDto>>(endpoint)
                     ?? new List<ProductDto>();
 
                 dgvProducts.DataSource = products;
@@ -101,7 +145,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Lọc theo nhóm hàng trên ComboBox
-        private async void cboFilterCategory_SelectedIndexChanged(object sender, EventArgs e)
+        private async void cboFilterCategory_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (_isLoadingCategories) return;
 
@@ -112,7 +156,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Nút tải lại
-        private async void btnLoad_Click(object sender, EventArgs e)
+        private async void btnLoad_Click(object? sender, EventArgs e)
         {
             txtKeyword.Clear();
             await LoadCategoriesAsync();
@@ -120,7 +164,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // Chọn dòng trên DataGridView
-        private void dgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvProducts_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
@@ -193,13 +237,14 @@ namespace MiniSupermarket.WinForms
         }
 
         // POST: Thêm sản phẩm
-        private async void btnAdd_Click(object sender, EventArgs e)
+        private async void btnAdd_Click(object? sender, EventArgs e)
         {
             if (!ValidateInputs(out decimal price, out int stockQuantity, out int categoryId))
                 return;
 
             try
             {
+                using var client = GetAuthenticatedClient();
                 var newProduct = new
                 {
                     Barcode = txtBarcode.Text.Trim(),
@@ -209,7 +254,7 @@ namespace MiniSupermarket.WinForms
                     CategoryId = categoryId
                 };
 
-                var response = await _client.PostAsJsonAsync("products", newProduct);
+                var response = await client.PostAsJsonAsync("products", newProduct);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -230,7 +275,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // PUT: Cập nhật sản phẩm
-        private async void btnUpdate_Click(object sender, EventArgs e)
+        private async void btnUpdate_Click(object? sender, EventArgs e)
         {
             if (!int.TryParse(txtProductId.Text, out int id))
             {
@@ -243,6 +288,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
+                using var client = GetAuthenticatedClient();
                 var updateProduct = new
                 {
                     ProductId = id,
@@ -253,7 +299,7 @@ namespace MiniSupermarket.WinForms
                     CategoryId = categoryId
                 };
 
-                var response = await _client.PutAsJsonAsync($"products/{id}", updateProduct);
+                var response = await client.PutAsJsonAsync($"products/{id}", updateProduct);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -273,9 +319,19 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // DELETE: Xóa sản phẩm
-        private async void btnDelete_Click(object sender, EventArgs e)
+        // DELETE: Xóa sản phẩm (Chỉ Admin)
+        private async void btnDelete_Click(object? sender, EventArgs e)
         {
+            if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền xóa sản phẩm!\nChỉ Admin mới được thực hiện chức năng này.",
+                    "Từ chối truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             if (!int.TryParse(txtProductId.Text, out int id))
             {
                 MessageBox.Show("Vui lòng chọn sản phẩm cần xóa!");
@@ -293,7 +349,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var response = await _client.DeleteAsync($"products/{id}");
+                using var client = GetAuthenticatedClient();
+                var response = await client.DeleteAsync($"products/{id}");
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -314,7 +371,7 @@ namespace MiniSupermarket.WinForms
         }
 
         // GET: Tìm kiếm theo tên sản phẩm hoặc mã vạch
-        private async void btnSearch_Click(object sender, EventArgs e)
+        private async void btnSearch_Click(object? sender, EventArgs e)
         {
             string keyword = txtKeyword.Text.Trim();
 
@@ -326,9 +383,10 @@ namespace MiniSupermarket.WinForms
 
             try
             {
+                using var client = GetAuthenticatedClient();
                 string url = "products/search?keyword=" + Uri.EscapeDataString(keyword);
                 var result =
-                    await _client.GetFromJsonAsync<List<ProductDto>>(url)
+                    await client.GetFromJsonAsync<List<ProductDto>>(url)
                     ?? new List<ProductDto>();
 
                 dgvProducts.DataSource = result;

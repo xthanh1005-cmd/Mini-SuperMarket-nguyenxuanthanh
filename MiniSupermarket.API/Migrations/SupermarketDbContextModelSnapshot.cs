@@ -217,6 +217,96 @@ namespace MiniSupermarket.API.Migrations
                             Price = 95000m,
                             ProductName = "Gạo lứt huyết rồng hữu cơ (Túi 2kg)",
                             StockQuantity = 60
+                        },
+                        new
+                        {
+                            ProductId = 6,
+                            Barcode = "8936000000006",
+                            CategoryId = 1,
+                            Price = 42000m,
+                            ProductName = "Cà chua bi hữu cơ Đà Lạt (500g)",
+                            StockQuantity = 45
+                        },
+                        new
+                        {
+                            ProductId = 7,
+                            Barcode = "8936000000007",
+                            CategoryId = 1,
+                            Price = 48000m,
+                            ProductName = "Bông cải xanh hữu cơ (500g)",
+                            StockQuantity = 35
+                        },
+                        new
+                        {
+                            ProductId = 8,
+                            Barcode = "8936000000008",
+                            CategoryId = 2,
+                            Price = 65000m,
+                            ProductName = "Bơ sáp Đắk Lắk chuẩn VietGAP (1kg)",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 9,
+                            Barcode = "8936000000009",
+                            CategoryId = 2,
+                            Price = 52000m,
+                            ProductName = "Cam sành hữu cơ Hàm Yên (1kg)",
+                            StockQuantity = 55
+                        },
+                        new
+                        {
+                            ProductId = 10,
+                            Barcode = "8936000000010",
+                            CategoryId = 3,
+                            Price = 89000m,
+                            ProductName = "Ức gà thả vườn hữu cơ (500g)",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 11,
+                            Barcode = "8936000000011",
+                            CategoryId = 3,
+                            Price = 185000m,
+                            ProductName = "Phi lê cá hồi Na Uy tươi sạch (300g)",
+                            StockQuantity = 20
+                        },
+                        new
+                        {
+                            ProductId = 12,
+                            Barcode = "8936000000012",
+                            CategoryId = 4,
+                            Price = 62000m,
+                            ProductName = "Sữa tươi thanh trùng hữu cơ không đường (900ml)",
+                            StockQuantity = 45
+                        },
+                        new
+                        {
+                            ProductId = 13,
+                            Barcode = "8936000000013",
+                            CategoryId = 4,
+                            Price = 78000m,
+                            ProductName = "Sữa hạt óc chó hạnh nhân hữu cơ (Hộp 1L)",
+                            StockQuantity = 35
+                        },
+                        new
+                        {
+                            ProductId = 14,
+                            Barcode = "8936000000014",
+                            CategoryId = 5,
+                            Price = 135000m,
+                            ProductName = "Hạt chia hữu cơ nhập khẩu Úc (500g)",
+                            StockQuantity = 50
+                        },
+                        new
+                        {
+                            ProductId = 15,
+                            Barcode = "8936000000015",
+                            CategoryId = 5,
+                            Price = 110000m,
+                            ProductName = "Yến mạch cán dẹt hữu cơ (Túi 1kg)",
+                            StockQuantity = 40
                         });
                 });
 

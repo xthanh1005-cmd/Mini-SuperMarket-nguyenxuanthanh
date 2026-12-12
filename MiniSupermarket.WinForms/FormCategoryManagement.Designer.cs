@@ -95,24 +95,36 @@ namespace MiniSupermarket.WinForms
             // 
             // lblId
             // 
+            lblId.Dock = DockStyle.Fill;
             lblId.Location = new Point(3, 0);
+            lblId.Margin = new Padding(5);
             lblId.Name = "lblId";
             lblId.Size = new Size(114, 31);
             lblId.TabIndex = 0;
+            lblId.Text = "Mã nhóm hàng:";
+            lblId.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCategoryName
             // 
+            lblCategoryName.Dock = DockStyle.Fill;
             lblCategoryName.Location = new Point(650, 0);
+            lblCategoryName.Margin = new Padding(5);
             lblCategoryName.Name = "lblCategoryName";
             lblCategoryName.Size = new Size(114, 31);
             lblCategoryName.TabIndex = 2;
+            lblCategoryName.Text = "Tên nhóm hàng:";
+            lblCategoryName.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblDescription
             // 
+            lblDescription.Dock = DockStyle.Fill;
             lblDescription.Location = new Point(3, 50);
+            lblDescription.Margin = new Padding(5);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(114, 31);
             lblDescription.TabIndex = 4;
+            lblDescription.Text = "Mô tả:";
+            lblDescription.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // grpSearch
             // 
@@ -218,24 +230,36 @@ namespace MiniSupermarket.WinForms
             // 
             // txtId
             // 
+            txtId.Dock = DockStyle.Fill;
+            txtId.Font = new Font("Segoe UI", 10F);
             txtId.Location = new Point(157, 3);
+            txtId.Margin = new Padding(5, 10, 15, 10);
             txtId.Name = "txtId";
+            txtId.PlaceholderText = "Tự động tăng";
             txtId.ReadOnly = true;
             txtId.Size = new Size(200, 27);
             txtId.TabIndex = 1;
             // 
             // txtCategoryName
             // 
+            txtCategoryName.Dock = DockStyle.Fill;
+            txtCategoryName.Font = new Font("Segoe UI", 10F);
             txtCategoryName.Location = new Point(810, 3);
+            txtCategoryName.Margin = new Padding(5, 10, 15, 10);
             txtCategoryName.Name = "txtCategoryName";
+            txtCategoryName.PlaceholderText = "Nhập tên nhóm hàng...";
             txtCategoryName.Size = new Size(200, 27);
             txtCategoryName.TabIndex = 3;
             // 
             // txtDescription
             // 
             infoLayout.SetColumnSpan(txtDescription, 3);
+            txtDescription.Dock = DockStyle.Fill;
+            txtDescription.Font = new Font("Segoe UI", 10F);
             txtDescription.Location = new Point(157, 53);
+            txtDescription.Margin = new Padding(5, 10, 15, 10);
             txtDescription.Name = "txtDescription";
+            txtDescription.PlaceholderText = "Nhập mô tả chi tiết...";
             txtDescription.Size = new Size(400, 27);
             txtDescription.TabIndex = 5;
             // 
@@ -350,11 +374,10 @@ namespace MiniSupermarket.WinForms
             Controls.Add(layoutRoot);
             Font = new Font("Segoe UI", 9F);
             Margin = new Padding(3, 4, 3, 4);
-            MinimumSize = new Size(969, 851);
+            MinimumSize = new Size(800, 600);
             Name = "FormCategoryManagement";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý nhóm hàng";
-            WindowState = FormWindowState.Maximized;
             Load += FormCategoryManagement_Load;
             grpSearch.ResumeLayout(false);
             searchLayout.ResumeLayout(false);
