@@ -3,6 +3,8 @@
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: `229162`)  
 > **Đề tài:** Phát triển Phần mềm Quản lý Bán hàng và Tồn kho theo mô hình Client - Server — Cửa hàng Thực phẩm Sạch Organic Farm  
 > **Nội dung đã hoàn thành:** Tích hợp SQL Server & Entity Framework Core Code-First, Migrations, Data Seeding, Xác thực JWT Bearer & Phân quyền theo vai trò (`Admin` / `Cashier`), cùng đầy đủ 3 phân hệ CRUD (`Categories`, `Products`, `Customers`)
+> BÀI GIẢNG THỰC HÀNH BUỔI 3: TÍCH HỢP SQL SERVER VÀ ENTITY FRAMEWORK CORE CODE-FIRST (BACKEND & WINFORMS CLIENT)
+
 
 ---
 
