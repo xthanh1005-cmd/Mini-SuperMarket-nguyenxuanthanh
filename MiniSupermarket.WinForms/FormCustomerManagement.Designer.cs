@@ -1,42 +1,34 @@
 ﻿
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
 namespace MiniSupermarket.WinForms
 {
     partial class FormCustomerManagement
     {
         private System.ComponentModel.IContainer components = null;
 
-        private Label lblTitle;
-        private Label lblKeyword;
-        private Label lblCustomerId;
-        private Label lblCustomerName;
-        private Label lblPhoneNumber;
-        private Label lblAddress;
-        private Label lblRewardPoints;
-        private Label lblMembershipRank;
+        private Label lblTitle, lblKeyword, lblCustomerId, lblCustomerName;
+        private Label lblPhoneNumber, lblAddress, lblRewardPoints, lblMembershipRank;
 
-        private GroupBox grpSearch;
-        private GroupBox grpInformation;
+        private GroupBox grpSearch, grpInformation;
 
         private DataGridView dgvCustomers;
 
-        private TextBox txtCustomerId;
-        private TextBox txtCustomerName;
-        private TextBox txtPhoneNumber;
-        private TextBox txtAddress;
-        private TextBox txtRewardPoints;
-        private TextBox txtKeyword;
+        private TextBox txtCustomerId, txtCustomerName, txtPhoneNumber;
+        private TextBox txtAddress, txtRewardPoints, txtKeyword;
 
         private ComboBox cboMembershipRank;
 
-        private Button btnLoad;
-        private Button btnAdd;
-        private Button btnUpdate;
-        private Button btnDelete;
-        private Button btnSearch;
+        private Button btnLoad, btnAdd, btnUpdate, btnDelete, btnSearch;
+
+        private TableLayoutPanel layoutRoot, searchLayout, infoLayout;
+        private FlowLayoutPanel actionPanel;
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && components != null)
                 components.Dispose();
 
             base.Dispose(disposing);
@@ -44,9 +36,10 @@ namespace MiniSupermarket.WinForms
 
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+
             lblTitle = new Label();
             lblKeyword = new Label();
-
             lblCustomerId = new Label();
             lblCustomerName = new Label();
             lblPhoneNumber = new Label();
@@ -74,160 +67,203 @@ namespace MiniSupermarket.WinForms
             btnDelete = new Button();
             btnSearch = new Button();
 
+            layoutRoot = new TableLayoutPanel();
+            searchLayout = new TableLayoutPanel();
+            infoLayout = new TableLayoutPanel();
+            actionPanel = new FlowLayoutPanel();
+
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).BeginInit();
-            grpSearch.SuspendLayout();
-            grpInformation.SuspendLayout();
+
             SuspendLayout();
 
             // FORM
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 720);
-            MinimumSize = new Size(900, 650);
-            StartPosition = FormStartPosition.CenterScreen;
+
+            Name = "FormCustomerManagement";
             Text = "Quản lý khách hàng";
-            Font = new Font("Segoe UI", 9F);
-            BackColor = Color.White;
+            StartPosition = FormStartPosition.CenterScreen;
+            WindowState = FormWindowState.Maximized;
+            MinimumSize = new Size(850, 650);
+            ClientSize = new Size(1200, 800);
+
+            Font = new Font("Microsoft Sans Serif", 9F);
+
+            // ROOT LAYOUT
+            layoutRoot.Dock = DockStyle.Fill;
+            layoutRoot.Padding = new Padding(10);
+            layoutRoot.ColumnCount = 1;
+            layoutRoot.RowCount = 5;
+
+            layoutRoot.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 100F));
+
+            layoutRoot.RowStyles.Add(
+                new RowStyle(SizeType.Absolute, 45F));
+
+            layoutRoot.RowStyles.Add(
+                new RowStyle(SizeType.Absolute, 85F));
+
+            layoutRoot.RowStyles.Add(
+                new RowStyle(SizeType.Absolute, 200F));
+
+            layoutRoot.RowStyles.Add(
+                new RowStyle(SizeType.Absolute, 45F));
+
+            layoutRoot.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 100F));
 
             // TITLE
             lblTitle.Text = "QUẢN LÝ KHÁCH HÀNG";
-            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblTitle.Location = new Point(25, 18);
-            lblTitle.Size = new Size(500, 35);
+            lblTitle.Dock = DockStyle.Fill;
+            lblTitle.Font = new Font("Microsoft Sans Serif", 14F, FontStyle.Bold);
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
 
             // SEARCH GROUP
             grpSearch.Text = "Tìm kiếm khách hàng";
-            grpSearch.Location = new Point(25, 65);
-            grpSearch.Size = new Size(950, 85);
+            grpSearch.Dock = DockStyle.Fill;
+
+            searchLayout.Dock = DockStyle.Fill;
+            searchLayout.ColumnCount = 4;
+            searchLayout.RowCount = 1;
+
+            searchLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Absolute, 90F));
+
+            searchLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 100F));
+
+            searchLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Absolute, 100F));
+
+            searchLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Absolute, 100F));
+
+            searchLayout.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 100F));
 
             lblKeyword.Text = "Từ khóa:";
-            lblKeyword.Location = new Point(20, 38);
-            lblKeyword.AutoSize = true;
+            lblKeyword.Dock = DockStyle.Fill;
+            lblKeyword.TextAlign = ContentAlignment.MiddleLeft;
 
-            txtKeyword.Location = new Point(100, 33);
-            txtKeyword.Size = new Size(590, 25);
-            txtKeyword.Name = "txtKeyword";
-            txtKeyword.TextChanged += txtKeyword_TextChanged;
+            txtKeyword.Dock = DockStyle.Fill;
+            txtKeyword.Margin = new Padding(5);
+            txtKeyword.PlaceholderText = "Nhập tên hoặc số điện thoại...";
 
             btnSearch.Text = "Tìm kiếm";
-            btnSearch.Location = new Point(710, 30);
-            btnSearch.Size = new Size(100, 32);
+            btnSearch.Dock = DockStyle.Fill;
+            btnSearch.Margin = new Padding(5);
             btnSearch.Click += btnSearch_Click;
 
             btnLoad.Text = "Tải lại";
-            btnLoad.Location = new Point(825, 30);
-            btnLoad.Size = new Size(100, 32);
+            btnLoad.Dock = DockStyle.Fill;
+            btnLoad.Margin = new Padding(5);
             btnLoad.Click += btnLoad_Click;
 
-            grpSearch.Controls.Add(lblKeyword);
-            grpSearch.Controls.Add(txtKeyword);
-            grpSearch.Controls.Add(btnSearch);
-            grpSearch.Controls.Add(btnLoad);
+            searchLayout.Controls.Add(lblKeyword, 0, 0);
+            searchLayout.Controls.Add(txtKeyword, 1, 0);
+            searchLayout.Controls.Add(btnSearch, 2, 0);
+            searchLayout.Controls.Add(btnLoad, 3, 0);
+
+            grpSearch.Controls.Add(searchLayout);
 
             // INFORMATION GROUP
             grpInformation.Text = "Thông tin khách hàng";
-            grpInformation.Location = new Point(25, 160);
-            grpInformation.Size = new Size(950, 220);
+            grpInformation.Dock = DockStyle.Fill;
 
-            // CUSTOMER ID
-            lblCustomerId.Text = "Mã khách hàng:";
-            lblCustomerId.Location = new Point(25, 40);
-            lblCustomerId.AutoSize = true;
+            infoLayout.Dock = DockStyle.Fill;
+            infoLayout.ColumnCount = 4;
+            infoLayout.RowCount = 3;
 
-            txtCustomerId.Location = new Point(155, 35);
-            txtCustomerId.Size = new Size(290, 25);
+            infoLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Absolute, 130F));
+
+            infoLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 50F));
+
+            infoLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Absolute, 140F));
+
+            infoLayout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 50F));
+
+            for (int i = 0; i < 3; i++)
+            {
+                infoLayout.RowStyles.Add(
+                    new RowStyle(SizeType.Percent, 33.33F));
+            }
+
+            // LABELS
+            ConfigureLabel(lblCustomerId, "Mã khách hàng:");
+            ConfigureLabel(lblCustomerName, "Tên khách hàng:");
+            ConfigureLabel(lblPhoneNumber, "Số điện thoại:");
+            ConfigureLabel(lblAddress, "Địa chỉ:");
+            ConfigureLabel(lblRewardPoints, "Điểm tích lũy:");
+            ConfigureLabel(lblMembershipRank, "Hạng thành viên:");
+
+            // TEXTBOXES
+            ConfigureTextBox(txtCustomerId);
             txtCustomerId.ReadOnly = true;
 
-            // CUSTOMER NAME
-            lblCustomerName.Text = "Tên khách hàng:";
-            lblCustomerName.Location = new Point(25, 88);
-            lblCustomerName.AutoSize = true;
+            ConfigureTextBox(txtCustomerName);
+            ConfigureTextBox(txtPhoneNumber);
+            ConfigureTextBox(txtAddress);
+            ConfigureTextBox(txtRewardPoints);
 
-            txtCustomerName.Location = new Point(155, 83);
-            txtCustomerName.Size = new Size(290, 25);
-
-            // PHONE
-            lblPhoneNumber.Text = "Số điện thoại:";
-            lblPhoneNumber.Location = new Point(25, 136);
-            lblPhoneNumber.AutoSize = true;
-
-            txtPhoneNumber.Location = new Point(155, 131);
-            txtPhoneNumber.Size = new Size(290, 25);
-
-            // ADDRESS
-            lblAddress.Text = "Địa chỉ:";
-            lblAddress.Location = new Point(490, 40);
-            lblAddress.AutoSize = true;
-
-            txtAddress.Location = new Point(625, 35);
-            txtAddress.Size = new Size(290, 25);
-
-            // REWARD POINTS
-            lblRewardPoints.Text = "Điểm tích lũy:";
-            lblRewardPoints.Location = new Point(490, 88);
-            lblRewardPoints.AutoSize = true;
-
-            txtRewardPoints.Location = new Point(625, 83);
-            txtRewardPoints.Size = new Size(290, 25);
             txtRewardPoints.Text = "0";
             txtRewardPoints.TextChanged += textBox5_TextChanged;
 
-            // MEMBERSHIP RANK
-            lblMembershipRank.Text = "Hạng thành viên:";
-            lblMembershipRank.Location = new Point(490, 136);
-            lblMembershipRank.AutoSize = true;
-
-            cboMembershipRank.Location = new Point(625, 131);
-            cboMembershipRank.Size = new Size(290, 25);
+            // COMBOBOX
+            cboMembershipRank.Dock = DockStyle.Fill;
             cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboMembershipRank.Margin = new Padding(5);
 
-            grpInformation.Controls.Add(lblCustomerId);
-            grpInformation.Controls.Add(txtCustomerId);
+            // ROW 1
+            infoLayout.Controls.Add(lblCustomerId, 0, 0);
+            infoLayout.Controls.Add(txtCustomerId, 1, 0);
 
-            grpInformation.Controls.Add(lblCustomerName);
-            grpInformation.Controls.Add(txtCustomerName);
+            infoLayout.Controls.Add(lblAddress, 2, 0);
+            infoLayout.Controls.Add(txtAddress, 3, 0);
 
-            grpInformation.Controls.Add(lblPhoneNumber);
-            grpInformation.Controls.Add(txtPhoneNumber);
+            // ROW 2
+            infoLayout.Controls.Add(lblCustomerName, 0, 1);
+            infoLayout.Controls.Add(txtCustomerName, 1, 1);
 
-            grpInformation.Controls.Add(lblAddress);
-            grpInformation.Controls.Add(txtAddress);
+            infoLayout.Controls.Add(lblRewardPoints, 2, 1);
+            infoLayout.Controls.Add(txtRewardPoints, 3, 1);
 
-            grpInformation.Controls.Add(lblRewardPoints);
-            grpInformation.Controls.Add(txtRewardPoints);
+            // ROW 3
+            infoLayout.Controls.Add(lblPhoneNumber, 0, 2);
+            infoLayout.Controls.Add(txtPhoneNumber, 1, 2);
 
-            grpInformation.Controls.Add(lblMembershipRank);
-            grpInformation.Controls.Add(cboMembershipRank);
+            infoLayout.Controls.Add(lblMembershipRank, 2, 2);
+            infoLayout.Controls.Add(cboMembershipRank, 3, 2);
 
-            // BUTTONS
-            btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(180, 400);
-            btnAdd.Size = new Size(130, 38);
+            grpInformation.Controls.Add(infoLayout);
+
+            // ACTION BUTTONS
+            actionPanel.Dock = DockStyle.Fill;
+            actionPanel.FlowDirection = FlowDirection.LeftToRight;
+            actionPanel.WrapContents = false;
+            actionPanel.Padding = new Padding(0, 5, 0, 0);
+
+            ConfigureButton(btnAdd, "Thêm");
             btnAdd.Click += btnAdd_Click;
 
-            btnUpdate.Text = "Sửa";
-            btnUpdate.Location = new Point(350, 400);
-            btnUpdate.Size = new Size(130, 38);
+            ConfigureButton(btnUpdate, "Sửa");
             btnUpdate.Click += btnUpdate_Click;
 
-            btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(520, 400);
-            btnDelete.Size = new Size(130, 38);
+            ConfigureButton(btnDelete, "Xóa");
             btnDelete.Click += btnDelete_Click;
 
-            // DATAGRIDVIEW
+            actionPanel.Controls.Add(btnAdd);
+            actionPanel.Controls.Add(btnUpdate);
+            actionPanel.Controls.Add(btnDelete);
+
+            // DATA GRID VIEW
             dgvCustomers.Name = "dgvCustomers";
-            dgvCustomers.Location = new Point(25, 455);
-            dgvCustomers.Size = new Size(950, 235);
+            dgvCustomers.Dock = DockStyle.Fill;
 
-            dgvCustomers.Anchor =
-                AnchorStyles.Top |
-                AnchorStyles.Bottom |
-                AnchorStyles.Left |
-                AnchorStyles.Right;
-
-            dgvCustomers.BackgroundColor = Color.White;
-            dgvCustomers.BorderStyle = BorderStyle.FixedSingle;
             dgvCustomers.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
@@ -236,38 +272,59 @@ namespace MiniSupermarket.WinForms
 
             dgvCustomers.MultiSelect = false;
             dgvCustomers.ReadOnly = true;
+
             dgvCustomers.AllowUserToAddRows = false;
+            dgvCustomers.AllowUserToDeleteRows = false;
+
             dgvCustomers.RowHeadersVisible = false;
+            dgvCustomers.AutoSizeRowsMode =
+                DataGridViewAutoSizeRowsMode.None;
 
             dgvCustomers.ColumnHeadersHeight = 35;
             dgvCustomers.RowTemplate.Height = 30;
 
-            dgvCustomers.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
-
             dgvCustomers.CellClick += dgvCustomers_CellClick;
 
             // ADD CONTROLS TO FORM
-            Controls.Add(lblTitle);
-            Controls.Add(grpSearch);
-            Controls.Add(grpInformation);
+            layoutRoot.Controls.Add(lblTitle, 0, 0);
+            layoutRoot.Controls.Add(grpSearch, 0, 1);
+            layoutRoot.Controls.Add(grpInformation, 0, 2);
+            layoutRoot.Controls.Add(actionPanel, 0, 3);
+            layoutRoot.Controls.Add(dgvCustomers, 0, 4);
 
-            Controls.Add(btnAdd);
-            Controls.Add(btnUpdate);
-            Controls.Add(btnDelete);
+            Controls.Add(layoutRoot);
 
-            Controls.Add(dgvCustomers);
-
-            // FORM LOAD
+            // FORM LOAD EVENT
             Load += FormCustomerManagement_Load;
 
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).EndInit();
-            grpSearch.ResumeLayout(false);
-            grpSearch.PerformLayout();
-            grpInformation.ResumeLayout(false);
-            grpInformation.PerformLayout();
+
             ResumeLayout(false);
-            PerformLayout();
+        }
+
+        // CẤU HÌNH LABEL
+        private void ConfigureLabel(Label label, string text)
+        {
+            label.Text = text;
+            label.Dock = DockStyle.Fill;
+            label.TextAlign = ContentAlignment.MiddleLeft;
+            label.Margin = new Padding(5);
+        }
+
+        // CẤU HÌNH TEXTBOX
+        private void ConfigureTextBox(TextBox textBox)
+        {
+            textBox.Dock = DockStyle.Fill;
+            textBox.Margin = new Padding(5);
+        }
+
+        // CẤU HÌNH BUTTON
+        private void ConfigureButton(Button button, string text)
+        {
+            button.Text = text;
+            button.Size = new Size(100, 32);
+            button.Margin = new Padding(5);
+            button.UseVisualStyleBackColor = true;
         }
     }
 }

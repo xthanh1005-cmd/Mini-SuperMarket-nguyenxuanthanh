@@ -2,11 +2,13 @@
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
+using System.Text.RegularExpressions;
 
 namespace MiniSupermarket.API.Controllers
 {
-    [Route("api/[controller]")] // Định tuyến cơ sở: /api/customers
+    [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin,Cashier")]
     public class CustomersController : ControllerBase
     {
         private readonly SupermarketDbContext _context;
@@ -25,7 +27,8 @@ namespace MiniSupermarket.API.Controllers
             return Ok(list);
         }
 
-        // 2. READ: Lấy chi tiết một khách hàng theo ID (GET /api/customers/{id})
+        // 2. GET: Lấy khách hàng theo ID
+        // GET /api/customers/{id}
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -34,10 +37,12 @@ namespace MiniSupermarket.API.Controllers
             {
                 return NotFound(new { message = "Không tìm thấy khách hàng trong CSDL!" });
             }
+
             return Ok(customer);
         }
 
-        // 3. SEARCH: Tìm kiếm khách hàng theo Tên hoặc Số điện thoại (GET /api/customers/search?keyword=...)
+        // 3. SEARCH: Tìm kiếm khách hàng
+        // GET /api/customers/search?keyword=...
         [HttpGet("search")]
         public async Task<IActionResult> Search([FromQuery] string keyword)
         {
@@ -70,13 +75,24 @@ namespace MiniSupermarket.API.Controllers
             // Kiểm tra trùng số điện thoại trong CSDL
             if (await _context.Customers.AnyAsync(c => c.PhoneNumber == newCustomer.PhoneNumber))
             {
-                return Conflict(new { message = "Số điện thoại này đã tồn tại trong hệ thống!" });
+                return Conflict(new
+                {
+                    message = "Số điện thoại này đã tồn tại trong hệ thống!"
+                });
             }
 
             _context.Customers.Add(newCustomer);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetById), new { id = newCustomer.CustomerId }, newCustomer);
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = newCustomer.CustomerId },
+                new
+                {
+                    message = "Thêm khách hàng thành công!",
+                    data = newCustomer
+                }
+            );
         }
 
         // 5. UPDATE: Cập nhật thông tin và hạng thẻ khách hàng (PUT /api/customers/{id})
@@ -91,7 +107,21 @@ namespace MiniSupermarket.API.Controllers
             var customer = await _context.Customers.FindAsync(id);
             if (customer == null)
             {
-                return NotFound(new { message = "Không tìm thấy khách hàng cần sửa!" });
+                return NotFound(new
+                {
+                    message = "Không tìm thấy khách hàng cần cập nhật!"
+                });
+            }
+
+            // Kiểm tra dữ liệu
+            string? error = ValidateCustomer(updateCustomer);
+
+            if (error != null)
+            {
+                return BadRequest(new
+                {
+                    message = error
+                });
             }
 
             // Kiểm tra trùng số điện thoại với khách hàng khác
@@ -117,7 +147,10 @@ namespace MiniSupermarket.API.Controllers
             var customer = await _context.Customers.FindAsync(id);
             if (customer == null)
             {
-                return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });
+                return NotFound(new
+                {
+                    message = "Không tìm thấy khách hàng cần xóa!"
+                });
             }
 
             _context.Customers.Remove(customer);

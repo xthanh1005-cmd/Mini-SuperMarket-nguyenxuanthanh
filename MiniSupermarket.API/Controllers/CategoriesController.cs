@@ -2,6 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MiniSupermarket.API.Controllers {
     [Route("api/[controller]")]
@@ -82,6 +85,36 @@ namespace MiniSupermarket.API.Controllers {
             _context.Categories.Remove(cat);
             await _context.SaveChangesAsync();
             return NoContent();
+        }
+
+        // ==========================================
+        // 7. ADMIN DASHBOARD
+        // GET /api/categories/admin-dashboard
+        // CHỈ ADMIN ĐƯỢC PHÉP
+        // ==========================================
+        [HttpGet("admin-dashboard")]
+        [Authorize(Roles = "Admin")]
+        public IActionResult GetAdminDashboard()
+        {
+            return Ok(new
+            {
+                message = "Chào mừng Admin! Bạn có toàn quyền quản trị hệ thống siêu thị mini."
+            });
+        }
+
+        // ==========================================
+        // 8. STAFF POS
+        // GET /api/categories/staff-pos
+        // ADMIN VÀ CASHIER ĐƯỢC PHÉP
+        // ==========================================
+        [HttpGet("staff-pos")]
+        [Authorize(Roles = "Admin,Cashier")]
+        public IActionResult GetStaffPos()
+        {
+            return Ok(new
+            {
+                message = "Màn hình POS Thu ngân sẵn sàng phục vụ bán hàng."
+            });
         }
     }
 }

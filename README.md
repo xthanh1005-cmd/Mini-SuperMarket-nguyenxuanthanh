@@ -3,14 +3,14 @@
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: `229162`)  
 > **Bài thực hành:** Buổi 3 – Tích hợp SQL Server, Entity Framework Core Code-First, Migrations & Hoàn thiện CRUD các phân hệ (`Categories`, `Products`, `Customers`)
 
----
+## Cấu trúc solution
 
 ## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server)
 Dự án được tổ chức theo mô hình Client - Server gồm 2 project độc lập trong cùng một Solution:
 * **`MiniSupermarket.API` (Backend):** Dự án ASP.NET Core Web API (.NET 9.0) sử dụng **Entity Framework Core Code-First** kết nối **Microsoft SQL Server**, xử lý nghiệp vụ bất đồng bộ (`async`/`await` + LINQ) và cung cấp các RESTful API chuẩn hóa (`GET`, `POST`, `PUT`, `DELETE`, `Search`, lọc theo nhóm hàng).
 * **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (.NET 9.0) đóng vai trò giao diện quản lý tại quầy, sử dụng `HttpClient` và `System.Net.Http.Json` giao tiếp với Web API và đồng bộ dữ liệu trực tiếp lên `DataGridView`.
 
----
+`AuthController` cung cấp endpoint `POST /api/auth/login`. Tài khoản mẫu phục vụ bài thực hành:
 
 ## 🛠️ 2. Công nghệ & Công cụ Sử dụng
 * **Ngôn ngữ & Nền tảng:** C# (`.NET 9.0`)
@@ -20,7 +20,7 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 * **Kiểm thử API:** Swagger UI (`Swashbuckle.AspNetCore`)
 * **Môi trường phát triển:** Visual Studio 2022 / 2026 & SQL Server Management Studio (SSMS)
 
----
+## Chạy ứng dụng
 
 ## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
 ```text
