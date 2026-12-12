@@ -77,18 +77,18 @@ Mini-SuperMarket-nguyenxuanthanh/
 
 ## 🗄️ 5. Cơ sở dữ liệu 6 bảng chuẩn & EF Core Code-First
 
-### Sơ đồ 6 bảng & dữ liệu mồi (Data Seeding)
-1. **`Categories` (6 danh mục Organic Farm):** *Rau củ hữu cơ*, *Trái cây sạch*, *Thịt & Cá hữu cơ*, *Sữa & Trứng sạch*, *Hạt & Thực phẩm khô*, *Đồ uống & Trà thảo mộc*.
+### Sơ đồ 6 bảng & dữ liệu mồi (Data Seeding — mỗi bảng 15 dòng)
+1. **`Categories` (15 danh mục Organic Farm):** Đầy đủ các nhóm hàng thực phẩm sạch từ rau củ, trái cây, thịt cá, sữa trứng, hạt khô đến đồ uống, đồ chay, gia vị, hải sản, mẹ & bé.
 2. **`Products` (15 sản phẩm Organic Farm):** Đầy đủ các mặt hàng thực phẩm sạch gắn khóa ngoại `CategoryId`.
-3. **`Customers` (6 khách hàng mẫu):** Lưu thông tin thành viên, điểm tích lũy (`RewardPoints`) và hạng thẻ (`MembershipRank`).
-4. **`Users` (6 tài khoản mẫu):** `admin`, `cashier`, `cashier2`, `cashier3`, `manager`, `cashier4` (mật khẩu mặc định `123456`, băm SHA-256).
-5. **`Orders` (6 hóa đơn mẫu):** Lưu ngày lập, tổng tiền, trạng thái, ghi chú, khóa ngoại `CustomerId` và `UserId`.
-6. **`OrderDetails` (6 chi tiết hóa đơn mẫu):** Lưu sản phẩm, số lượng, đơn giá và thành tiền gắn với `OrderId` và `ProductId`.
+3. **`Customers` (15 khách hàng mẫu):** Lưu thông tin thành viên, số điện thoại, điểm tích lũy (`RewardPoints`) và hạng thẻ (`MembershipRank`).
+4. **`Users` (15 tài khoản mẫu):** `admin`, `manager`, `admin2` (`Admin`) và `cashier`–`cashier12` (`Cashier`, mật khẩu mặc định `123456`, băm SHA-256).
+5. **`Orders` (15 hóa đơn mẫu):** Lưu ngày lập, tổng tiền, trạng thái, ghi chú, khóa ngoại `CustomerId` và `UserId`.
+6. **`OrderDetails` (15 chi tiết hóa đơn mẫu):** Lưu sản phẩm, số lượng, đơn giá và thành tiền gắn với `OrderId` và `ProductId`.
 
 ### Lệnh EF Core Migrations (Package Manager Console)
 Đảm bảo **Default project** trỏ vào `MiniSupermarket.API`:
 ```powershell
-Add-Migration SeedSixRowsPerTable
+Add-Migration SeedFifteenRowsPerTable
 Update-Database
 ```
 

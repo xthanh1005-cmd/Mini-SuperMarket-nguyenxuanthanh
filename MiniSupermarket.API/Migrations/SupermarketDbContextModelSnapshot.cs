@@ -79,6 +79,60 @@ namespace MiniSupermarket.API.Migrations
                             CategoryId = 6,
                             CategoryName = "Đồ uống & Trà thảo mộc",
                             Description = "Trà hữu cơ, nước ép nguyên chất, mật ong rừng tự nhiên"
+                        },
+                        new
+                        {
+                            CategoryId = 7,
+                            CategoryName = "Thực phẩm chay hữu cơ",
+                            Description = "Đậu hũ non, nấm tươi, chả chay làm từ thực vật sạch"
+                        },
+                        new
+                        {
+                            CategoryId = 8,
+                            CategoryName = "Gia vị & Nước chấm sạch",
+                            Description = "Nước mắm truyền thống, muối hồng, dầu ép lạnh nguyên chất"
+                        },
+                        new
+                        {
+                            CategoryId = 9,
+                            CategoryName = "Bánh & Đồ ăn vặt lành mạnh",
+                            Description = "Bánh gạo lứt, thanh ngũ cốc, trái cây sấy không đường"
+                        },
+                        new
+                        {
+                            CategoryId = 10,
+                            CategoryName = "Hải sản sạch đánh bắt tự nhiên",
+                            Description = "Tôm sú, mực ống, cá biển cấp đông chuẩn sạch"
+                        },
+                        new
+                        {
+                            CategoryId = 11,
+                            CategoryName = "Mật ong & Đặc sản vùng miền",
+                            Description = "Mật ong hoa cà phê, tinh bột nghệ, phấn hoa tự nhiên"
+                        },
+                        new
+                        {
+                            CategoryId = 12,
+                            CategoryName = "Ngũ cốc & Bột dinh dưỡng",
+                            Description = "Bột ngũ cốc nguyên cám, granola, bột đậu xanh hữu cơ"
+                        },
+                        new
+                        {
+                            CategoryId = 13,
+                            CategoryName = "Rau gia vị & Thảo mộc tươi",
+                            Description = "Hành lá, ngò rí, húng quế, sả, gừng trồng sạch"
+                        },
+                        new
+                        {
+                            CategoryId = 14,
+                            CategoryName = "Thực phẩm cho mẹ và bé",
+                            Description = "Cháo dinh dưỡng, phô mai tách muối, bột ăn dặm hữu cơ"
+                        },
+                        new
+                        {
+                            CategoryId = 15,
+                            CategoryName = "Nông sản sấy khô & Đóng gói",
+                            Description = "Nấm hương khô, mộc nhĩ, đậu đen xanh lòng, đỗ đỏ"
                         });
                 });
 
@@ -120,7 +174,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
-                            Address = "Quận 1, TP. HCM",
+                            Address = "12 Nguyễn Huệ, Phường Bến Nghé, TP. Hồ Chí Minh",
                             CustomerName = "Nguyễn Văn A",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
@@ -129,7 +183,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 2,
-                            Address = "Quận 3, TP. HCM",
+                            Address = "45 Võ Văn Tần, Phường Võ Thị Sáu, TP. Hồ Chí Minh",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
@@ -138,7 +192,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 3,
-                            Address = "Quận Gò Vấp, TP. HCM",
+                            Address = "88 Quang Trung, Phường 10, TP. Hồ Chí Minh",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
@@ -147,7 +201,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 4,
-                            Address = "Quận Bình Thạnh, TP. HCM",
+                            Address = "125 Điện Biên Phủ, Phường 15, TP. Hồ Chí Minh",
                             CustomerName = "Phạm Hồng Nhung",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0988456789",
@@ -156,7 +210,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 5,
-                            Address = "Quận Phú Nhuận, TP. HCM",
+                            Address = "64 Phan Xích Long, Phường 2, TP. Hồ Chí Minh",
                             CustomerName = "Võ Thành Nam",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0909567890",
@@ -165,11 +219,92 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 6,
-                            Address = "TP. Thủ Đức, TP. HCM",
+                            Address = "210 Võ Văn Ngân, Phường Bình Thọ, TP. Hồ Chí Minh",
                             CustomerName = "Đặng Minh Khôi",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0937112233",
                             RewardPoints = 210
+                        },
+                        new
+                        {
+                            CustomerId = 7,
+                            Address = "35 Trần Hưng Đạo, Phường 6, TP. Hồ Chí Minh",
+                            CustomerName = "Hoàng Thị Mai",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0912345671",
+                            RewardPoints = 25
+                        },
+                        new
+                        {
+                            CustomerId = 8,
+                            Address = "102 Nguyễn Thị Thập, Phường Tân Phú, TP. Hồ Chí Minh",
+                            CustomerName = "Bùi Đức Thắng",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0912345672",
+                            RewardPoints = 95
+                        },
+                        new
+                        {
+                            CustomerId = 9,
+                            Address = "78 Ba Tháng Hai, Phường 12, TP. Hồ Chí Minh",
+                            CustomerName = "Ngô Bảo Ngọc",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0912345673",
+                            RewardPoints = 310
+                        },
+                        new
+                        {
+                            CustomerId = 10,
+                            Address = "156 Cộng Hòa, Phường 13, TP. Hồ Chí Minh",
+                            CustomerName = "Đỗ Quang Huy",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0912345674",
+                            RewardPoints = 15
+                        },
+                        new
+                        {
+                            CustomerId = 11,
+                            Address = "29 Lũy Bán Bích, Phường Tân Thới Hòa, TP. Hồ Chí Minh",
+                            CustomerName = "Vũ Thảo Vy",
+                            MembershipRank = "Bạch Kim",
+                            PhoneNumber = "0912345675",
+                            RewardPoints = 640
+                        },
+                        new
+                        {
+                            CustomerId = 12,
+                            Address = "91 Tên Lửa, Phường Bình Trị Đông B, TP. Hồ Chí Minh",
+                            CustomerName = "Lý Minh Tuấn",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0912345676",
+                            RewardPoints = 60
+                        },
+                        new
+                        {
+                            CustomerId = 13,
+                            Address = "54 Nguyễn Ái Quốc, Phường Tân Tiến, Tỉnh Đồng Nai",
+                            CustomerName = "Trương Ngọc Ánh",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0912345677",
+                            RewardPoints = 180
+                        },
+                        new
+                        {
+                            CustomerId = 14,
+                            Address = "180 Cách Mạng Tháng Tám, Phường Phú Cường, Tỉnh Bình Dương",
+                            CustomerName = "Phan Quốc Bảo",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0912345678",
+                            RewardPoints = 30
+                        },
+                        new
+                        {
+                            CustomerId = 15,
+                            Address = "23 Trần Phú, Phường 3, Tỉnh Lâm Đồng",
+                            CustomerName = "Dương Thanh Trúc",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0912345679",
+                            RewardPoints = 110
                         });
                 });
 
@@ -270,6 +405,96 @@ namespace MiniSupermarket.API.Migrations
                             Status = "Hoàn thành",
                             TotalAmount = 185000m,
                             UserId = 6
+                        },
+                        new
+                        {
+                            OrderId = 7,
+                            CustomerId = 7,
+                            Note = "Đơn hàng cà chua bi hữu cơ",
+                            OrderDate = new DateTime(2026, 12, 12, 15, 25, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 84000m,
+                            UserId = 7
+                        },
+                        new
+                        {
+                            OrderId = 8,
+                            CustomerId = 8,
+                            Note = "Đơn hàng bông cải xanh",
+                            OrderDate = new DateTime(2026, 12, 12, 15, 40, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 96000m,
+                            UserId = 8
+                        },
+                        new
+                        {
+                            OrderId = 9,
+                            CustomerId = 9,
+                            Note = "Đơn hàng bơ sáp Đắk Lắk",
+                            OrderDate = new DateTime(2026, 12, 12, 15, 55, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 130000m,
+                            UserId = 9
+                        },
+                        new
+                        {
+                            OrderId = 10,
+                            CustomerId = 10,
+                            Note = "Đơn hàng cam sành Hàm Yên",
+                            OrderDate = new DateTime(2026, 12, 12, 16, 10, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 156000m,
+                            UserId = 10
+                        },
+                        new
+                        {
+                            OrderId = 11,
+                            CustomerId = 11,
+                            Note = "Đơn hàng ức gà thả vườn",
+                            OrderDate = new DateTime(2026, 12, 12, 16, 20, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 178000m,
+                            UserId = 11
+                        },
+                        new
+                        {
+                            OrderId = 12,
+                            CustomerId = 12,
+                            Note = "Đơn hàng sữa tươi hữu cơ",
+                            OrderDate = new DateTime(2026, 12, 12, 16, 30, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 124000m,
+                            UserId = 12
+                        },
+                        new
+                        {
+                            OrderId = 13,
+                            CustomerId = 13,
+                            Note = "Đơn hàng sữa hạt óc chó",
+                            OrderDate = new DateTime(2026, 12, 12, 16, 40, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 156000m,
+                            UserId = 13
+                        },
+                        new
+                        {
+                            OrderId = 14,
+                            CustomerId = 14,
+                            Note = "Đơn hàng hạt chia Úc",
+                            OrderDate = new DateTime(2026, 12, 12, 16, 50, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 135000m,
+                            UserId = 14
+                        },
+                        new
+                        {
+                            OrderId = 15,
+                            CustomerId = 15,
+                            Note = "Đơn hàng yến mạch hữu cơ",
+                            OrderDate = new DateTime(2026, 12, 12, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Hoàn thành",
+                            TotalAmount = 220000m,
+                            UserId = 15
                         });
                 });
 
@@ -358,6 +583,87 @@ namespace MiniSupermarket.API.Migrations
                             Quantity = 1,
                             SubTotal = 185000m,
                             UnitPrice = 185000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 7,
+                            OrderId = 7,
+                            ProductId = 6,
+                            Quantity = 2,
+                            SubTotal = 84000m,
+                            UnitPrice = 42000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 8,
+                            OrderId = 8,
+                            ProductId = 7,
+                            Quantity = 2,
+                            SubTotal = 96000m,
+                            UnitPrice = 48000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 9,
+                            OrderId = 9,
+                            ProductId = 8,
+                            Quantity = 2,
+                            SubTotal = 130000m,
+                            UnitPrice = 65000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 10,
+                            OrderId = 10,
+                            ProductId = 9,
+                            Quantity = 3,
+                            SubTotal = 156000m,
+                            UnitPrice = 52000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 11,
+                            OrderId = 11,
+                            ProductId = 10,
+                            Quantity = 2,
+                            SubTotal = 178000m,
+                            UnitPrice = 89000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 12,
+                            OrderId = 12,
+                            ProductId = 12,
+                            Quantity = 2,
+                            SubTotal = 124000m,
+                            UnitPrice = 62000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 13,
+                            OrderId = 13,
+                            ProductId = 13,
+                            Quantity = 2,
+                            SubTotal = 156000m,
+                            UnitPrice = 78000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 14,
+                            OrderId = 14,
+                            ProductId = 14,
+                            Quantity = 1,
+                            SubTotal = 135000m,
+                            UnitPrice = 135000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 15,
+                            OrderId = 15,
+                            ProductId = 15,
+                            Quantity = 2,
+                            SubTotal = 220000m,
+                            UnitPrice = 110000m
                         });
                 });
 
@@ -624,6 +930,87 @@ namespace MiniSupermarket.API.Migrations
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Cashier",
                             Username = "cashier4"
+                        },
+                        new
+                        {
+                            UserId = 7,
+                            FullName = "Võ Minh Tâm",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier5"
+                        },
+                        new
+                        {
+                            UserId = 8,
+                            FullName = "Đoàn Thanh Hương",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier6"
+                        },
+                        new
+                        {
+                            UserId = 9,
+                            FullName = "Bùi Gia Kiệt",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier7"
+                        },
+                        new
+                        {
+                            UserId = 10,
+                            FullName = "Hồ Phương Thảo",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier8"
+                        },
+                        new
+                        {
+                            UserId = 11,
+                            FullName = "Mai Văn Dũng",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier9"
+                        },
+                        new
+                        {
+                            UserId = 12,
+                            FullName = "Tạ Kim Oanh",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier10"
+                        },
+                        new
+                        {
+                            UserId = 13,
+                            FullName = "Lâm Hữu Tài",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier11"
+                        },
+                        new
+                        {
+                            UserId = 14,
+                            FullName = "Chu Bảo Châu",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Cashier",
+                            Username = "cashier12"
+                        },
+                        new
+                        {
+                            UserId = 15,
+                            FullName = "Nguyễn Xuân Thành",
+                            IsActive = true,
+                            PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+                            Role = "Admin",
+                            Username = "admin2"
                         });
                 });
 
