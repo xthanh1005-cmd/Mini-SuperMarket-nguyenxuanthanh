@@ -1,17 +1,27 @@
+﻿using Microsoft.EntityFrameworkCore;
+using MiniSupermarket.API.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Th�m Controllers v� d?ch v? Swagger Gen
+// Thêm Controllers và dịch vụ Swagger Gen
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(); // B?t bu?c ph?i c� d�ng n�y
+builder.Services.AddSwaggerGen(); // Bắt buộc phải có dòng này
+
+// Lấy chuỗi kết nối từ appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// Đăng ký DbContext sử dụng SQL Server qua cơ chế Dependency Injection (DI)
+builder.Services.AddDbContext<SupermarketDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
-// C?u h�nh s? d?ng Swagger ? m�i tr??ng ph�t tri?n
+// Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(); // B?t bu?c ph?i c� d�ng n�y ?? b?t giao di?n web
+    app.UseSwaggerUI(); // Bắt buộc phải có dòng này để bật giao diện web
 }
 
 app.UseHttpsRedirection();
