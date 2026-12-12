@@ -13,6 +13,8 @@ namespace MiniSupermarket.WinForms
         private Button btnCategories = null!;
         private Button btnProducts = null!;
         private Button btnCustomers = null!;
+        private Button btnOrders = null!;
+        private Button btnUsers = null!;
         private Button btnLogout = null!;
 
         private Form? currentChildForm;
@@ -63,6 +65,8 @@ namespace MiniSupermarket.WinForms
             btnCategories = CreateMenuButton("Danh mục", 150);
             btnProducts = CreateMenuButton("Sản phẩm", 210);
             btnCustomers = CreateMenuButton("Khách hàng", 270);
+            btnOrders = CreateMenuButton("Đơn hàng", 330);
+            btnUsers = CreateMenuButton("Tài khoản", 390);
 
             btnLogout = CreateMenuButton("Đăng xuất", 700);
             btnLogout.Dock = DockStyle.Bottom;
@@ -85,6 +89,27 @@ namespace MiniSupermarket.WinForms
                 OpenChildForm(new FormCustomerManagement());
             };
 
+            btnOrders.Click += (s, e) =>
+            {
+                if (!EnsureLoggedIn()) return;
+                OpenChildForm(new FormOrderManagement());
+            };
+
+            btnUsers.Click += (s, e) =>
+            {
+                if (!EnsureLoggedIn()) return;
+                if (!SessionManager.IsAdmin)
+                {
+                    MessageBox.Show(
+                        "Chỉ tài khoản Admin mới có quyền quản lý người dùng!",
+                        "Từ chối truy cập",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+                OpenChildForm(new FormUserManagement());
+            };
+
             btnLogout.Click += BtnLogout_Click;
 
             pnlSidebar.Controls.Add(lblLogo);
@@ -92,6 +117,8 @@ namespace MiniSupermarket.WinForms
             pnlSidebar.Controls.Add(btnCategories);
             pnlSidebar.Controls.Add(btnProducts);
             pnlSidebar.Controls.Add(btnCustomers);
+            pnlSidebar.Controls.Add(btnOrders);
+            pnlSidebar.Controls.Add(btnUsers);
             pnlSidebar.Controls.Add(btnLogout);
 
             // ================= HEADER =================
@@ -118,7 +145,7 @@ namespace MiniSupermarket.WinForms
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(31, 50, 78),
                 Dock = DockStyle.Right,
-                Width = 280,
+                Width = 340,
                 TextAlign = ContentAlignment.MiddleCenter
             };
 
@@ -158,15 +185,22 @@ namespace MiniSupermarket.WinForms
         private void UpdateAuthState()
         {
             bool isLoggedIn = SessionManager.IsLoggedIn;
+            bool isAdmin = SessionManager.IsAdmin;
 
             btnCategories.Enabled = isLoggedIn;
             btnProducts.Enabled = isLoggedIn;
             btnCustomers.Enabled = isLoggedIn;
+            btnOrders.Enabled = isLoggedIn;
+            btnUsers.Enabled = isLoggedIn && isAdmin;
+            btnUsers.Visible = isLoggedIn && isAdmin;
             btnLogout.Visible = isLoggedIn;
 
             if (isLoggedIn)
             {
-                lblWelcome.Text = "Xin chào: " + SessionManager.CurrentRole;
+                string displayName = string.IsNullOrWhiteSpace(SessionManager.CurrentFullName)
+                    ? SessionManager.CurrentRole
+                    : $"{SessionManager.CurrentFullName} ({SessionManager.CurrentRole})";
+                lblWelcome.Text = "Xin chào: " + displayName;
                 OpenChildForm(new FormCategoryManagement());
             }
             else

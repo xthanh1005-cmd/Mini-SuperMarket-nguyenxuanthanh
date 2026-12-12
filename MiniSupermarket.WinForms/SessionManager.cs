@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -9,12 +8,18 @@ using System.Threading.Tasks;
 
 namespace MiniSupermarket.WinForms
 {
-    // Lớp tĩnh lưu trữ phiên làm việc (Token & Vai trò)
+    // Lớp tĩnh lưu trữ phiên làm việc (Token, UserId, Họ tên & Vai trò)
     // Dùng chung cho toàn bộ các Form
     public static class SessionManager
     {
         // Lưu trữ JWT Token sau khi đăng nhập thành công
         public static string JwtToken { get; set; } = string.Empty;
+
+        // Lưu trữ UserId người dùng đang đăng nhập
+        public static int CurrentUserId { get; set; }
+
+        // Lưu trữ họ tên hiển thị
+        public static string CurrentFullName { get; set; } = string.Empty;
 
         // Lưu trữ vai trò người dùng (Admin / Cashier)
         public static string CurrentRole { get; set; } = string.Empty;
@@ -23,10 +28,16 @@ namespace MiniSupermarket.WinForms
         public static bool IsLoggedIn =>
             !string.IsNullOrWhiteSpace(JwtToken);
 
+        // Kiểm tra quyền Admin
+        public static bool IsAdmin =>
+            string.Equals(CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase);
+
         // Xóa thông tin phiên làm việc khi đăng xuất
         public static void Logout()
         {
             JwtToken = string.Empty;
+            CurrentUserId = 0;
+            CurrentFullName = string.Empty;
             CurrentRole = string.Empty;
         }
     }
@@ -66,16 +77,31 @@ namespace MiniSupermarket.WinForms
                 var jsonString = await response.Content.ReadAsStringAsync();
 
                 using var doc = JsonDocument.Parse(jsonString);
+                JsonElement root = doc.RootElement;
 
                 // Lưu JWT Token
                 SessionManager.JwtToken =
-                    doc.RootElement.GetProperty("token").GetString()
-                    ?? string.Empty;
+                    root.TryGetProperty("token", out var tokenProp)
+                        ? tokenProp.GetString() ?? string.Empty
+                        : string.Empty;
 
                 // Lưu Role
                 SessionManager.CurrentRole =
-                    doc.RootElement.GetProperty("role").GetString()
-                    ?? string.Empty;
+                    root.TryGetProperty("role", out var roleProp)
+                        ? roleProp.GetString() ?? string.Empty
+                        : string.Empty;
+
+                // Lưu UserId (nếu có)
+                SessionManager.CurrentUserId =
+                    root.TryGetProperty("userId", out var idProp) && idProp.TryGetInt32(out int userId)
+                        ? userId
+                        : 0;
+
+                // Lưu FullName (nếu có)
+                SessionManager.CurrentFullName =
+                    root.TryGetProperty("fullName", out var nameProp)
+                        ? nameProp.GetString() ?? string.Empty
+                        : string.Empty;
 
                 return SessionManager.IsLoggedIn;
             }
