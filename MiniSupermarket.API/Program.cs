@@ -1,54 +1,21 @@
-﻿
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using MiniSupermarket.API.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Cấu hình xác thực JWT Bearer
-var jwtSecret = builder.Configuration["JwtSettings:Secret"]
-    ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
-
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme =
-        JwtBearerDefaults.AuthenticationScheme;
-
-    options.DefaultChallengeScheme =
-        JwtBearerDefaults.AuthenticationScheme;
-})
-
-.AddJwtBearer(options =>
-{
-    // Giữ nguyên tên Claim từ JWT, không tự động ánh xạ
-    options.MapInboundClaims = false;
-
-    options.TokenValidationParameters = new TokenValidationParameters
-    {
-        ValidateIssuerSigningKey = true,
-
-        IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.ASCII.GetBytes(jwtSecret)
-        ),
-
-        ValidateIssuer = false,
-        ValidateAudience = false,
-        ValidateLifetime = true,
-
-        // Nhận diện Role từ Claim có tên "role"
-        RoleClaimType = "role"
-    };
-});
-
-// 2. Cấu hình phân quyền
-builder.Services.AddAuthorization();
-
-// 3. Đăng ký Controllers
+// Thêm Controllers và dịch vụ Swagger Gen
 builder.Services.AddControllers();
 
 // 4. Cấu hình Swagger hỗ trợ JWT Bearer
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(); // Bắt buộc phải có dòng này
+
+// Lấy chuỗi kết nối từ appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// Đăng ký DbContext sử dụng SQL Server qua cơ chế Dependency Injection (DI)
+builder.Services.AddDbContext<SupermarketDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -83,11 +50,11 @@ builder.Services.AddSwaggerGen(options =>
 // 5. Khởi tạo ứng dụng
 var app = builder.Build();
 
-// 6. Kích hoạt Swagger trong môi trường Development
+// Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(); // Bắt buộc phải có dòng này để bật giao diện web
 }
 
 app.UseHttpsRedirection();
