@@ -23,10 +23,10 @@ namespace MiniSupermarket.WinForms
 
         private async void FormOrderManagement_Load(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin)
+            if (!SessionManager.IsAdmin && !SessionManager.IsCashier)
             {
                 MessageBox.Show(
-                    "Chỉ tài khoản Admin mới có quyền quản lý hóa đơn!",
+                    "Bạn không có quyền truy cập quản lý hóa đơn!",
                     "Từ chối truy cập",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Stop);
@@ -34,9 +34,35 @@ namespace MiniSupermarket.WinForms
                 return;
             }
 
+            ApplyPermissions();
             await LoadCustomersComboAsync();
             await LoadProductsComboAsync();
             await LoadOrdersAsync();
+        }
+
+        private void ApplyPermissions()
+        {
+            bool isAdmin = SessionManager.IsAdmin;
+
+            btnAdd.Enabled = isAdmin;
+            btnUpdate.Enabled = isAdmin;
+            btnDelete.Enabled = isAdmin;
+
+            cboCustomer.Enabled = isAdmin;
+            cboProduct.Enabled = isAdmin;
+            numQuantity.Enabled = isAdmin;
+            cboStatus.Enabled = isAdmin;
+            txtNote.ReadOnly = !isAdmin;
+
+            btnSearch.Enabled = true;
+            btnLoad.Enabled = true;
+
+            lblCrudHeader.Text = isAdmin
+                ? "THÔNG TIN HÓA ĐƠN"
+                : "THÔNG TIN HÓA ĐƠN (CHỈ XEM)";
+            Text = isAdmin
+                ? "Quản lý hóa đơn"
+                : "Quản lý hóa đơn (Chỉ xem)";
         }
 
         private async Task LoadCustomersComboAsync()
@@ -172,7 +198,11 @@ namespace MiniSupermarket.WinForms
 
         private async void btnAdd_Click(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin) return;
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chỉ Admin mới có quyền thêm hóa đơn!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             if (cboProduct.SelectedValue is not int productId || productId <= 0)
             {
@@ -214,7 +244,11 @@ namespace MiniSupermarket.WinForms
 
         private async void btnUpdate_Click(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin) return;
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chỉ Admin mới có quyền sửa hóa đơn!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             if (!int.TryParse(txtOrderId.Text, out int orderId))
             {
@@ -333,12 +367,15 @@ namespace MiniSupermarket.WinForms
 
         private void ClearInputs()
         {
+            bool isAdmin = SessionManager.IsAdmin;
             txtOrderId.Clear();
             txtTotalAmount.Text = "0";
             txtNote.Clear();
-            cboCustomer.Enabled = true;
-            cboProduct.Enabled = true;
-            numQuantity.Enabled = true;
+            cboCustomer.Enabled = isAdmin;
+            cboProduct.Enabled = isAdmin;
+            numQuantity.Enabled = isAdmin;
+            cboStatus.Enabled = isAdmin;
+            txtNote.ReadOnly = !isAdmin;
             numQuantity.Value = 1;
             if (cboCustomer.Items.Count > 0) cboCustomer.SelectedIndex = 0;
             if (cboProduct.Items.Count > 0) cboProduct.SelectedIndex = 0;

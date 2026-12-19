@@ -36,7 +36,7 @@ namespace MiniSupermarket.WinForms
             ApplyPermissions();
         }
 
-        // Phân quyền người dùng: Admin và Warehouse được phép thêm/sửa/xóa sản phẩm
+        // Phân quyền người dùng: Admin và Warehouse được phép thêm/sửa/xóa sản phẩm; Cashier chỉ xem
         private void ApplyPermissions()
         {
             bool canManage = SessionManager.IsAdmin || SessionManager.IsWarehouse;
@@ -44,20 +44,45 @@ namespace MiniSupermarket.WinForms
             btnAdd.Enabled = canManage;
             btnUpdate.Enabled = canManage;
             btnDelete.Enabled = canManage;
-            btnDelete.Text = canManage ? "Xóa" : "Xóa";
+            btnDelete.Text = "Xóa";
 
+            txtBarcode.ReadOnly = !canManage;
+            txtProductName.ReadOnly = !canManage;
+            cboCategory.Enabled = canManage;
+            txtPrice.ReadOnly = !canManage;
+            txtStockQuantity.ReadOnly = !canManage;
+
+            txtKeyword.Enabled = true;
+            cboFilterCategory.Enabled = true;
             btnSearch.Enabled = true;
             btnLoad.Enabled = true;
 
+            lblCrudHeader.Text = canManage
+                ? "THÔNG TIN SẢN PHẨM"
+                : "THÔNG TIN SẢN PHẨM (CHỈ XEM)";
+
             if (SessionManager.IsLoggedIn)
             {
-                Text = $"Quản lý sản phẩm - Quyền hiện tại: {SessionManager.CurrentRole}";
+                Text = canManage
+                    ? $"Quản lý sản phẩm - Quyền hiện tại: {SessionManager.CurrentRole}"
+                    : $"Quản lý sản phẩm (Chỉ xem) - Quyền hiện tại: {SessionManager.CurrentRole}";
             }
         }
 
         // LOAD FORM: Áp dụng phân quyền, tải danh mục và danh sách sản phẩm
         private async void FormProductManagement_Load(object? sender, EventArgs e)
         {
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse && !SessionManager.IsCashier)
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền truy cập quản lý sản phẩm!",
+                    "Từ chối truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Stop);
+                Close();
+                return;
+            }
+
             ApplyPermissions();
             await LoadCategoriesAsync();
             await LoadProductsAsync();
@@ -266,6 +291,16 @@ namespace MiniSupermarket.WinForms
         // POST: Thêm sản phẩm
         private async void btnAdd_Click(object? sender, EventArgs e)
         {
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse)
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền thêm sản phẩm!\nChỉ Admin hoặc Thủ kho mới được thực hiện chức năng này.",
+                    "Từ chối truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             if (!ValidateInputs(out decimal price, out int stockQuantity, out int categoryId))
                 return;
 
@@ -304,6 +339,16 @@ namespace MiniSupermarket.WinForms
         // PUT: Cập nhật sản phẩm
         private async void btnUpdate_Click(object? sender, EventArgs e)
         {
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse)
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền sửa sản phẩm!\nChỉ Admin hoặc Thủ kho mới được thực hiện chức năng này.",
+                    "Từ chối truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             if (!int.TryParse(txtProductId.Text, out int id))
             {
                 MessageBox.Show("Vui lòng chọn sản phẩm cần sửa!");
@@ -444,7 +489,10 @@ namespace MiniSupermarket.WinForms
                 cboCategory.SelectedIndex = 0;
             }
 
-            txtBarcode.Focus();
+            if (SessionManager.IsAdmin || SessionManager.IsWarehouse)
+            {
+                txtBarcode.Focus();
+            }
         }
     }
 

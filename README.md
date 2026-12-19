@@ -51,12 +51,12 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 | :--- | :--- | :--- | :--- |
 | **`FormPOS.cs`** | Quầy bán hàng POS: quét mã vạch (`Enter`), giỏ hàng (tăng/giảm/xóa dòng), tra cứu khách hàng thành viên theo SĐT, tính tiền thừa thời gian thực, thanh toán nhanh (`F9`) | `GET products/barcode/{barcode}`, `GET customers/phone/{phone}`, `POST orders/checkout` | `Admin`, `Cashier` |
 | **`FormCategoryManagement.cs`** | Quản lý danh mục nhóm hàng thực phẩm sạch (CRUD & tìm kiếm) | `/api/categories` | `Admin`, `Warehouse` |
-| **`FormProductManagement.cs`** | Quản lý sản phẩm & tồn kho (CRUD, lọc nhóm hàng, tìm kiếm) | `/api/products`, `GET categories` | `Admin`, `Warehouse` |
+| **`FormProductManagement.cs`** | Quản lý sản phẩm & tồn kho (CRUD, lọc nhóm hàng, tìm kiếm) | `/api/products`, `GET categories` | `Admin`, `Warehouse` *(toàn quyền)*, `Cashier` *(chỉ xem/lọc/tìm kiếm)* |
 | **`FormCustomerManagement.cs`** | Quản lý khách hàng thành viên, điểm thưởng & hạng thẻ | `/api/customers` | `Admin`, `Cashier` |
 | **`FormQuickReport.cs`** | *(Bài tập mở rộng)* Báo cáo doanh thu nhanh theo ngày: 3 thẻ KPI (`lblTotalOrders`, `lblTotalRevenue`, `lblBestSeller`) & danh sách hóa đơn | `GET orders/quick-report?date=...` | Chỉ `Admin` |
 | **`FormUserManagement.cs`** | Quản trị tài khoản nhân viên: thêm, sửa, xóa, đổi vai trò (`Admin`/`Cashier`/`Warehouse`), **khóa/mở khóa tài khoản** | `/api/users`, `PUT users/{id}/toggle-lock` | Chỉ `Admin` |
-| **`FormOrderManagement.cs`** | Quản lý hóa đơn (bố cục 3 phần CRUD): xem, tìm kiếm, tạo nhanh, cập nhật trạng thái/ghi chú, xóa (hoàn kho) | `/api/orders` | Chỉ `Admin` |
-| **`FormOrderDetailManagement.cs`** | Quản lý chi tiết hóa đơn (bố cục 3 phần CRUD): lọc theo hóa đơn, tìm kiếm, thêm/sửa số lượng/xóa (tự đồng bộ tồn kho & tổng tiền) | `/api/orderdetails` | Chỉ `Admin` |
+| **`FormOrderManagement.cs`** | Quản lý hóa đơn (bố cục 3 phần CRUD): xem, tìm kiếm, tạo nhanh, cập nhật trạng thái/ghi chú, xóa (hoàn kho) | `/api/orders` | `Admin` *(toàn quyền)*, `Cashier` *(chỉ xem/tìm kiếm)* |
+| **`FormOrderDetailManagement.cs`** | Quản lý chi tiết hóa đơn (bố cục 3 phần CRUD): lọc theo hóa đơn, tìm kiếm, thêm/sửa số lượng/xóa (tự đồng bộ tồn kho & tổng tiền) | `/api/orderdetails` | `Admin` *(toàn quyền)*, `Cashier` *(chỉ xem/lọc/tìm kiếm)* |
 
 ---
 
@@ -70,7 +70,7 @@ Hệ thống áp dụng **bảo vệ phân quyền 3 lớp**:
 | Vai trò (`Role`) | Form mở mặc định | Các Form được cấp phép | Quyền hạn bị chặn |
 | :--- | :--- | :--- | :--- |
 | **`Admin`** | `FormCategoryManagement` | Tất cả **8 Form** (`POS`, `Category`, `Product`, `Customer`, `QuickReport`, `UserManagement`, `OrderManagement`, `OrderDetailManagement`) | Không bị chặn (Toàn quyền hệ thống) |
-| **`Cashier`** | `FormPOS` | `FormPOS`, `FormCustomerManagement` | Quản lý danh mục, sản phẩm/tồn kho, xem báo cáo doanh thu, quản lý tài khoản, **quản lý hóa đơn & chi tiết hóa đơn** |
+| **`Cashier`** | `FormPOS` | `FormPOS`, `FormProductManagement` *(chỉ xem)*, `FormCustomerManagement`, `FormOrderManagement` *(chỉ xem)*, `FormOrderDetailManagement` *(chỉ xem)* | Quản lý danh mục, **thêm/sửa/xóa sản phẩm/tồn kho**, xem báo cáo doanh thu, quản lý tài khoản, **thêm/sửa/xóa hóa đơn & chi tiết hóa đơn** |
 | **`Warehouse`** | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` | Bán hàng POS, quản lý khách hàng, xem báo cáo doanh thu, quản lý tài khoản, **quản lý hóa đơn & chi tiết hóa đơn** |
 
 ### Bộ 15 Tài khoản Mẫu Kiểm thử RBAC (Mật khẩu ban đầu: `123456`, mã hóa SHA-256)
@@ -121,8 +121,8 @@ Update-Database
 * **Nhóm hàng (`/api/categories`):** `GET`, `GET /{id}`, `GET /search?keyword=...` (`Admin,Cashier,Warehouse`); `POST`, `PUT /{id}`, `DELETE /{id}` (`Admin,Warehouse`)
 * **Sản phẩm (`/api/products`):** `GET`, `GET /{id}`, `GET /barcode/{barcode}`, `GET /search?keyword=...`, `GET /by-category/{categoryId}` (`Admin,Cashier,Warehouse`); `POST`, `PUT /{id}`, `DELETE /{id}` (`Admin,Warehouse`)
 * **Khách hàng (`/api/customers`, `Admin,Cashier`):** `GET`, `GET /{id}`, `GET /phone/{phone}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
-* **Đơn hàng (`/api/orders`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `POST /checkout`, `PUT /{id}` (`Admin,Cashier`); `GET /quick-report?date=yyyy-MM-dd` *(chỉ `Admin`)*; `DELETE /{id}` *(chỉ `Admin`)*
-* **Chi tiết đơn hàng (`/api/orderdetails`, chỉ `Admin`):** `GET`, `GET /by-order/{orderId}`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}`
+* **Đơn hàng (`/api/orders`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST /checkout` (`Admin,Cashier`); `POST`, `PUT /{id}`, `GET /quick-report?date=yyyy-MM-dd`, `DELETE /{id}` *(chỉ `Admin`)*
+* **Chi tiết đơn hàng (`/api/orderdetails`):** `GET`, `GET /by-order/{orderId}`, `GET /{id}` (`Admin,Cashier`); `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
 
 ---
 
@@ -131,7 +131,7 @@ Update-Database
 2. Nhấn **F5** để khởi chạy (`MiniSupermarket.API` sẽ tự động áp dụng Migration cập nhật 15 tài khoản RBAC và 15 địa chỉ khách hàng mới).
 3. Kiểm thử đăng nhập tại `FormLogin` với 3 vai trò:
    * `admin01 / 123456` → mở mặc định `FormCategoryManagement`, Sidebar hiển thị đủ **6 nút** (bao gồm Báo cáo doanh thu & Quản trị tài khoản).
-   * `cashier01 / 123456` → mở mặc định `FormPOS`, Sidebar chỉ hiển thị **2 nút** (`Bán hàng (POS)`, `Quản lý Khách hàng`).
+   * `cashier01 / 123456` → mở mặc định `FormPOS`, Sidebar hiển thị **5 nút** (`Bán hàng (POS)`, `Quản lý Sản phẩm` *(chỉ xem)*, `Quản lý Khách hàng`, `Quản lý Hóa đơn` *(chỉ xem)*, `Chi tiết Hóa đơn` *(chỉ xem)*).
    * `ware01 / 123456` → mở mặc định `FormProductManagement`, Sidebar chỉ hiển thị **2 nút** (`Quản lý Danh mục`, `Quản lý Sản phẩm`).
 4. Thử quét mã vạch `8936000000001` trên `FormPOS`, nhập SĐT `0901122334` để tích điểm, và nhấn `F9` thanh toán.
 5. Đăng nhập `admin01`, vào **Báo cáo Doanh thu** chọn ngày `12/12/2026` (hoặc ngày vừa thanh toán POS) để xem 3 thẻ KPI cập nhật.
