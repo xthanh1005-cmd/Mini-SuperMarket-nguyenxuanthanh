@@ -174,7 +174,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
-                            Address = "12 Nguyễn Huệ, Phường Bến Nghé, TP. Hồ Chí Minh",
+                            Address = "12 Nguyễn Huệ, Phường Sài Gòn, TP. Hồ Chí Minh",
                             CustomerName = "Nguyễn Văn A",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
@@ -183,7 +183,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 2,
-                            Address = "45 Võ Văn Tần, Phường Võ Thị Sáu, TP. Hồ Chí Minh",
+                            Address = "45 Võ Văn Tần, Phường Xuân Hòa, TP. Hồ Chí Minh",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
@@ -192,7 +192,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 3,
-                            Address = "88 Quang Trung, Phường 10, TP. Hồ Chí Minh",
+                            Address = "88 Quang Trung, Phường Gò Vấp, TP. Hồ Chí Minh",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
@@ -201,7 +201,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 4,
-                            Address = "125 Điện Biên Phủ, Phường 15, TP. Hồ Chí Minh",
+                            Address = "125 Điện Biên Phủ, Phường Gia Định, TP. Hồ Chí Minh",
                             CustomerName = "Phạm Hồng Nhung",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0988456789",
@@ -210,7 +210,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 5,
-                            Address = "64 Phan Xích Long, Phường 2, TP. Hồ Chí Minh",
+                            Address = "64 Phan Xích Long, Phường Cầu Kiệu, TP. Hồ Chí Minh",
                             CustomerName = "Võ Thành Nam",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0909567890",
@@ -219,7 +219,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 6,
-                            Address = "210 Võ Văn Ngân, Phường Bình Thọ, TP. Hồ Chí Minh",
+                            Address = "210 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh",
                             CustomerName = "Đặng Minh Khôi",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0937112233",
@@ -228,7 +228,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 7,
-                            Address = "35 Trần Hưng Đạo, Phường 6, TP. Hồ Chí Minh",
+                            Address = "35 Trần Hưng Đạo, Phường An Đông, TP. Hồ Chí Minh",
                             CustomerName = "Hoàng Thị Mai",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0912345671",
@@ -237,7 +237,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 8,
-                            Address = "102 Nguyễn Thị Thập, Phường Tân Phú, TP. Hồ Chí Minh",
+                            Address = "102 Nguyễn Thị Thập, Phường Tân Mỹ, TP. Hồ Chí Minh",
                             CustomerName = "Bùi Đức Thắng",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0912345672",
@@ -246,7 +246,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 9,
-                            Address = "78 Ba Tháng Hai, Phường 12, TP. Hồ Chí Minh",
+                            Address = "78 Ba Tháng Hai, Phường Hòa Hưng, TP. Hồ Chí Minh",
                             CustomerName = "Ngô Bảo Ngọc",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0912345673",
@@ -255,7 +255,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 10,
-                            Address = "156 Cộng Hòa, Phường 13, TP. Hồ Chí Minh",
+                            Address = "156 Cộng Hòa, Phường Tân Bình, TP. Hồ Chí Minh",
                             CustomerName = "Đỗ Quang Huy",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0912345674",
@@ -264,7 +264,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 11,
-                            Address = "29 Lũy Bán Bích, Phường Tân Thới Hòa, TP. Hồ Chí Minh",
+                            Address = "29 Lũy Bán Bích, Phường Tân Phú, TP. Hồ Chí Minh",
                             CustomerName = "Vũ Thảo Vy",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0912345675",
@@ -273,7 +273,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 12,
-                            Address = "91 Tên Lửa, Phường Bình Trị Đông B, TP. Hồ Chí Minh",
+                            Address = "91 Tên Lửa, Phường An Lạc, TP. Hồ Chí Minh",
                             CustomerName = "Lý Minh Tuấn",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0912345676",
@@ -282,7 +282,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 13,
-                            Address = "54 Nguyễn Ái Quốc, Phường Tân Tiến, Tỉnh Đồng Nai",
+                            Address = "54 Nguyễn Ái Quốc, Phường Tam Hiệp, Tỉnh Đồng Nai",
                             CustomerName = "Trương Ngọc Ánh",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0912345677",
@@ -291,7 +291,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 14,
-                            Address = "180 Cách Mạng Tháng Tám, Phường Phú Cường, Tỉnh Bình Dương",
+                            Address = "180 Cách Mạng Tháng Tám, Phường Thủ Dầu Một, TP. Hồ Chí Minh",
                             CustomerName = "Phan Quốc Bảo",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0912345678",
@@ -300,7 +300,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 15,
-                            Address = "23 Trần Phú, Phường 3, Tỉnh Lâm Đồng",
+                            Address = "23 Trần Phú, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
                             CustomerName = "Dương Thanh Trúc",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0912345679",
@@ -880,137 +880,137 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 1,
-                            FullName = "Quản trị viên Organic Farm",
+                            FullName = "Nguyễn Quản Trị",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Admin",
-                            Username = "admin"
+                            Username = "admin01"
                         },
                         new
                         {
                             UserId = 2,
-                            FullName = "Nhân viên Thu ngân",
+                            FullName = "Trần Giám Đốc",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier"
+                            Role = "Admin",
+                            Username = "admin02"
                         },
                         new
                         {
                             UserId = 3,
-                            FullName = "Nguyễn Thị Lan",
+                            FullName = "Lê Thu Ngân",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Cashier",
-                            Username = "cashier2"
+                            Username = "cashier01"
                         },
                         new
                         {
                             UserId = 4,
-                            FullName = "Trần Minh Quân",
+                            FullName = "Phạm Bán Hàng",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Cashier",
-                            Username = "cashier3"
+                            Username = "cashier02"
                         },
                         new
                         {
                             UserId = 5,
-                            FullName = "Lê Hoàng Phúc",
+                            FullName = "Hoàng Thu Ngân",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Admin",
-                            Username = "manager"
+                            Role = "Cashier",
+                            Username = "cashier03"
                         },
                         new
                         {
                             UserId = 6,
-                            FullName = "Phạm Thu Hà",
+                            FullName = "Vũ Thị Quầy",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Cashier",
-                            Username = "cashier4"
+                            Username = "cashier04"
                         },
                         new
                         {
                             UserId = 7,
-                            FullName = "Võ Minh Tâm",
+                            FullName = "Đỗ Bán Lẻ",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Cashier",
-                            Username = "cashier5"
+                            Username = "cashier05"
                         },
                         new
                         {
                             UserId = 8,
-                            FullName = "Đoàn Thanh Hương",
+                            FullName = "Ngô Quản Kho",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier6"
+                            Role = "Warehouse",
+                            Username = "ware01"
                         },
                         new
                         {
                             UserId = 9,
-                            FullName = "Bùi Gia Kiệt",
+                            FullName = "Bùi Kiểm Kê",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier7"
+                            Role = "Warehouse",
+                            Username = "ware02"
                         },
                         new
                         {
                             UserId = 10,
-                            FullName = "Hồ Phương Thảo",
+                            FullName = "Dương Thủ Kho",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier8"
+                            Role = "Warehouse",
+                            Username = "ware03"
                         },
                         new
                         {
                             UserId = 11,
-                            FullName = "Mai Văn Dũng",
+                            FullName = "Lý Nhập Hàng",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier9"
+                            Role = "Warehouse",
+                            Username = "ware04"
                         },
                         new
                         {
                             UserId = 12,
-                            FullName = "Tạ Kim Oanh",
+                            FullName = "Đặng Hỗ Trợ",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier10"
+                            Role = "Admin",
+                            Username = "admin_backup"
                         },
                         new
                         {
                             UserId = 13,
-                            FullName = "Lâm Hữu Tài",
+                            FullName = "Hồ Ca Chiều",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Cashier",
-                            Username = "cashier11"
+                            Username = "cashier06"
                         },
                         new
                         {
                             UserId = 14,
-                            FullName = "Chu Bảo Châu",
+                            FullName = "Trương Vận Chuyển",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-                            Role = "Cashier",
-                            Username = "cashier12"
+                            Role = "Warehouse",
+                            Username = "ware05"
                         },
                         new
                         {
                             UserId = 15,
-                            FullName = "Nguyễn Xuân Thành",
+                            FullName = "Mai Giám Sát",
                             IsActive = true,
                             PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
                             Role = "Admin",
-                            Username = "admin2"
+                            Username = "supervisor"
                         });
                 });
 

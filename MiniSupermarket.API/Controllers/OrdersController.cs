@@ -38,6 +38,20 @@ namespace MiniSupermarket.API.Controllers
             public string? Note { get; set; }
         }
 
+        public sealed class CheckoutItemDto
+        {
+            public int ProductId { get; set; }
+            public int Quantity { get; set; }
+            public decimal UnitPrice { get; set; }
+        }
+
+        public sealed class CheckoutRequestDto
+        {
+            public string? CashierUsername { get; set; }
+            public string? CustomerPhone { get; set; }
+            public List<CheckoutItemDto> Items { get; set; } = new();
+        }
+
         // 1. READ: Lấy toàn bộ đơn hàng (mới nhất trước)
         [HttpGet]
         public async Task<IActionResult> GetAll()
@@ -259,6 +273,178 @@ namespace MiniSupermarket.API.Controllers
                 await transaction.RollbackAsync();
                 throw;
             }
+        }
+
+        // 4b. CHECKOUT POS: Thanh toán giỏ hàng tại quầy POS (POST /api/orders/checkout)
+        [HttpPost("checkout")]
+        [Authorize(Roles = "Admin,Cashier")]
+        public async Task<IActionResult> Checkout([FromBody] CheckoutRequestDto request)
+        {
+            if (request.Items == null || request.Items.Count == 0)
+            {
+                return BadRequest(new { message = "Giỏ hàng đang trống!" });
+            }
+
+            int userId = await ResolveCurrentUserIdAsync();
+            if (userId <= 0 && !string.IsNullOrWhiteSpace(request.CashierUsername))
+            {
+                string trimmedUsername = request.CashierUsername.Trim();
+                var cashier = await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Username == trimmedUsername);
+                if (cashier != null)
+                {
+                    userId = cashier.UserId;
+                }
+            }
+
+            if (userId <= 0)
+            {
+                return Unauthorized(new { message = "Không xác định được nhân viên thu ngân!" });
+            }
+
+            Customer? customer = null;
+            if (!string.IsNullOrWhiteSpace(request.CustomerPhone))
+            {
+                string phone = request.CustomerPhone.Trim();
+                customer = await _context.Customers.FirstOrDefaultAsync(c => c.PhoneNumber == phone);
+            }
+
+            var groupedItems = request.Items
+                .GroupBy(i => i.ProductId)
+                .Select(g => new { ProductId = g.Key, Quantity = g.Sum(x => x.Quantity) })
+                .ToList();
+
+            if (groupedItems.Any(i => i.Quantity <= 0))
+            {
+                return BadRequest(new { message = "Số lượng sản phẩm phải lớn hơn 0!" });
+            }
+
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var orderDetails = new List<OrderDetail>();
+                decimal totalAmount = 0m;
+
+                foreach (var item in groupedItems)
+                {
+                    var product = await _context.Products.FindAsync(item.ProductId);
+                    if (product == null)
+                    {
+                        return BadRequest(new { message = $"Không tìm thấy sản phẩm ID = {item.ProductId}!" });
+                    }
+
+                    if (product.StockQuantity < item.Quantity)
+                    {
+                        return BadRequest(new
+                        {
+                            message = $"Sản phẩm '{product.ProductName}' chỉ còn {product.StockQuantity} trong kho!"
+                        });
+                    }
+
+                    product.StockQuantity -= item.Quantity;
+
+                    decimal subTotal = product.Price * item.Quantity;
+                    totalAmount += subTotal;
+
+                    orderDetails.Add(new OrderDetail
+                    {
+                        ProductId = product.ProductId,
+                        Quantity = item.Quantity,
+                        UnitPrice = product.Price,
+                        SubTotal = subTotal
+                    });
+                }
+
+                var order = new Order
+                {
+                    OrderDate = DateTime.Now,
+                    TotalAmount = totalAmount,
+                    Status = "Hoàn thành",
+                    Note = "Thanh toán tại quầy POS",
+                    CustomerId = customer?.CustomerId,
+                    UserId = userId,
+                    OrderDetails = orderDetails
+                };
+
+                _context.Orders.Add(order);
+
+                if (customer != null)
+                {
+                    customer.RewardPoints += (int)(totalAmount / 10000m);
+                    customer.MembershipRank = customer.RewardPoints switch
+                    {
+                        >= 500 => "Bạch Kim",
+                        >= 150 => "Vàng",
+                        >= 50 => "Bạc",
+                        _ => "Chuẩn"
+                    };
+                }
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return Ok(new
+                {
+                    orderId = order.OrderId,
+                    orderDate = order.OrderDate,
+                    totalAmount = order.TotalAmount,
+                    customerName = customer?.CustomerName ?? "Khách vãng lai"
+                });
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
+
+        // 4c. QUICK REPORT: Báo cáo doanh thu nhanh theo ngày (Chỉ Admin)
+        [HttpGet("quick-report")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> GetQuickReport([FromQuery] DateTime? date)
+        {
+            DateTime start = (date ?? DateTime.Today).Date;
+            DateTime end = start.AddDays(1);
+
+            var orders = await _context.Orders
+                .AsNoTracking()
+                .Where(o => o.OrderDate >= start && o.OrderDate < end)
+                .OrderByDescending(o => o.OrderDate)
+                .Select(o => new
+                {
+                    o.OrderId,
+                    o.OrderDate,
+                    o.TotalAmount,
+                    o.Status,
+                    o.Note,
+                    CustomerName = o.Customer != null ? o.Customer.CustomerName : "Khách lẻ",
+                    StaffName = o.User != null ? o.User.FullName : "",
+                    ItemCount = o.OrderDetails != null ? o.OrderDetails.Sum(d => d.Quantity) : 0
+                })
+                .ToListAsync();
+
+            var bestSeller = await _context.OrderDetails
+                .AsNoTracking()
+                .Where(d => d.Order != null && d.Order.OrderDate >= start && d.Order.OrderDate < end)
+                .GroupBy(d => new { d.ProductId, ProductName = d.Product != null ? d.Product.ProductName : "" })
+                .Select(g => new
+                {
+                    g.Key.ProductName,
+                    TotalQuantity = g.Sum(x => x.Quantity)
+                })
+                .OrderByDescending(x => x.TotalQuantity)
+                .FirstOrDefaultAsync();
+
+            return Ok(new
+            {
+                date = start.ToString("yyyy-MM-dd"),
+                totalOrders = orders.Count,
+                totalRevenue = orders.Sum(o => o.TotalAmount),
+                bestSellerProductName = bestSeller != null && !string.IsNullOrWhiteSpace(bestSeller.ProductName)
+                    ? bestSeller.ProductName
+                    : "Chưa có dữ liệu",
+                bestSellerQuantity = bestSeller?.TotalQuantity ?? 0,
+                orders
+            });
         }
 
         // 5. UPDATE: Cập nhật trạng thái và ghi chú đơn hàng

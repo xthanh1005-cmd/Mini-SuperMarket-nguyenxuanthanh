@@ -49,25 +49,14 @@ namespace MiniSupermarket.WinForms
         // ==========================================
         private void ApplyPermissions()
         {
-            bool isAdmin = string.Equals(
-                SessionManager.CurrentRole,
-                "Admin",
-                StringComparison.OrdinalIgnoreCase
-            );
+            bool canManage = SessionManager.IsAdmin || SessionManager.IsWarehouse;
 
-            bool canAddOrEdit = isAdmin || string.Equals(
-                SessionManager.CurrentRole,
-                "Cashier",
-                StringComparison.OrdinalIgnoreCase
-            );
+            // Admin và Warehouse (thủ kho) đều được thêm, sửa, xóa nhóm hàng
+            btnAdd.Enabled = canManage;
+            btnUpdate.Enabled = canManage;
+            btnDelete.Enabled = canManage;
+            btnDelete.Text = canManage ? "Xóa" : "Xóa (Admin/Kho)";
 
-            // Admin và Cashier (nhân viên) đều được thêm, sửa; chỉ Admin được xóa
-            btnAdd.Enabled = canAddOrEdit;
-            btnUpdate.Enabled = canAddOrEdit;
-            btnDelete.Enabled = isAdmin;
-            btnDelete.Text = isAdmin ? "Xóa" : "Xóa (Chỉ Admin)";
-
-            // Admin và Cashier đều được tìm kiếm, tải lại
             btnSearch.Enabled = true;
             btnLoad.Enabled = true;
 
@@ -334,17 +323,17 @@ namespace MiniSupermarket.WinForms
         // ==========================================
         // 10. DELETE: XÓA NHÓM HÀNG
         // DELETE /api/categories/{id}
-        // CHỈ ADMIN
+        // ADMIN VÀ WAREHOUSE
         // ==========================================
         private async void btnDelete_Click(
             object sender,
             EventArgs e)
         {
-            if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse)
             {
                 MessageBox.Show(
                     "Bạn không có quyền xóa nhóm hàng!\n" +
-                    "Chỉ Admin mới được thực hiện chức năng này.",
+                    "Chỉ Admin hoặc Thủ kho mới được thực hiện chức năng này.",
                     "Từ chối truy cập",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning

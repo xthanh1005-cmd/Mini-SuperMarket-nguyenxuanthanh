@@ -30,6 +30,8 @@ namespace MiniSupermarket.WinForms
         private Button btnAdd = null!;
         private Button btnUpdate = null!;
         private Button btnDelete = null!;
+        private Button btnResetPassword = null!;
+        private Button btnToggleLock = null!;
         private Button btnSearch = null!;
 
         protected override void Dispose(bool disposing)
@@ -69,6 +71,8 @@ namespace MiniSupermarket.WinForms
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
+            btnResetPassword = new Button();
+            btnToggleLock = new Button();
             btnSearch = new Button();
 
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
@@ -79,8 +83,8 @@ namespace MiniSupermarket.WinForms
             // FORM
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 720);
-            MinimumSize = new Size(900, 650);
+            ClientSize = new Size(1000, 620);
+            MinimumSize = new Size(0, 0);
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý tài khoản";
             Font = new Font("Segoe UI", 9F);
@@ -96,6 +100,7 @@ namespace MiniSupermarket.WinForms
             grpSearch.Text = "Tìm kiếm tài khoản";
             grpSearch.Location = new Point(25, 65);
             grpSearch.Size = new Size(950, 85);
+            grpSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
             lblKeyword.Text = "Từ khóa:";
             lblKeyword.Location = new Point(20, 38);
@@ -124,6 +129,7 @@ namespace MiniSupermarket.WinForms
             grpInformation.Text = "Thông tin tài khoản";
             grpInformation.Location = new Point(25, 160);
             grpInformation.Size = new Size(950, 220);
+            grpInformation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
             lblUserId.Text = "Mã tài khoản:";
             lblUserId.Location = new Point(25, 40);
@@ -185,24 +191,34 @@ namespace MiniSupermarket.WinForms
 
             // BUTTONS
             btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(180, 400);
+            btnAdd.Location = new Point(25, 400);
             btnAdd.Size = new Size(130, 38);
             btnAdd.Click += btnAdd_Click;
 
             btnUpdate.Text = "Sửa";
-            btnUpdate.Location = new Point(350, 400);
+            btnUpdate.Location = new Point(170, 400);
             btnUpdate.Size = new Size(130, 38);
             btnUpdate.Click += btnUpdate_Click;
 
             btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(520, 400);
+            btnDelete.Location = new Point(315, 400);
             btnDelete.Size = new Size(130, 38);
             btnDelete.Click += btnDelete_Click;
+
+            btnResetPassword.Text = "Đặt lại MK";
+            btnResetPassword.Location = new Point(460, 400);
+            btnResetPassword.Size = new Size(140, 38);
+            btnResetPassword.Click += btnResetPassword_Click;
+
+            btnToggleLock.Text = "Khóa / Mở khóa";
+            btnToggleLock.Location = new Point(615, 400);
+            btnToggleLock.Size = new Size(155, 38);
+            btnToggleLock.Click += btnToggleLock_Click;
 
             // DATAGRIDVIEW
             dgvUsers.Name = "dgvUsers";
             dgvUsers.Location = new Point(25, 455);
-            dgvUsers.Size = new Size(950, 235);
+            dgvUsers.Size = new Size(950, 145);
             dgvUsers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvUsers.BackgroundColor = Color.White;
             dgvUsers.BorderStyle = BorderStyle.FixedSingle;
@@ -223,6 +239,8 @@ namespace MiniSupermarket.WinForms
             Controls.Add(btnAdd);
             Controls.Add(btnUpdate);
             Controls.Add(btnDelete);
+            Controls.Add(btnResetPassword);
+            Controls.Add(btnToggleLock);
             Controls.Add(dgvUsers);
 
             Load += FormUserManagement_Load;

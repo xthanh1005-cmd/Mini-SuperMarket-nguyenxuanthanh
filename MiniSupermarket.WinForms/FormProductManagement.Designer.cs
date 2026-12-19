@@ -85,8 +85,8 @@ namespace MiniSupermarket.WinForms
             // FORM
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 720);
-            MinimumSize = new Size(900, 650);
+            ClientSize = new Size(1000, 620);
+            MinimumSize = new Size(0, 0);
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý sản phẩm";
             Font = new Font("Segoe UI", 9F);
@@ -102,6 +102,7 @@ namespace MiniSupermarket.WinForms
             grpSearch.Text = "Tìm kiếm & lọc sản phẩm";
             grpSearch.Location = new Point(25, 65);
             grpSearch.Size = new Size(950, 85);
+            grpSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
             lblKeyword.Text = "Từ khóa:";
             lblKeyword.Location = new Point(20, 38);
@@ -141,6 +142,7 @@ namespace MiniSupermarket.WinForms
             grpInformation.Text = "Thông tin sản phẩm";
             grpInformation.Location = new Point(25, 160);
             grpInformation.Size = new Size(950, 220);
+            grpInformation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
             // PRODUCT ID
             lblProductId.Text = "Mã sản phẩm:";
@@ -231,7 +233,7 @@ namespace MiniSupermarket.WinForms
             // DATAGRIDVIEW
             dgvProducts.Name = "dgvProducts";
             dgvProducts.Location = new Point(25, 455);
-            dgvProducts.Size = new Size(950, 235);
+            dgvProducts.Size = new Size(950, 145);
 
             dgvProducts.Anchor =
                 AnchorStyles.Top |

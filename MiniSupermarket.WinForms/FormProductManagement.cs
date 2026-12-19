@@ -36,24 +36,16 @@ namespace MiniSupermarket.WinForms
             ApplyPermissions();
         }
 
-        // Phân quyền người dùng: chỉ Admin được phép xóa sản phẩm
+        // Phân quyền người dùng: Admin và Warehouse được phép thêm/sửa/xóa sản phẩm
         private void ApplyPermissions()
         {
-            bool isAdmin = string.Equals(
-                SessionManager.CurrentRole,
-                "Admin",
-                StringComparison.OrdinalIgnoreCase);
+            bool canManage = SessionManager.IsAdmin || SessionManager.IsWarehouse;
 
-            bool canAddOrEdit = isAdmin || string.Equals(
-                SessionManager.CurrentRole,
-                "Cashier",
-                StringComparison.OrdinalIgnoreCase);
-
-            btnAdd.Enabled = canAddOrEdit;
-            btnUpdate.Enabled = canAddOrEdit;
-            btnDelete.Enabled = isAdmin;
-            btnDelete.Text = isAdmin ? "Xóa" : "Xóa (Chỉ Admin)";
-            btnDelete.Width = isAdmin ? 130 : 150;
+            btnAdd.Enabled = canManage;
+            btnUpdate.Enabled = canManage;
+            btnDelete.Enabled = canManage;
+            btnDelete.Text = canManage ? "Xóa" : "Xóa (Admin/Kho)";
+            btnDelete.Width = canManage ? 130 : 150;
 
             btnSearch.Enabled = true;
             btnLoad.Enabled = true;
@@ -319,13 +311,13 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // DELETE: Xóa sản phẩm (Chỉ Admin)
+        // DELETE: Xóa sản phẩm (Admin, Warehouse)
         private async void btnDelete_Click(object? sender, EventArgs e)
         {
-            if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse)
             {
                 MessageBox.Show(
-                    "Bạn không có quyền xóa sản phẩm!\nChỉ Admin mới được thực hiện chức năng này.",
+                    "Bạn không có quyền xóa sản phẩm!\nChỉ Admin hoặc Thủ kho mới được thực hiện chức năng này.",
                     "Từ chối truy cập",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);

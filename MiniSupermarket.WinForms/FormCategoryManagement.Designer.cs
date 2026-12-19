@@ -374,7 +374,7 @@ namespace MiniSupermarket.WinForms
             Controls.Add(layoutRoot);
             Font = new Font("Segoe UI", 9F);
             Margin = new Padding(3, 4, 3, 4);
-            MinimumSize = new Size(800, 600);
+            MinimumSize = new Size(0, 0);
             Name = "FormCategoryManagement";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý nhóm hàng";

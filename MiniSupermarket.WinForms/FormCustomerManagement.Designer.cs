@@ -83,9 +83,8 @@ namespace MiniSupermarket.WinForms
             Name = "FormCustomerManagement";
             Text = "Quản lý khách hàng";
             StartPosition = FormStartPosition.CenterScreen;
-            WindowState = FormWindowState.Maximized;
-            MinimumSize = new Size(850, 650);
-            ClientSize = new Size(1200, 800);
+            MinimumSize = new Size(0, 0);
+            ClientSize = new Size(1020, 620);
 
             Font = new Font("Microsoft Sans Serif", 9F);
 

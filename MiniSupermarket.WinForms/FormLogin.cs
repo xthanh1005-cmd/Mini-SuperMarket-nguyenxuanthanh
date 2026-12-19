@@ -67,24 +67,30 @@ namespace MiniSupermarket.WinForms
                         return;
                     }
 
-                    // Tạo màn hình quản lý chính khi chạy FormLogin độc lập
-                    FormMain mainForm = new FormMain();
+                    // Tạo màn hình khung điều khiển trung tâm (Single-Form Shell)
+                    FormMainShell mainShell = new FormMainShell();
 
-                    // Khi FormMain đóng (đăng xuất),
-                    // hiển thị lại màn hình đăng nhập này
-                    mainForm.FormClosed += (s, args) =>
+                    // Khi FormMainShell đóng: nếu đăng xuất thì quay lại FormLogin, nếu đóng cửa sổ X thì thoát ứng dụng
+                    mainShell.FormClosed += (s, args) =>
                     {
-                        SessionManager.Logout();
-                        txtPassword.Clear();
-                        Show();
-                        Activate();
+                        if (mainShell.IsLoggedOut)
+                        {
+                            SessionManager.Logout();
+                            txtPassword.Clear();
+                            Show();
+                            Activate();
+                        }
+                        else
+                        {
+                            Application.Exit();
+                        }
                     };
 
                     // Ẩn màn hình đăng nhập
                     Hide();
 
-                    // Mở màn hình quản lý chính
-                    mainForm.Show();
+                    // Mở màn hình điều khiển trung tâm
+                    mainShell.Show();
                 }
                 else
                 {

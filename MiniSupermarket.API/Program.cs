@@ -76,6 +76,20 @@ builder.Services.AddSwaggerGen(options =>
 // Khởi tạo ứng dụng
 var app = builder.Build();
 
+// Tự động áp dụng EF Core Migrations khi khởi động API
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var db = scope.ServiceProvider.GetRequiredService<SupermarketDbContext>();
+        db.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[Migration Error] Không thể tự động migrate database: {ex.Message}");
+    }
+}
+
 // Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
 {

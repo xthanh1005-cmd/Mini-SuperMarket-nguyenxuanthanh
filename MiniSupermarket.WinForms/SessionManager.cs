@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace MiniSupermarket.WinForms
 {
-    // Lớp tĩnh lưu trữ phiên làm việc (Token, UserId, Họ tên & Vai trò)
+    // Lớp tĩnh lưu trữ phiên làm việc (Token, UserId, Username, Họ tên & Vai trò)
     // Dùng chung cho toàn bộ các Form
     public static class SessionManager
     {
@@ -18,10 +18,13 @@ namespace MiniSupermarket.WinForms
         // Lưu trữ UserId người dùng đang đăng nhập
         public static int CurrentUserId { get; set; }
 
+        // Lưu trữ tên đăng nhập người dùng
+        public static string CurrentUsername { get; set; } = string.Empty;
+
         // Lưu trữ họ tên hiển thị
         public static string CurrentFullName { get; set; } = string.Empty;
 
-        // Lưu trữ vai trò người dùng (Admin / Cashier)
+        // Lưu trữ vai trò người dùng (Admin / Cashier / Warehouse)
         public static string CurrentRole { get; set; } = string.Empty;
 
         // Kiểm tra trạng thái đăng nhập
@@ -32,13 +35,23 @@ namespace MiniSupermarket.WinForms
         public static bool IsAdmin =>
             string.Equals(CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase);
 
+        // Kiểm tra quyền Cashier
+        public static bool IsCashier =>
+            string.Equals(CurrentRole, "Cashier", StringComparison.OrdinalIgnoreCase);
+
+        // Kiểm tra quyền Warehouse
+        public static bool IsWarehouse =>
+            string.Equals(CurrentRole, "Warehouse", StringComparison.OrdinalIgnoreCase);
+
         // Xóa thông tin phiên làm việc khi đăng xuất
         public static void Logout()
         {
             JwtToken = string.Empty;
             CurrentUserId = 0;
+            CurrentUsername = string.Empty;
             CurrentFullName = string.Empty;
             CurrentRole = string.Empty;
+            ApiClientService.ClearAuthorizationHeader();
         }
     }
 
@@ -50,6 +63,29 @@ namespace MiniSupermarket.WinForms
         {
             BaseAddress = new Uri("https://localhost:7128/api/")
         };
+
+        // Thuộc tính công khai để các Form con gọi API trực tiếp kèm JWT Bearer Token
+        public static HttpClient Client => _client;
+
+        // Gắn Bearer Token mặc định lên HttpClient
+        public static void SetAuthorizationHeader(string token)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                _client.DefaultRequestHeaders.Authorization = null;
+            }
+            else
+            {
+                _client.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+            }
+        }
+
+        // Xóa Bearer Token khi đăng xuất
+        public static void ClearAuthorizationHeader()
+        {
+            _client.DefaultRequestHeaders.Authorization = null;
+        }
 
         // Hàm gọi API đăng nhập và lấy Token
         public static async Task<bool> LoginAsync(
@@ -97,11 +133,20 @@ namespace MiniSupermarket.WinForms
                         ? userId
                         : 0;
 
+                // Lưu Username
+                SessionManager.CurrentUsername =
+                    root.TryGetProperty("username", out var usernameProp)
+                        ? usernameProp.GetString() ?? username.Trim()
+                        : username.Trim();
+
                 // Lưu FullName (nếu có)
                 SessionManager.CurrentFullName =
                     root.TryGetProperty("fullName", out var nameProp)
                         ? nameProp.GetString() ?? string.Empty
                         : string.Empty;
+
+                // Gắn JWT Bearer Token mặc định vào HttpClient dùng chung
+                SetAuthorizationHeader(SessionManager.JwtToken);
 
                 return SessionManager.IsLoggedIn;
             }

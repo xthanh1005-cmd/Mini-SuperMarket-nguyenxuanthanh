@@ -20,6 +20,7 @@ namespace MiniSupermarket.API.Controllers {
 
         // 1. READ: Lấy toàn bộ danh mục từ SQL Server
         [HttpGet]
+        [Authorize(Roles = "Admin,Cashier,Warehouse")]
         public async Task<IActionResult> GetAll() {
             var list = await _context.Categories.AsNoTracking().ToListAsync();
             return Ok(list);
@@ -27,6 +28,7 @@ namespace MiniSupermarket.API.Controllers {
 
         // 2. READ: Lấy chi tiết 1 danh mục theo ID
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin,Cashier,Warehouse")]
         public async Task<IActionResult> GetById(int id) {
             var category = await _context.Categories.FindAsync(id);
             if (category == null) {
@@ -37,6 +39,7 @@ namespace MiniSupermarket.API.Controllers {
 
         // 3. SEARCH: Tìm kiếm qua Query String trên SQL Server
         [HttpGet("search")]
+        [Authorize(Roles = "Admin,Cashier,Warehouse")]
         public async Task<IActionResult> Search([FromQuery] string keyword) {
             if (string.IsNullOrWhiteSpace(keyword)) {
                 return BadRequest(new { message = "Vui lòng nhập từ khóa tìm kiếm!" });
@@ -49,8 +52,9 @@ namespace MiniSupermarket.API.Controllers {
             return Ok(result);
         }
 
-        // 4. CREATE: Thêm mới nhóm hàng vào Database
+        // 4. CREATE: Thêm mới nhóm hàng vào Database (Admin, Warehouse)
         [HttpPost]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Create([FromBody] Category newCat) {
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);
@@ -61,8 +65,9 @@ namespace MiniSupermarket.API.Controllers {
             return CreatedAtAction(nameof(GetById), new { id = newCat.CategoryId }, newCat);
         }
 
-        // 5. UPDATE: Cập nhật nhóm hàng vào Database
+        // 5. UPDATE: Cập nhật nhóm hàng vào Database (Admin, Warehouse)
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Update(int id, [FromBody] Category updateCat) {
             var cat = await _context.Categories.FindAsync(id);
             if (cat == null) {
@@ -75,9 +80,9 @@ namespace MiniSupermarket.API.Controllers {
             return NoContent();
         }
 
-        // 6. DELETE: Xóa nhóm hàng khỏi Database (Chỉ Admin)
+        // 6. DELETE: Xóa nhóm hàng khỏi Database (Admin, Warehouse)
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Delete(int id) {
             var cat = await _context.Categories.FindAsync(id);
             if (cat == null) {

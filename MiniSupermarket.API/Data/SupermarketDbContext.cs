@@ -65,23 +65,23 @@ namespace MiniSupermarket.API.Data {
                 new Category { CategoryId = 15, CategoryName = "Nông sản sấy khô & Đóng gói", Description = "Nấm hương khô, mộc nhĩ, đậu đen xanh lòng, đỗ đỏ" }
             );
 
-            // Nạp sẵn 15 khách hàng mẫu vào SQL Server
+            // Nạp sẵn 15 khách hàng mẫu vào SQL Server (Địa chỉ chuẩn hóa 2 cấp sau sáp nhập 01/07/2025)
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "12 Nguyễn Huệ, Phường Bến Nghé, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 150 },
-                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "45 Võ Văn Tần, Phường Võ Thị Sáu, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 50 },
-                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "88 Quang Trung, Phường 10, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 10 },
-                new Customer { CustomerId = 4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0988456789", Address = "125 Điện Biên Phủ, Phường 15, TP. Hồ Chí Minh", MembershipRank = "Bạch Kim", RewardPoints = 520 },
-                new Customer { CustomerId = 5, CustomerName = "Võ Thành Nam", PhoneNumber = "0909567890", Address = "64 Phan Xích Long, Phường 2, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 80 },
-                new Customer { CustomerId = 6, CustomerName = "Đặng Minh Khôi", PhoneNumber = "0937112233", Address = "210 Võ Văn Ngân, Phường Bình Thọ, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 210 },
-                new Customer { CustomerId = 7, CustomerName = "Hoàng Thị Mai", PhoneNumber = "0912345671", Address = "35 Trần Hưng Đạo, Phường 6, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 25 },
-                new Customer { CustomerId = 8, CustomerName = "Bùi Đức Thắng", PhoneNumber = "0912345672", Address = "102 Nguyễn Thị Thập, Phường Tân Phú, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 95 },
-                new Customer { CustomerId = 9, CustomerName = "Ngô Bảo Ngọc", PhoneNumber = "0912345673", Address = "78 Ba Tháng Hai, Phường 12, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 310 },
-                new Customer { CustomerId = 10, CustomerName = "Đỗ Quang Huy", PhoneNumber = "0912345674", Address = "156 Cộng Hòa, Phường 13, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 15 },
-                new Customer { CustomerId = 11, CustomerName = "Vũ Thảo Vy", PhoneNumber = "0912345675", Address = "29 Lũy Bán Bích, Phường Tân Thới Hòa, TP. Hồ Chí Minh", MembershipRank = "Bạch Kim", RewardPoints = 640 },
-                new Customer { CustomerId = 12, CustomerName = "Lý Minh Tuấn", PhoneNumber = "0912345676", Address = "91 Tên Lửa, Phường Bình Trị Đông B, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 60 },
-                new Customer { CustomerId = 13, CustomerName = "Trương Ngọc Ánh", PhoneNumber = "0912345677", Address = "54 Nguyễn Ái Quốc, Phường Tân Tiến, Tỉnh Đồng Nai", MembershipRank = "Vàng", RewardPoints = 180 },
-                new Customer { CustomerId = 14, CustomerName = "Phan Quốc Bảo", PhoneNumber = "0912345678", Address = "180 Cách Mạng Tháng Tám, Phường Phú Cường, Tỉnh Bình Dương", MembershipRank = "Chuẩn", RewardPoints = 30 },
-                new Customer { CustomerId = 15, CustomerName = "Dương Thanh Trúc", PhoneNumber = "0912345679", Address = "23 Trần Phú, Phường 3, Tỉnh Lâm Đồng", MembershipRank = "Bạc", RewardPoints = 110 }
+                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "12 Nguyễn Huệ, Phường Sài Gòn, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 150 },
+                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "45 Võ Văn Tần, Phường Xuân Hòa, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 50 },
+                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "88 Quang Trung, Phường Gò Vấp, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 10 },
+                new Customer { CustomerId = 4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0988456789", Address = "125 Điện Biên Phủ, Phường Gia Định, TP. Hồ Chí Minh", MembershipRank = "Bạch Kim", RewardPoints = 520 },
+                new Customer { CustomerId = 5, CustomerName = "Võ Thành Nam", PhoneNumber = "0909567890", Address = "64 Phan Xích Long, Phường Cầu Kiệu, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 80 },
+                new Customer { CustomerId = 6, CustomerName = "Đặng Minh Khôi", PhoneNumber = "0937112233", Address = "210 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 210 },
+                new Customer { CustomerId = 7, CustomerName = "Hoàng Thị Mai", PhoneNumber = "0912345671", Address = "35 Trần Hưng Đạo, Phường An Đông, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 25 },
+                new Customer { CustomerId = 8, CustomerName = "Bùi Đức Thắng", PhoneNumber = "0912345672", Address = "102 Nguyễn Thị Thập, Phường Tân Mỹ, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 95 },
+                new Customer { CustomerId = 9, CustomerName = "Ngô Bảo Ngọc", PhoneNumber = "0912345673", Address = "78 Ba Tháng Hai, Phường Hòa Hưng, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 310 },
+                new Customer { CustomerId = 10, CustomerName = "Đỗ Quang Huy", PhoneNumber = "0912345674", Address = "156 Cộng Hòa, Phường Tân Bình, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 15 },
+                new Customer { CustomerId = 11, CustomerName = "Vũ Thảo Vy", PhoneNumber = "0912345675", Address = "29 Lũy Bán Bích, Phường Tân Phú, TP. Hồ Chí Minh", MembershipRank = "Bạch Kim", RewardPoints = 640 },
+                new Customer { CustomerId = 12, CustomerName = "Lý Minh Tuấn", PhoneNumber = "0912345676", Address = "91 Tên Lửa, Phường An Lạc, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 60 },
+                new Customer { CustomerId = 13, CustomerName = "Trương Ngọc Ánh", PhoneNumber = "0912345677", Address = "54 Nguyễn Ái Quốc, Phường Tam Hiệp, Tỉnh Đồng Nai", MembershipRank = "Vàng", RewardPoints = 180 },
+                new Customer { CustomerId = 14, CustomerName = "Phan Quốc Bảo", PhoneNumber = "0912345678", Address = "180 Cách Mạng Tháng Tám, Phường Thủ Dầu Một, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 30 },
+                new Customer { CustomerId = 15, CustomerName = "Dương Thanh Trúc", PhoneNumber = "0912345679", Address = "23 Trần Phú, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng", MembershipRank = "Bạc", RewardPoints = 110 }
             );
 
             // Nạp sẵn 15 sản phẩm mẫu Organic Farm vào SQL Server
@@ -103,23 +103,23 @@ namespace MiniSupermarket.API.Data {
                 new Product { ProductId = 15, Barcode = "8936000000015", ProductName = "Yến mạch cán dẹt hữu cơ (Túi 1kg)", Price = 110000m, StockQuantity = 40, CategoryId = 5 }
             );
 
-            // Nạp sẵn 15 tài khoản mẫu (Mật khẩu mặc định: 123456)
+            // Nạp sẵn 15 tài khoản mẫu phân quyền RBAC Buổi 4 (Mật khẩu ban đầu: 123456, SHA-256)
             modelBuilder.Entity<User>().HasData(
-                new User { UserId = 1, Username = "admin", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Quản trị viên Organic Farm", Role = "Admin", IsActive = true },
-                new User { UserId = 2, Username = "cashier", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Nhân viên Thu ngân", Role = "Cashier", IsActive = true },
-                new User { UserId = 3, Username = "cashier2", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Nguyễn Thị Lan", Role = "Cashier", IsActive = true },
-                new User { UserId = 4, Username = "cashier3", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Trần Minh Quân", Role = "Cashier", IsActive = true },
-                new User { UserId = 5, Username = "manager", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Lê Hoàng Phúc", Role = "Admin", IsActive = true },
-                new User { UserId = 6, Username = "cashier4", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Phạm Thu Hà", Role = "Cashier", IsActive = true },
-                new User { UserId = 7, Username = "cashier5", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Võ Minh Tâm", Role = "Cashier", IsActive = true },
-                new User { UserId = 8, Username = "cashier6", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Đoàn Thanh Hương", Role = "Cashier", IsActive = true },
-                new User { UserId = 9, Username = "cashier7", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Bùi Gia Kiệt", Role = "Cashier", IsActive = true },
-                new User { UserId = 10, Username = "cashier8", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Hồ Phương Thảo", Role = "Cashier", IsActive = true },
-                new User { UserId = 11, Username = "cashier9", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Mai Văn Dũng", Role = "Cashier", IsActive = true },
-                new User { UserId = 12, Username = "cashier10", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Tạ Kim Oanh", Role = "Cashier", IsActive = true },
-                new User { UserId = 13, Username = "cashier11", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Lâm Hữu Tài", Role = "Cashier", IsActive = true },
-                new User { UserId = 14, Username = "cashier12", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Chu Bảo Châu", Role = "Cashier", IsActive = true },
-                new User { UserId = 15, Username = "admin2", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Nguyễn Xuân Thành", Role = "Admin", IsActive = true }
+                new User { UserId = 1, Username = "admin01", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Nguyễn Quản Trị", Role = "Admin", IsActive = true },
+                new User { UserId = 2, Username = "admin02", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Trần Giám Đốc", Role = "Admin", IsActive = true },
+                new User { UserId = 3, Username = "cashier01", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Lê Thu Ngân", Role = "Cashier", IsActive = true },
+                new User { UserId = 4, Username = "cashier02", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Phạm Bán Hàng", Role = "Cashier", IsActive = true },
+                new User { UserId = 5, Username = "cashier03", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Hoàng Thu Ngân", Role = "Cashier", IsActive = true },
+                new User { UserId = 6, Username = "cashier04", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Vũ Thị Quầy", Role = "Cashier", IsActive = true },
+                new User { UserId = 7, Username = "cashier05", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Đỗ Bán Lẻ", Role = "Cashier", IsActive = true },
+                new User { UserId = 8, Username = "ware01", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Ngô Quản Kho", Role = "Warehouse", IsActive = true },
+                new User { UserId = 9, Username = "ware02", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Bùi Kiểm Kê", Role = "Warehouse", IsActive = true },
+                new User { UserId = 10, Username = "ware03", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Dương Thủ Kho", Role = "Warehouse", IsActive = true },
+                new User { UserId = 11, Username = "ware04", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Lý Nhập Hàng", Role = "Warehouse", IsActive = true },
+                new User { UserId = 12, Username = "admin_backup", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Đặng Hỗ Trợ", Role = "Admin", IsActive = true },
+                new User { UserId = 13, Username = "cashier06", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Hồ Ca Chiều", Role = "Cashier", IsActive = true },
+                new User { UserId = 14, Username = "ware05", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Trương Vận Chuyển", Role = "Warehouse", IsActive = true },
+                new User { UserId = 15, Username = "supervisor", PasswordHash = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", FullName = "Mai Giám Sát", Role = "Admin", IsActive = true }
             );
 
             // Nạp sẵn 15 đơn hàng mẫu
