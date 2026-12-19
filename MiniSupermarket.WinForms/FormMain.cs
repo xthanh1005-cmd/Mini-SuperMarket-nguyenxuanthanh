@@ -28,7 +28,7 @@ namespace MiniSupermarket.WinForms
 
         private void InitializeMainForm()
         {
-            Text = "Mini Supermarket - Hệ thống quản lý";
+            Text = "Hệ thống Cửa hàng Thực phẩm Sạch Organic Farm";
             Size = new Size(1250, 800);
             MinimumSize = new Size(1050, 650);
             StartPosition = FormStartPosition.CenterScreen;
@@ -45,11 +45,11 @@ namespace MiniSupermarket.WinForms
 
             Label lblLogo = new Label
             {
-                Text = "MINI SUPERMARKET",
+                Text = "Hệ thống Cửa hàng\nThực phẩm Sạch Organic Farm",
                 ForeColor = Color.White,
-                Font = new Font("Segoe UI", 15F, FontStyle.Bold),
-                Location = new Point(10, 25),
-                Size = new Size(210, 45),
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Location = new Point(10, 20),
+                Size = new Size(210, 65),
                 TextAlign = ContentAlignment.MiddleCenter
             };
 

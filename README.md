@@ -19,10 +19,12 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 │  panelSidebar            │  panelTopHeader (lblTitle & lblUserInfo)          │
 │  (Dock = Left, W = 230)  ├───────────────────────┬───────────────────────────┤
 │  Nền #DDF0E4             │  Phần 2: Form CRUD    │  Phần 3: Tìm kiếm & Bảng  │
-│  - 🌿 Organic Farm       │  (Dock = Left, W=285) │  (Dock = Fill)            │
-│  - btnPOS                │  - Ô nhập liệu dọc    │  - Thanh tìm kiếm + Lọc   │
-│  - btnCategory           │  - Thêm / Cập nhật    │  - DataGridView nền xanh  │
-│  - btnProduct            │  - Xóa / Xóa trắng    │    lá nhạt                │
+│  - 🌿 Hệ thống Cửa hàng  │  (Dock = Left, W=285) │  (Dock = Fill)            │
+│    Thực phẩm Sạch        │  - Ô nhập liệu dọc    │  - Thanh tìm kiếm + Lọc   │
+│    Organic Farm          │  - Thêm / Cập nhật    │  - DataGridView nền xanh  │
+│  - btnPOS                │  - Xóa / Xóa trắng    │    lá nhạt                │
+│  - btnCategory           │                       │                           │
+│  - btnProduct            │                       │                           │
 │  - btnCustomer           │                       │                           │
 │  - btnReports            │                       │                           │
 │  - btnUserManage         │                       │                           │

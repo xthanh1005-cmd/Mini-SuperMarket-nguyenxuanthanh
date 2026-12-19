@@ -72,12 +72,13 @@ namespace MiniSupermarket.WinForms
             // 
             lblLogo.BackColor = ThemeColors.SidebarBg;
             lblLogo.Dock = DockStyle.Top;
-            lblLogo.Font = new Font("Segoe UI", 13.5F, FontStyle.Bold);
+            lblLogo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblLogo.ForeColor = ThemeColors.SidebarText;
             lblLogo.Location = new Point(0, 0);
             lblLogo.Name = "lblLogo";
-            lblLogo.Size = new Size(229, 64);
-            lblLogo.Text = "🌿 Organic Farm";
+            lblLogo.Padding = new Padding(8, 6, 8, 6);
+            lblLogo.Size = new Size(229, 76);
+            lblLogo.Text = "🌿 Hệ thống Cửa hàng\nThực phẩm Sạch Organic Farm";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
 
             // 
@@ -248,7 +249,7 @@ namespace MiniSupermarket.WinForms
             Font = new Font("Segoe UI", 9.5F);
             Name = "FormMainShell";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Organic Farm POS - Hệ thống Quản lý Bán lẻ & Tồn kho";
+            Text = "Hệ thống Cửa hàng Thực phẩm Sạch Organic Farm";
             Load += FormMainShell_Load;
 
             panelSidebar.ResumeLayout(false);

@@ -23,7 +23,7 @@ namespace MiniSupermarket.WinForms
                 ? SessionManager.CurrentUsername
                 : SessionManager.CurrentFullName;
 
-            Text = $"Organic Farm POS - {SessionManager.CurrentRole}";
+            Text = $"Hệ thống Cửa hàng Thực phẩm Sạch Organic Farm - {SessionManager.CurrentRole}";
             lblUserInfo.Text = $"{fullName} ({SessionManager.CurrentUsername})  |  {SessionManager.CurrentRole}";
             lblFooterUser.Text = $"{fullName}\n{SessionManager.CurrentUsername} - {SessionManager.CurrentRole}";
 

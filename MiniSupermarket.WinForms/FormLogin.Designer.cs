@@ -39,14 +39,14 @@ namespace MiniSupermarket.WinForms
             // lblTitle
             // 
             lblTitle.Dock = DockStyle.Fill;
-            lblTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+            lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblTitle.ForeColor = ThemeColors.TextPrimary;
             lblTitle.Location = new Point(3, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(442, 70);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "🌿 ORGANIC FARM";
-            lblTitle.TextAlign = ContentAlignment.BottomCenter;
+            lblTitle.Text = "🌿 Hệ thống Cửa hàng\nThực phẩm Sạch Organic Farm";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblSubtitle
             // 
@@ -185,7 +185,7 @@ namespace MiniSupermarket.WinForms
             MinimumSize = new Size(600, 500);
             Name = "FormLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Mini Supermarket - Đăng nhập";
+            Text = "Hệ thống Cửa hàng Thực phẩm Sạch Organic Farm - Đăng nhập";
             rootLayout.ResumeLayout(false);
             loginPanel.ResumeLayout(false);
             loginLayout.ResumeLayout(false);
