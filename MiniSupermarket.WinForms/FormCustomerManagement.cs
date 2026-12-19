@@ -89,13 +89,11 @@ namespace MiniSupermarket.WinForms
 
             if (!isAdmin)
             {
-                btnDelete.Text = "Xóa (Chỉ Admin)";
-                btnDelete.Width = 140;
+                btnDelete.Text = "Xóa";
             }
             else
             {
                 btnDelete.Text = "Xóa";
-                btnDelete.Width = 100;
             }
 
             this.Text =
@@ -203,6 +201,7 @@ namespace MiniSupermarket.WinForms
 
                 dgvCustomers.DataSource =
                     customers ?? new List<CustomerDto>();
+                FormatCustomerColumns();
             }
             catch (Exception ex)
             {
@@ -609,6 +608,7 @@ namespace MiniSupermarket.WinForms
 
                 dgvCustomers.DataSource =
                     result ?? new List<CustomerDto>();
+                FormatCustomerColumns();
 
                 if (result == null || result.Count == 0)
                 {
@@ -629,6 +629,22 @@ namespace MiniSupermarket.WinForms
                     MessageBoxIcon.Error
                 );
             }
+        }
+
+        private void FormatCustomerColumns()
+        {
+            if (dgvCustomers.Columns["CustomerId"] is DataGridViewColumn colId)
+                colId.HeaderText = "Mã KH";
+            if (dgvCustomers.Columns["CustomerName"] is DataGridViewColumn colName)
+                colName.HeaderText = "Tên khách hàng";
+            if (dgvCustomers.Columns["PhoneNumber"] is DataGridViewColumn colPhone)
+                colPhone.HeaderText = "Số điện thoại";
+            if (dgvCustomers.Columns["Address"] is DataGridViewColumn colAddr)
+                colAddr.HeaderText = "Địa chỉ";
+            if (dgvCustomers.Columns["RewardPoints"] is DataGridViewColumn colPts)
+                colPts.HeaderText = "Điểm tích lũy";
+            if (dgvCustomers.Columns["MembershipRank"] is DataGridViewColumn colRank)
+                colRank.HeaderText = "Hạng thẻ";
         }
 
         // ==========================================

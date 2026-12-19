@@ -2,118 +2,143 @@
 
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: `229162`)  
 > **Đề tài:** Phát triển Phần mềm Quản lý Bán hàng và Tồn kho theo mô hình Client - Server — Cửa hàng Thực phẩm Sạch Organic Farm  
-> **Nội dung đã hoàn thành:** Hoàn thiện mô hình 6 bảng chuẩn (`Users`, `Categories`, `Products`, `Customers`, `Orders`, `OrderDetails`) với SQL Server, EF Core Code-First, Migrations, Data Seeding, JWT Bearer Authentication & Phân quyền (`Admin` / `Cashier`)
+> **Nội dung đã hoàn thành (Buổi 4):** Thiết kế kiến trúc **Single-Form WinForms Shell (`FormMainShell`)** tông **xanh lá nhạt Organic Farm** theo bố cục **3 phần chuẩn CRUD** *(Menu Sidebar | Form CRUD | Thanh tìm kiếm & Danh sách)*, tích hợp đầy đủ **8 Form con nghiệp vụ** (gồm `FormPOS`, `FormQuickReport`, và 2 màn hình chỉ dành cho Admin: `FormOrderManagement`, `FormOrderDetailManagement`), hiển thị thông tin người đang đăng nhập ngay phía trên nút Đăng xuất, **phân quyền RBAC 3 lớp** (`Admin` / `Cashier` / `Warehouse`), **15 tài khoản mẫu RBAC** và **15 địa chỉ khách hàng chuẩn 2 cấp Việt Nam (sau 01/07/2025)**
 
 ---
 
-## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server)
+## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server & Single-Form Shell)
 Dự án được tổ chức theo mô hình Client - Server gồm 2 project độc lập trong cùng một Solution:
-* **`MiniSupermarket.API` (Backend):** Dự án ASP.NET Core Web API (`.NET 9.0`) sử dụng **Entity Framework Core Code-First** kết nối **Microsoft SQL Server / LocalDB**, truy vấn bất đồng bộ (`async`/`await` + LINQ), xác thực người dùng bằng **JWT Bearer Token** (`HS256`) kết hợp SQL Server (`Users`) và phân quyền `[Authorize(Roles = ...)]`.
-* **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (`.NET 9.0`) khởi chạy từ `FormLogin`, sau khi đăng nhập sẽ mở `FormMain` điều hướng đầy đủ 5 phân hệ quản lý: **Danh mục**, **Sản phẩm**, **Khách hàng**, **Đơn hàng (POS)** và **Tài khoản** (chỉ Admin).
+* **`MiniSupermarket.API` (Backend):** ASP.NET Core Web API (`.NET 9.0`), **Entity Framework Core Code-First** kết nối **SQL Server LocalDB**, tự động chạy Migrations khi khởi động, xác thực **JWT Bearer Token** (`HS256`) và phân quyền `[Authorize(Roles = ...)]` cho 3 vai trò (`Admin`, `Cashier`, `Warehouse`).
+* **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (`.NET 9.0`) khởi chạy từ `FormLogin`, sau khi đăng nhập thành công sẽ mở màn hình điều khiển trung tâm **`FormMainShell`** theo kiến trúc **Single-Form Shell**.
 
----
-
-## 🛠️ 2. Công nghệ & Công cụ Sử dụng
-* **Ngôn ngữ & Nền tảng:** C# (`.NET 9.0`)
-* **Backend:** ASP.NET Core Web API, Entity Framework Core `9.0.6` (`SqlServer`, `Design`, `Tools`), LINQ, `async`/`await`, Dependency Injection
-* **Bảo mật & Phân quyền:** `Microsoft.AspNetCore.Authentication.JwtBearer`, `System.IdentityModel.Tokens.Jwt`, băm mật khẩu SHA-256
-* **Cơ sở dữ liệu:** Microsoft SQL Server LocalDB (`(localdb)\MSSQLLocalDB`, Database: `NguyenXuanThanhOrganicFarmDb`)
-* **Frontend:** Windows Forms App (`.NET 9.0`), `HttpClient`, `System.Net.Http.Json`
-* **Kiểm thử API:** Swagger UI (`Swashbuckle.AspNetCore`) có hỗ trợ nút **Authorize (Bearer JWT)**
-* **Môi trường phát triển:** Visual Studio 2022 / 2026 & SQL Server Management Studio (SSMS)
-
----
-
-## 📂 3. Cấu trúc Solution & Các thành phần chính
+### Sơ đồ bố cục `FormMainShell` (Tông xanh lá nhạt Organic Farm — 3 phần chuẩn CRUD)
 ```text
-Mini-SuperMarket-nguyenxuanthanh/
-│
-├── MiniSupermarket.API/                                  # Dự án Backend Web API
-│   ├── Data/
-│   │   └── SupermarketDbContext.cs                       # DbContext 6 bảng & Data Seeding đầy đủ
-│   ├── Migrations/
-│   │   └── ...                                           # EF Core Migrations khởi tạo 6 bảng & dữ liệu mẫu
-│   ├── Models/
-│   │   ├── Category.cs                                   # Thực thể Nhóm hàng (1 - N với Product)
-│   │   ├── Product.cs                                    # Thực thể Sản phẩm thực phẩm sạch
-│   │   ├── Customer.cs                                   # Thực thể Khách hàng thân thiết
-│   │   ├── User.cs                                       # Thực thể Tài khoản người dùng (Admin / Cashier)
-│   │   ├── Order.cs                                      # Thực thể Hóa đơn bán hàng (liên kết Customer & User)
-│   │   └── OrderDetail.cs                                # Thực thể Chi tiết hóa đơn (liên kết Order & Product)
-│   ├── Controllers/
-│   │   ├── AuthController.cs                             # API Đăng nhập đối chiếu bảng Users & sinh JWT
-│   │   ├── UsersController.cs                            # API CRUD & Tìm kiếm Tài khoản (Chỉ Admin)
-│   │   ├── CategoriesController.cs                       # API CRUD & Tìm kiếm Nhóm hàng
-│   │   ├── ProductsController.cs                         # API CRUD, Tìm kiếm & Lọc Sản phẩm theo Nhóm hàng
-│   │   ├── CustomersController.cs                        # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT Khách hàng
-│   │   ├── OrdersController.cs                           # API Tạo đơn hàng (trừ kho, tích điểm), Tra cứu & Xóa đơn
-│   │   └── OrderDetailsController.cs                     # API CRUD Chi tiết đơn hàng & đồng bộ tổng tiền/tồn kho
-│   ├── appsettings.json                                  # Chuỗi kết nối SQL Server/LocalDB & JwtSettings:Secret
-│   └── Program.cs                                        # Cấu hình DbContext (DI), JWT Authentication & Swagger UI
-│
-├── MiniSupermarket.WinForms/                             # Dự án Frontend Windows Forms
-│   ├── SessionManager.cs                                 # Lưu JWT Token, UserId, Họ tên, Role & ApiClientService
-│   ├── FormLogin.cs                                      # Giao diện Đăng nhập hệ thống (chạy đầu tiên)
-│   ├── FormMain.cs                                       # Giao diện chính điều hướng 5 phân hệ & Đăng xuất
-│   ├── FormCategoryManagement.cs                         # Giao diện Quản lý Nhóm hàng
-│   ├── FormProductManagement.cs                          # Giao diện Quản lý Sản phẩm
-│   ├── FormCustomerManagement.cs                         # Giao diện Quản lý Khách hàng
-│   ├── FormOrderManagement.cs                            # Giao diện Bán hàng (POS) & Xem chi tiết Hóa đơn
-│   ├── FormUserManagement.cs                             # Giao diện Quản lý Tài khoản (Chỉ Admin)
-│   └── Program.cs                                        # Điểm khởi chạy ứng dụng (Application.Run(new FormLogin()))
-│
-└── README.md                                             # Tài liệu mô tả dự án
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                FormMainShell                                 │
+├──────────────────────────┬───────────────────────────────────────────────────┤
+│  panelSidebar            │  panelTopHeader (lblTitle & lblUserInfo)          │
+│  (Dock = Left, W = 230)  ├───────────────────────┬───────────────────────────┤
+│  Nền #DDF0E4             │  Phần 2: Form CRUD    │  Phần 3: Tìm kiếm & Bảng  │
+│  - 🌿 Hệ thống Cửa hàng  │  (Dock = Left, W=290) │  (Dock = Fill)            │
+│    Thực phẩm Sạch        │  - Ô nhập liệu dọc    │  - Thanh tìm kiếm + Lọc   │
+│    Organic Farm          │    (FlowLayoutPanel)  │  - DataGridView nền xanh  │
+│  - btnPOS                │  - Thêm / Cập nhật    │    lá nhạt                │
+│  - btnCategory           │  - Xóa                │                           │
+│  - btnProduct            │                       │                           │
+│  - btnCustomer           │                       │                           │
+│  - btnReports            │                       │                           │
+│  - btnUserManage         │                       │                           │
+│  - btnOrderManage        │  *(Chỉ Admin)*        │                           │
+│  - btnOrderDetailManage  │  *(Chỉ Admin)*        │                           │
+│  ──────────────────────  │                       │                           │
+│  ĐANG ĐĂNG NHẬP          │                       │                           │
+│  <Họ tên / user - Role>  │                       │                           │
+│  [     Đăng xuất      ]  │                       │                           │
+└──────────────────────────┴───────────────────────┴───────────────────────────┘
 ```
 
+### Cơ chế điều hướng động & Bảo vệ tài nguyên
+* **`OpenChildForm(Form childForm, string screenTitle, Button senderButton)`:** Tự động đóng & giải phóng (`Close()` + `Dispose()`) Form con cũ trước khi nhúng Form mới vào `panelMainContent`, đồng bộ tiêu đề màn hình lên `lblTitle`.
+* **`HighlightActiveButton(Button activeButton)`:** Tô màu nền nổi bật (`#52B788`, chữ trắng) cho nút đang chọn và khôi phục màu nền xanh lá nhạt (`#DDF0E4`, chữ `#1B4332`) cho các nút menu còn lại.
+* **Khu vực chân Sidebar (`panelUserFooter`):** Hiển thị rõ **`ĐANG ĐĂNG NHẬP` + Họ tên, Username & Vai trò** ngay phía trên nút **Đăng xuất**.
+* **Đăng xuất an toàn (`btnLogout_Click`):** Xác nhận người dùng, xóa sạch `SessionManager` (`JwtToken`, `CurrentUserId`, `CurrentUsername`, `CurrentFullName`, `CurrentRole`) và Header Authorization trên `HttpClient`, sau đó quay lại `FormLogin`.
+
 ---
 
-## 🔐 4. Tài khoản mẫu & Quy tắc Phân quyền
-| Tên đăng nhập | Mật khẩu | Vai trò (`Role`) | Quyền hạn trên hệ thống |
+## 🧩 2. Danh sách các Form con động (Dynamic Child Forms)
+
+| Form | Chức năng chính | API sử dụng | Vai trò được phép |
 | :--- | :--- | :--- | :--- |
-| `admin` | `123456` | `Admin` | Toàn quyền Xem, Thêm, Sửa, **Xóa** (Danh mục, Sản phẩm, Khách hàng, Đơn hàng, Chi tiết đơn) và **Quản lý Tài khoản (`Users`)** |
-| `cashier` | `123456` | `Cashier` | Được phép Xem, Thêm, Sửa và Lập đơn hàng bán lẻ; **không có quyền Xóa** và không truy cập được mục Quản lý Tài khoản |
+| **`FormPOS.cs`** | Quầy bán hàng POS: quét mã vạch (`Enter`), giỏ hàng (tăng/giảm/xóa dòng), tra cứu khách hàng thành viên theo SĐT, tính tiền thừa thời gian thực, thanh toán nhanh (`F9`) | `GET products/barcode/{barcode}`, `GET customers/phone/{phone}`, `POST orders/checkout` | `Admin`, `Cashier` |
+| **`FormCategoryManagement.cs`** | Quản lý danh mục nhóm hàng thực phẩm sạch (CRUD & tìm kiếm) | `/api/categories` | `Admin`, `Warehouse` |
+| **`FormProductManagement.cs`** | Quản lý sản phẩm & tồn kho (CRUD, lọc nhóm hàng, tìm kiếm) | `/api/products`, `GET categories` | `Admin`, `Warehouse` |
+| **`FormCustomerManagement.cs`** | Quản lý khách hàng thành viên, điểm thưởng & hạng thẻ | `/api/customers` | `Admin`, `Cashier` |
+| **`FormQuickReport.cs`** | *(Bài tập mở rộng)* Báo cáo doanh thu nhanh theo ngày: 3 thẻ KPI (`lblTotalOrders`, `lblTotalRevenue`, `lblBestSeller`) & danh sách hóa đơn | `GET orders/quick-report?date=...` | Chỉ `Admin` |
+| **`FormUserManagement.cs`** | Quản trị tài khoản nhân viên: thêm, sửa, xóa, đổi vai trò (`Admin`/`Cashier`/`Warehouse`), **khóa/mở khóa tài khoản** | `/api/users`, `PUT users/{id}/toggle-lock` | Chỉ `Admin` |
+| **`FormOrderManagement.cs`** | Quản lý hóa đơn (bố cục 3 phần CRUD): xem, tìm kiếm, tạo nhanh, cập nhật trạng thái/ghi chú, xóa (hoàn kho) | `/api/orders` | Chỉ `Admin` |
+| **`FormOrderDetailManagement.cs`** | Quản lý chi tiết hóa đơn (bố cục 3 phần CRUD): lọc theo hóa đơn, tìm kiếm, thêm/sửa số lượng/xóa (tự đồng bộ tồn kho & tổng tiền) | `/api/orderdetails` | Chỉ `Admin` |
 
 ---
 
-## 🗄️ 5. Cơ sở dữ liệu 6 bảng chuẩn & EF Core Code-First
+## 🔐 3. Ma trận Phân quyền RBAC & Phòng thủ nhiều lớp (Defense-in-Depth)
 
-### Sơ đồ 6 bảng & dữ liệu mồi (Data Seeding — mỗi bảng 15 dòng)
-1. **`Categories` (15 danh mục Organic Farm):** Đầy đủ các nhóm hàng thực phẩm sạch từ rau củ, trái cây, thịt cá, sữa trứng, hạt khô đến đồ uống, đồ chay, gia vị, hải sản, mẹ & bé.
-2. **`Products` (15 sản phẩm Organic Farm):** Đầy đủ các mặt hàng thực phẩm sạch gắn khóa ngoại `CategoryId`.
-3. **`Customers` (15 khách hàng mẫu):** Lưu thông tin thành viên, số điện thoại, điểm tích lũy (`RewardPoints`) và hạng thẻ (`MembershipRank`).
-4. **`Users` (15 tài khoản mẫu):** `admin`, `manager`, `admin2` (`Admin`) và `cashier`–`cashier12` (`Cashier`, mật khẩu mặc định `123456`, băm SHA-256).
-5. **`Orders` (15 hóa đơn mẫu):** Lưu ngày lập, tổng tiền, trạng thái, ghi chú, khóa ngoại `CustomerId` và `UserId`.
-6. **`OrderDetails` (15 chi tiết hóa đơn mẫu):** Lưu sản phẩm, số lượng, đơn giá và thành tiền gắn với `OrderId` và `ProductId`.
+Hệ thống áp dụng **bảo vệ phân quyền 3 lớp**:
+1. **Lớp giao diện (Sidebar UI):** `ApplyRolePermissions(role)` ẩn hoàn toàn các nút ngoài phạm vi quyền hạn.
+2. **Lớp hành động (Client Action):** Từng sự kiện Click (đặc biệt `btnReports_Click`, `btnUserManage_Click`) và từng Form con kiểm tra lại `SessionManager.CurrentRole` trước khi thực thi.
+3. **Lớp máy chủ (Backend API):** Ràng buộc `[Authorize(Roles = ...)]` trên toàn bộ Controllers.
 
-### Lệnh EF Core Migrations (Package Manager Console)
-Đảm bảo **Default project** trỏ vào `MiniSupermarket.API`:
+| Vai trò (`Role`) | Form mở mặc định | Các Form được cấp phép | Quyền hạn bị chặn |
+| :--- | :--- | :--- | :--- |
+| **`Admin`** | `FormCategoryManagement` | Tất cả **8 Form** (`POS`, `Category`, `Product`, `Customer`, `QuickReport`, `UserManagement`, `OrderManagement`, `OrderDetailManagement`) | Không bị chặn (Toàn quyền hệ thống) |
+| **`Cashier`** | `FormPOS` | `FormPOS`, `FormCustomerManagement` | Quản lý danh mục, sản phẩm/tồn kho, xem báo cáo doanh thu, quản lý tài khoản, **quản lý hóa đơn & chi tiết hóa đơn** |
+| **`Warehouse`** | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` | Bán hàng POS, quản lý khách hàng, xem báo cáo doanh thu, quản lý tài khoản, **quản lý hóa đơn & chi tiết hóa đơn** |
+
+### Bộ 15 Tài khoản Mẫu Kiểm thử RBAC (Mật khẩu ban đầu: `123456`, mã hóa SHA-256)
+
+| STT | Username | Mật khẩu | Họ và tên nhân viên | Vai trò (`Role`) | Phạm vi chức năng |
+| :-: | :--- | :---: | :--- | :---: | :--- |
+| 1 | `admin01` | `123456` | Nguyễn Quản Trị | `Admin` | Toàn quyền toàn bộ hệ thống |
+| 2 | `admin02` | `123456` | Trần Giám Đốc | `Admin` | Toàn quyền toàn bộ hệ thống |
+| 3 | `cashier01` | `123456` | Lê Thu Ngân | `Cashier` | Màn hình POS, Khách hàng thành viên |
+| 4 | `cashier02` | `123456` | Phạm Bán Hàng | `Cashier` | Màn hình POS, Khách hàng thành viên |
+| 5 | `cashier03` | `123456` | Hoàng Thu Ngân | `Cashier` | Màn hình POS, Khách hàng thành viên |
+| 6 | `cashier04` | `123456` | Vũ Thị Quầy | `Cashier` | Màn hình POS, Khách hàng thành viên |
+| 7 | `cashier05` | `123456` | Đỗ Bán Lẻ | `Cashier` | Màn hình POS, Khách hàng thành viên |
+| 8 | `ware01` | `123456` | Ngô Quản Kho | `Warehouse` | Sản phẩm, Nhóm hàng, Tồn kho |
+| 9 | `ware02` | `123456` | Bùi Kiểm Kê | `Warehouse` | Sản phẩm, Nhóm hàng, Tồn kho |
+| 10 | `ware03` | `123456` | Dương Thủ Kho | `Warehouse` | Sản phẩm, Nhóm hàng, Tồn kho |
+| 11 | `ware04` | `123456` | Lý Nhập Hàng | `Warehouse` | Sản phẩm, Nhóm hàng, Tồn kho |
+| 12 | `admin_backup` | `123456` | Đặng Hỗ Trợ | `Admin` | Toàn quyền toàn bộ hệ thống |
+| 13 | `cashier06` | `123456` | Hồ Ca Chiều | `Cashier` | Màn hình POS, Khách hàng thành viên |
+| 14 | `ware05` | `123456` | Trương Vận Chuyển | `Warehouse` | Sản phẩm, Nhóm hàng, Tồn kho |
+| 15 | `supervisor` | `123456` | Mai Giám Sát | `Admin` | Toàn quyền toàn bộ hệ thống |
+
+---
+
+## 🛠️ 4. Công nghệ & Cơ sở dữ liệu
+* **Nền tảng:** C# (`.NET 9.0`), ASP.NET Core Web API, Windows Forms (`net9.0-windows`)
+* **CSDL:** Microsoft SQL Server LocalDB (`NguyenXuanThanhOrganicFarmDb`) — EF Core Code-First `9.0.6`
+* **Bảo mật:** JWT Bearer (`HS256`), băm mật khẩu SHA-256
+* **Dữ liệu mẫu 6 bảng (15 dòng/bảng):**
+  * `Categories` (15 danh mục thực phẩm sạch Organic Farm)
+  * `Products` (15 sản phẩm thực phẩm sạch Organic Farm khớp 100% đề tài, mã vạch `8936000000001`–`8936000000015`)
+  * `Customers` (15 khách hàng với địa chỉ chuẩn **2 cấp mới nhất sau sáp nhập 01/07/2025** theo định dạng *Số nhà + Tên đường, Phường mới, Tỉnh/TP* — vd: Phường Sài Gòn, Phường Xuân Hòa, Phường Gia Định, Phường Cầu Kiệu, Phường Thủ Đức, Phường An Đông, Phường Tân Mỹ, Phường Hòa Hưng, Phường Tân Bình, Phường Tân Phú, Phường An Lạc, Phường Tam Hiệp - Đồng Nai, Phường Thủ Dầu Một - TP.HCM, Phường Xuân Hương - Đà Lạt - Lâm Đồng)
+  * `Users` (15 tài khoản RBAC theo bảng trên)
+  * `Orders` & `OrderDetails` (15 hóa đơn và chi tiết hóa đơn mẫu)
+
+### Lệnh EF Core Migration mới nhất
+Migration `20261219060000_UpdateUsersRBACAndCustomerAddresses2025` sẽ **tự động được áp dụng khi khởi động `MiniSupermarket.API`**, hoặc chạy thủ công trong Package Manager Console:
 ```powershell
-Add-Migration SeedFifteenRowsPerTable
 Update-Database
 ```
 
 ---
 
-## 🔌 6. Danh sách API Endpoints
+## 🔌 5. Danh sách API Endpoints
 
 * **Xác thực:** `POST /api/auth/login`
-* **Tài khoản (`/api/users`, chỉ `Admin`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}`
-* **Nhóm hàng (`/api/categories`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
-* **Sản phẩm (`/api/products`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `GET /by-category/{categoryId}`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
-* **Khách hàng (`/api/customers`, `Admin,Cashier`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
-* **Đơn hàng (`/api/orders`, `Admin,Cashier`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
-* **Chi tiết đơn hàng (`/api/orderdetails`, `Admin,Cashier`):** `GET`, `GET /by-order/{orderId}`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
+* **Tài khoản (`/api/users`, chỉ `Admin`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `PUT /{id}/reset-password`, `PUT /{id}/toggle-lock`, `DELETE /{id}`
+* **Nhóm hàng (`/api/categories`):** `GET`, `GET /{id}`, `GET /search?keyword=...` (`Admin,Cashier,Warehouse`); `POST`, `PUT /{id}`, `DELETE /{id}` (`Admin,Warehouse`)
+* **Sản phẩm (`/api/products`):** `GET`, `GET /{id}`, `GET /barcode/{barcode}`, `GET /search?keyword=...`, `GET /by-category/{categoryId}` (`Admin,Cashier,Warehouse`); `POST`, `PUT /{id}`, `DELETE /{id}` (`Admin,Warehouse`)
+* **Khách hàng (`/api/customers`, `Admin,Cashier`):** `GET`, `GET /{id}`, `GET /phone/{phone}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
+* **Đơn hàng (`/api/orders`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `POST /checkout`, `PUT /{id}` (`Admin,Cashier`); `GET /quick-report?date=yyyy-MM-dd` *(chỉ `Admin`)*; `DELETE /{id}` *(chỉ `Admin`)*
+* **Chi tiết đơn hàng (`/api/orderdetails`, chỉ `Admin`):** `GET`, `GET /by-order/{orderId}`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}`
 
 ---
 
-## 🚀 7. Hướng dẫn Chạy và Kiểm thử Dự án
-1. Chạy `Add-Migration AddUsersOrdersOrderDetails` và `Update-Database` trong **Package Manager Console** (`Default project: MiniSupermarket.API`) để tạo thêm 3 bảng `Users`, `Orders`, `OrderDetails` cùng dữ liệu mẫu.
-2. Nhấp chuột phải vào **Solution** → **Properties** → **Multiple startup projects** → đặt **Start** cho cả `MiniSupermarket.API` và `MiniSupermarket.WinForms`.
-3. Nhấn **F5** để chạy, đăng nhập tại `FormLogin` (`admin / 123456` hoặc `cashier / 123456`) và trải nghiệm đầy đủ 5 phân hệ trong `FormMain`.
+## 🚀 6. Hướng dẫn Chạy và Kiểm thử
+1. Trong Visual Studio, đặt **Multiple startup projects** → **Start** cho cả `MiniSupermarket.API` và `MiniSupermarket.WinForms`.
+2. Nhấn **F5** để khởi chạy (`MiniSupermarket.API` sẽ tự động áp dụng Migration cập nhật 15 tài khoản RBAC và 15 địa chỉ khách hàng mới).
+3. Kiểm thử đăng nhập tại `FormLogin` với 3 vai trò:
+   * `admin01 / 123456` → mở mặc định `FormCategoryManagement`, Sidebar hiển thị đủ **6 nút** (bao gồm Báo cáo doanh thu & Quản trị tài khoản).
+   * `cashier01 / 123456` → mở mặc định `FormPOS`, Sidebar chỉ hiển thị **2 nút** (`Bán hàng (POS)`, `Quản lý Khách hàng`).
+   * `ware01 / 123456` → mở mặc định `FormProductManagement`, Sidebar chỉ hiển thị **2 nút** (`Quản lý Danh mục`, `Quản lý Sản phẩm`).
+4. Thử quét mã vạch `8936000000001` trên `FormPOS`, nhập SĐT `0901122334` để tích điểm, và nhấn `F9` thanh toán.
+5. Đăng nhập `admin01`, vào **Báo cáo Doanh thu** chọn ngày `12/12/2026` (hoặc ngày vừa thanh toán POS) để xem 3 thẻ KPI cập nhật.
 
 ---
 
-## 👨‍💻 8. Tác giả
+## 👨‍💻 7. Tác giả
 * **Họ tên sinh viên:** Nguyễn Xuân Thành
 * **Mã sinh viên:** `2124110201`
 * **Lớp học phần:** `CCQ2411F`

@@ -42,6 +42,29 @@ namespace MiniSupermarket.API.Controllers
             return Ok(customer);
         }
 
+        // 2b. GET: Tra cứu khách hàng theo đúng số điện thoại (dành cho màn hình POS)
+        // GET /api/customers/phone/{phone}
+        [HttpGet("phone/{phone}")]
+        public async Task<IActionResult> GetByPhone(string phone)
+        {
+            if (string.IsNullOrWhiteSpace(phone))
+            {
+                return BadRequest(new { message = "Vui lòng nhập số điện thoại!" });
+            }
+
+            string trimmed = phone.Trim();
+            var customer = await _context.Customers
+                .AsNoTracking()
+                .FirstOrDefaultAsync(c => c.PhoneNumber == trimmed);
+
+            if (customer == null)
+            {
+                return NotFound(new { message = "Không tìm thấy khách hàng có số điện thoại này!" });
+            }
+
+            return Ok(customer);
+        }
+
         // 3. SEARCH: Tìm kiếm khách hàng
         // GET /api/customers/search?keyword=...
         [HttpGet("search")]

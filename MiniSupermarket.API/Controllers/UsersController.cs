@@ -36,6 +36,11 @@ namespace MiniSupermarket.API.Controllers
             public bool IsActive { get; set; } = true;
         }
 
+        public sealed class ResetPasswordDto
+        {
+            public string? NewPassword { get; set; }
+        }
+
         // 1. READ: Lấy toàn bộ tài khoản (ẩn PasswordHash)
         [HttpGet]
         public async Task<IActionResult> GetAll()
@@ -119,7 +124,7 @@ namespace MiniSupermarket.API.Controllers
             string normalizedRole = NormalizeRole(dto.Role);
             if (string.IsNullOrEmpty(normalizedRole))
             {
-                return BadRequest(new { message = "Vai trò chỉ chấp nhận Admin hoặc Cashier!" });
+                return BadRequest(new { message = "Vai trò chỉ chấp nhận Admin, Cashier hoặc Warehouse!" });
             }
 
             string username = dto.Username.Trim();
@@ -165,7 +170,7 @@ namespace MiniSupermarket.API.Controllers
             string normalizedRole = NormalizeRole(dto.Role);
             if (string.IsNullOrEmpty(normalizedRole))
             {
-                return BadRequest(new { message = "Vai trò chỉ chấp nhận Admin hoặc Cashier!" });
+                return BadRequest(new { message = "Vai trò chỉ chấp nhận Admin, Cashier hoặc Warehouse!" });
             }
 
             var user = await _context.Users.FindAsync(id);
@@ -214,12 +219,59 @@ namespace MiniSupermarket.API.Controllers
             return NoContent();
         }
 
+        // 7. RESET PASSWORD: Đặt lại mật khẩu tài khoản (mặc định 123456)
+        [HttpPut("{id}/reset-password")]
+        public async Task<IActionResult> ResetPassword(int id, [FromBody] ResetPasswordDto? dto)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null)
+            {
+                return NotFound(new { message = "Không tìm thấy tài khoản cần đặt lại mật khẩu!" });
+            }
+
+            string newPassword = string.IsNullOrWhiteSpace(dto?.NewPassword) ? "123456" : dto.NewPassword.Trim();
+            user.PasswordHash = AuthController.HashPassword(newPassword);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { message = $"Đã đặt lại mật khẩu cho tài khoản '{user.Username}' thành công!" });
+        }
+
+        // 8. TOGGLE LOCK: Khóa hoặc mở khóa tài khoản
+        [HttpPut("{id}/toggle-lock")]
+        public async Task<IActionResult> ToggleLock(int id)
+        {
+            string? currentUserIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (int.TryParse(currentUserIdClaim, out int currentUserId) && currentUserId == id)
+            {
+                return BadRequest(new { message = "Không thể tự khóa tài khoản đang đăng nhập!" });
+            }
+
+            var user = await _context.Users.FindAsync(id);
+            if (user == null)
+            {
+                return NotFound(new { message = "Không tìm thấy tài khoản!" });
+            }
+
+            user.IsActive = !user.IsActive;
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                user.UserId,
+                user.Username,
+                user.IsActive,
+                message = user.IsActive ? "Đã mở khóa tài khoản!" : "Đã khóa tài khoản!"
+            });
+        }
+
         private static string NormalizeRole(string role)
         {
             if (string.Equals(role?.Trim(), "Admin", StringComparison.OrdinalIgnoreCase))
                 return "Admin";
             if (string.Equals(role?.Trim(), "Cashier", StringComparison.OrdinalIgnoreCase))
                 return "Cashier";
+            if (string.Equals(role?.Trim(), "Warehouse", StringComparison.OrdinalIgnoreCase))
+                return "Warehouse";
             return string.Empty;
         }
     }

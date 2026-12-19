@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -11,59 +10,40 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormOrderManagement : Form
     {
-        private readonly List<CartItemDto> _cart = new();
+        private List<OrderSummaryDto> _orders = new();
         private List<ProductDto> _products = new();
-        private int? _selectedOrderId;
-
-        private static HttpClient GetAuthenticatedClient()
-        {
-            var client = new HttpClient
-            {
-                BaseAddress = new Uri("https://localhost:7128/api/")
-            };
-
-            if (!string.IsNullOrWhiteSpace(SessionManager.JwtToken))
-            {
-                client.DefaultRequestHeaders.Authorization =
-                    new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
-            }
-
-            return client;
-        }
 
         public FormOrderManagement()
         {
             InitializeComponent();
-            ApplyPermissions();
-        }
-
-        private void ApplyPermissions()
-        {
-            bool isAdmin = SessionManager.IsAdmin;
-            btnDeleteOrder.Enabled = isAdmin;
-            btnDeleteOrder.Text = isAdmin ? "Xóa đơn" : "Xóa đơn (Chỉ Admin)";
-
-            if (SessionManager.IsLoggedIn)
-            {
-                Text = $"Quản lý đơn hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
-            }
+            cboStatus.Items.Clear();
+            cboStatus.Items.AddRange(new object[] { "Hoàn thành", "Đang xử lý", "Đã hủy" });
+            cboStatus.SelectedIndex = 0;
         }
 
         private async void FormOrderManagement_Load(object? sender, EventArgs e)
         {
-            ApplyPermissions();
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show(
+                    "Chỉ tài khoản Admin mới có quyền quản lý hóa đơn!",
+                    "Từ chối truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Stop);
+                Close();
+                return;
+            }
+
             await LoadCustomersComboAsync();
             await LoadProductsComboAsync();
             await LoadOrdersAsync();
-            RefreshCartGrid();
         }
 
         private async Task LoadCustomersComboAsync()
         {
             try
             {
-                using var client = GetAuthenticatedClient();
-                var customers = await client.GetFromJsonAsync<List<CustomerDto>>("customers")
+                var customers = await ApiClientService.Client.GetFromJsonAsync<List<CustomerDto>>("customers")
                     ?? new List<CustomerDto>();
 
                 var list = new List<CustomerDto>
@@ -79,7 +59,7 @@ namespace MiniSupermarket.WinForms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể tải danh sách khách hàng!\n" + ex.Message);
+                MessageBox.Show("Không thể tải danh sách khách hàng!\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -87,8 +67,7 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                using var client = GetAuthenticatedClient();
-                _products = await client.GetFromJsonAsync<List<ProductDto>>("products")
+                _products = await ApiClientService.Client.GetFromJsonAsync<List<ProductDto>>("products")
                     ?? new List<ProductDto>();
 
                 var choices = _products.Select(p => new ProductChoiceDto
@@ -103,7 +82,7 @@ namespace MiniSupermarket.WinForms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể tải danh sách sản phẩm!\n" + ex.Message);
+                MessageBox.Show("Không thể tải danh sách sản phẩm!\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -111,244 +90,207 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                using var client = GetAuthenticatedClient();
-                var orders = await client.GetFromJsonAsync<List<OrderSummaryDto>>("orders")
+                _orders = await ApiClientService.Client.GetFromJsonAsync<List<OrderSummaryDto>>("orders")
                     ?? new List<OrderSummaryDto>();
 
-                dgvOrders.DataSource = orders;
+                dgvOrders.DataSource = _orders;
                 FormatOrdersGrid();
-
-                if (orders.Count > 0)
-                {
-                    _selectedOrderId = orders[0].OrderId;
-                    await LoadOrderDetailsAsync(orders[0].OrderId);
-                }
-                else
-                {
-                    _selectedOrderId = null;
-                    dgvOrderDetails.DataSource = new List<OrderDetailItemDto>();
-                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể tải danh sách đơn hàng!\n" + ex.Message);
-            }
-        }
-
-        private async Task LoadOrderDetailsAsync(int orderId)
-        {
-            try
-            {
-                using var client = GetAuthenticatedClient();
-                var details = await client.GetFromJsonAsync<List<OrderDetailItemDto>>($"orderdetails/by-order/{orderId}")
-                    ?? new List<OrderDetailItemDto>();
-
-                dgvOrderDetails.DataSource = details;
-
-                if (dgvOrderDetails.Columns["OrderDetailId"] is DataGridViewColumn colId)
-                    colId.HeaderText = "Mã CT";
-                if (dgvOrderDetails.Columns["OrderId"] is DataGridViewColumn colOrderId)
-                    colOrderId.Visible = false;
-                if (dgvOrderDetails.Columns["ProductId"] is DataGridViewColumn colProdId)
-                    colProdId.Visible = false;
-                if (dgvOrderDetails.Columns["ProductName"] is DataGridViewColumn colName)
-                    colName.HeaderText = "Sản phẩm";
-                if (dgvOrderDetails.Columns["Quantity"] is DataGridViewColumn colQty)
-                    colQty.HeaderText = "SL";
-                if (dgvOrderDetails.Columns["UnitPrice"] is DataGridViewColumn colPrice)
-                {
-                    colPrice.HeaderText = "Đơn giá";
-                    colPrice.DefaultCellStyle.Format = "N0";
-                }
-                if (dgvOrderDetails.Columns["SubTotal"] is DataGridViewColumn colSub)
-                {
-                    colSub.HeaderText = "Thành tiền";
-                    colSub.DefaultCellStyle.Format = "N0";
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không thể tải chi tiết đơn hàng!\n" + ex.Message);
+                MessageBox.Show("Không thể tải danh sách hóa đơn!\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void FormatOrdersGrid()
         {
             if (dgvOrders.Columns["OrderId"] is DataGridViewColumn colId)
-                colId.HeaderText = "Mã ĐH";
+            {
+                colId.HeaderText = "Mã HĐ";
+                colId.FillWeight = 72;
+            }
             if (dgvOrders.Columns["OrderDate"] is DataGridViewColumn colDate)
             {
                 colDate.HeaderText = "Ngày lập";
                 colDate.DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                colDate.FillWeight = 104;
             }
             if (dgvOrders.Columns["CustomerName"] is DataGridViewColumn colCust)
+            {
                 colCust.HeaderText = "Khách hàng";
+                colCust.FillWeight = 112;
+            }
             if (dgvOrders.Columns["StaffName"] is DataGridViewColumn colStaff)
+            {
                 colStaff.HeaderText = "Nhân viên";
+                colStaff.FillWeight = 98;
+            }
             if (dgvOrders.Columns["ItemCount"] is DataGridViewColumn colCount)
+            {
                 colCount.HeaderText = "Số SP";
+                colCount.FillWeight = 66;
+            }
             if (dgvOrders.Columns["TotalAmount"] is DataGridViewColumn colTotal)
             {
                 colTotal.HeaderText = "Tổng tiền";
                 colTotal.DefaultCellStyle.Format = "N0";
+                colTotal.FillWeight = 82;
             }
             if (dgvOrders.Columns["Status"] is DataGridViewColumn colStatus)
+            {
                 colStatus.HeaderText = "Trạng thái";
+                colStatus.FillWeight = 84;
+            }
             if (dgvOrders.Columns["Note"] is DataGridViewColumn colNote)
+            {
                 colNote.HeaderText = "Ghi chú";
+                colNote.FillWeight = 92;
+            }
         }
 
-        private void btnAddItem_Click(object? sender, EventArgs e)
+        private void dgvOrders_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (cboProduct.SelectedValue is not int productId)
-            {
-                MessageBox.Show("Vui lòng chọn sản phẩm!");
+            if (e.RowIndex < 0) return;
+
+            if (dgvOrders.Rows[e.RowIndex].DataBoundItem is not OrderSummaryDto order)
                 return;
-            }
 
-            var product = _products.FirstOrDefault(p => p.ProductId == productId);
-            if (product == null) return;
+            txtOrderId.Text = order.OrderId.ToString();
+            txtTotalAmount.Text = order.TotalAmount.ToString("N0");
+            txtNote.Text = order.Note ?? string.Empty;
 
-            int qty = (int)numQuantity.Value;
-            var existing = _cart.FirstOrDefault(c => c.ProductId == productId);
-            int totalRequested = qty + (existing?.Quantity ?? 0);
+            int statusIdx = cboStatus.FindStringExact(order.Status);
+            cboStatus.SelectedIndex = statusIdx >= 0 ? statusIdx : 0;
 
-            if (totalRequested > product.StockQuantity)
-            {
-                MessageBox.Show($"Sản phẩm '{product.ProductName}' chỉ còn {product.StockQuantity} trong kho!");
-                return;
-            }
+            int custIdx = cboCustomer.FindStringExact(order.CustomerName);
+            cboCustomer.SelectedIndex = custIdx >= 0 ? custIdx : 0;
 
-            if (existing != null)
-            {
-                existing.Quantity += qty;
-                existing.SubTotal = existing.Quantity * existing.UnitPrice;
-            }
-            else
-            {
-                _cart.Add(new CartItemDto
-                {
-                    ProductId = product.ProductId,
-                    ProductName = product.ProductName,
-                    UnitPrice = product.Price,
-                    Quantity = qty,
-                    SubTotal = product.Price * qty
-                });
-            }
-
-            numQuantity.Value = 1;
-            RefreshCartGrid();
+            cboCustomer.Enabled = false;
+            cboProduct.Enabled = false;
+            numQuantity.Enabled = false;
         }
 
-        private void btnRemoveItem_Click(object? sender, EventArgs e)
+        private async void btnAdd_Click(object? sender, EventArgs e)
         {
-            if (dgvCart.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn sản phẩm trong giỏ cần bỏ!");
-                return;
-            }
+            if (!SessionManager.IsAdmin) return;
 
-            if (int.TryParse(dgvCart.CurrentRow.Cells["ProductId"].Value?.ToString(), out int productId))
+            if (cboProduct.SelectedValue is not int productId || productId <= 0)
             {
-                var item = _cart.FirstOrDefault(c => c.ProductId == productId);
-                if (item != null)
-                {
-                    _cart.Remove(item);
-                    RefreshCartGrid();
-                }
-            }
-        }
-
-        private void RefreshCartGrid()
-        {
-            dgvCart.DataSource = null;
-            dgvCart.DataSource = _cart.ToList();
-
-            if (dgvCart.Columns["ProductId"] is DataGridViewColumn colId)
-                colId.HeaderText = "Mã SP";
-            if (dgvCart.Columns["ProductName"] is DataGridViewColumn colName)
-                colName.HeaderText = "Tên sản phẩm";
-            if (dgvCart.Columns["UnitPrice"] is DataGridViewColumn colPrice)
-            {
-                colPrice.HeaderText = "Đơn giá";
-                colPrice.DefaultCellStyle.Format = "N0";
-            }
-            if (dgvCart.Columns["Quantity"] is DataGridViewColumn colQty)
-                colQty.HeaderText = "Số lượng";
-            if (dgvCart.Columns["SubTotal"] is DataGridViewColumn colSub)
-            {
-                colSub.HeaderText = "Thành tiền";
-                colSub.DefaultCellStyle.Format = "N0";
-            }
-
-            decimal total = _cart.Sum(c => c.SubTotal);
-            lblCartTotal.Text = $"Tổng tiền: {total:N0} VNĐ";
-        }
-
-        private async void btnCreateOrder_Click(object? sender, EventArgs e)
-        {
-            if (_cart.Count == 0)
-            {
-                MessageBox.Show("Giỏ hàng đang trống! Vui lòng thêm sản phẩm trước khi tạo đơn.");
+                MessageBox.Show("Vui lòng chọn sản phẩm để tạo hóa đơn mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             int? customerId = cboCustomer.SelectedValue is int cid && cid > 0 ? cid : null;
+            int qty = (int)numQuantity.Value;
 
             try
             {
-                using var client = GetAuthenticatedClient();
                 var payload = new
                 {
                     CustomerId = customerId,
                     Note = txtNote.Text.Trim(),
-                    Items = _cart.Select(c => new
-                    {
-                        c.ProductId,
-                        c.Quantity
-                    }).ToList()
+                    Items = new[] { new { ProductId = productId, Quantity = qty } }
                 };
 
-                var response = await client.PostAsJsonAsync("orders", payload);
+                var response = await ApiClientService.Client.PostAsJsonAsync("orders", payload);
                 if (response.IsSuccessStatusCode)
                 {
-                    MessageBox.Show("Tạo đơn hàng thành công! Đã tự động trừ tồn kho và tích điểm khách hàng.");
-                    _cart.Clear();
-                    txtNote.Clear();
-                    cboCustomer.SelectedIndex = 0;
-                    RefreshCartGrid();
+                    MessageBox.Show("Thêm hóa đơn mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearInputs();
                     await LoadProductsComboAsync();
                     await LoadOrdersAsync();
                 }
                 else
                 {
                     string error = await response.Content.ReadAsStringAsync();
-                    MessageBox.Show("Tạo đơn hàng thất bại!\n" + error);
+                    MessageBox.Show("Thêm hóa đơn thất bại!\n" + error, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tạo đơn hàng: " + ex.Message);
+                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private async void dgvOrders_CellClick(object? sender, DataGridViewCellEventArgs e)
+        private async void btnUpdate_Click(object? sender, EventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (!SessionManager.IsAdmin) return;
 
-            if (int.TryParse(dgvOrders.Rows[e.RowIndex].Cells["OrderId"].Value?.ToString(), out int orderId))
+            if (!int.TryParse(txtOrderId.Text, out int orderId))
             {
-                _selectedOrderId = orderId;
-                await LoadOrderDetailsAsync(orderId);
+                MessageBox.Show("Vui lòng chọn hóa đơn cần cập nhật từ danh sách!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                var payload = new
+                {
+                    Status = cboStatus.SelectedItem?.ToString() ?? "Hoàn thành",
+                    Note = txtNote.Text.Trim()
+                };
+
+                var response = await ApiClientService.Client.PutAsJsonAsync($"orders/{orderId}", payload);
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Cập nhật hóa đơn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearInputs();
+                    await LoadOrdersAsync();
+                }
+                else
+                {
+                    string error = await response.Content.ReadAsStringAsync();
+                    MessageBox.Show("Cập nhật thất bại!\n" + error, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private async void btnLoad_Click(object? sender, EventArgs e)
+        private async void btnDelete_Click(object? sender, EventArgs e)
         {
-            txtKeyword.Clear();
-            await LoadCustomersComboAsync();
-            await LoadProductsComboAsync();
-            await LoadOrdersAsync();
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chỉ Admin mới có quyền xóa hóa đơn!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(txtOrderId.Text, out int orderId))
+            {
+                MessageBox.Show("Vui lòng chọn hóa đơn cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                $"Bạn có chắc chắn muốn xóa hóa đơn #{orderId}? (Tồn kho sản phẩm sẽ được hoàn lại)",
+                "Xác nhận xóa",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes) return;
+
+            try
+            {
+                var response = await ApiClientService.Client.DeleteAsync($"orders/{orderId}");
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Xóa hóa đơn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearInputs();
+                    await LoadProductsComboAsync();
+                    await LoadOrdersAsync();
+                }
+                else
+                {
+                    string error = await response.Content.ReadAsStringAsync();
+                    MessageBox.Show("Xóa hóa đơn thất bại!\n" + error, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private async void btnSearch_Click(object? sender, EventArgs e)
@@ -362,80 +304,46 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var client = GetAuthenticatedClient();
                 string url = "orders/search?keyword=" + Uri.EscapeDataString(keyword);
-                var orders = await client.GetFromJsonAsync<List<OrderSummaryDto>>(url)
+                var orders = await ApiClientService.Client.GetFromJsonAsync<List<OrderSummaryDto>>(url)
                     ?? new List<OrderSummaryDto>();
 
                 dgvOrders.DataSource = orders;
                 FormatOrdersGrid();
 
-                if (orders.Count > 0)
+                if (orders.Count == 0)
                 {
-                    _selectedOrderId = orders[0].OrderId;
-                    await LoadOrderDetailsAsync(orders[0].OrderId);
-                }
-                else
-                {
-                    _selectedOrderId = null;
-                    dgvOrderDetails.DataSource = new List<OrderDetailItemDto>();
-                    MessageBox.Show("Không tìm thấy đơn hàng phù hợp!");
+                    MessageBox.Show("Không tìm thấy hóa đơn phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tìm kiếm đơn hàng: " + ex.Message);
+                MessageBox.Show("Lỗi tìm kiếm hóa đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private async void btnDeleteOrder_Click(object? sender, EventArgs e)
+        private async void btnLoad_Click(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin)
-            {
-                MessageBox.Show(
-                    "Chỉ Admin mới có quyền xóa đơn hàng!",
-                    "Từ chối truy cập",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
-            }
+            txtKeyword.Clear();
+            ClearInputs();
+            await LoadCustomersComboAsync();
+            await LoadProductsComboAsync();
+            await LoadOrdersAsync();
+        }
 
-            if (!_selectedOrderId.HasValue)
-            {
-                MessageBox.Show("Vui lòng chọn đơn hàng cần xóa!");
-                return;
-            }
-
-            int orderId = _selectedOrderId.Value;
-            DialogResult confirm = MessageBox.Show(
-                $"Bạn có chắc chắn muốn xóa đơn hàng #{orderId}? (Tồn kho sản phẩm sẽ được hoàn lại)",
-                "Xác nhận xóa",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes)
-                return;
-
-            try
-            {
-                using var client = GetAuthenticatedClient();
-                var response = await client.DeleteAsync($"orders/{orderId}");
-                if (response.IsSuccessStatusCode)
-                {
-                    MessageBox.Show("Xóa đơn hàng thành công!");
-                    await LoadProductsComboAsync();
-                    await LoadOrdersAsync();
-                }
-                else
-                {
-                    string error = await response.Content.ReadAsStringAsync();
-                    MessageBox.Show("Xóa đơn hàng thất bại!\n" + error);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi: " + ex.Message);
-            }
+        private void ClearInputs()
+        {
+            txtOrderId.Clear();
+            txtTotalAmount.Text = "0";
+            txtNote.Clear();
+            cboCustomer.Enabled = true;
+            cboProduct.Enabled = true;
+            numQuantity.Enabled = true;
+            numQuantity.Value = 1;
+            if (cboCustomer.Items.Count > 0) cboCustomer.SelectedIndex = 0;
+            if (cboProduct.Items.Count > 0) cboProduct.SelectedIndex = 0;
+            cboStatus.SelectedIndex = 0;
+            dgvOrders.ClearSelection();
         }
 
         private sealed class ProductChoiceDto

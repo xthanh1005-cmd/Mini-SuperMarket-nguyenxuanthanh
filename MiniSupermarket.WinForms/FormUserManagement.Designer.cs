@@ -4,236 +4,328 @@ namespace MiniSupermarket.WinForms
     {
         private System.ComponentModel.IContainer components = null!;
 
-        private Label lblTitle = null!;
-        private Label lblKeyword = null!;
+        private Panel panelCrud = null!;
+        private Panel panelCrudBorder = null!;
+        private FlowLayoutPanel flowCrud = null!;
+        private Label lblCrudHeader = null!;
         private Label lblUserId = null!;
+        private RoundedTextBox txtUserId = null!;
         private Label lblUsername = null!;
+        private RoundedTextBox txtUsername = null!;
         private Label lblPassword = null!;
+        private RoundedTextBox txtPassword = null!;
         private Label lblFullName = null!;
+        private RoundedTextBox txtFullName = null!;
         private Label lblRole = null!;
-
-        private GroupBox grpSearch = null!;
-        private GroupBox grpInformation = null!;
-
-        private DataGridView dgvUsers = null!;
-
-        private TextBox txtUserId = null!;
-        private TextBox txtUsername = null!;
-        private TextBox txtPassword = null!;
-        private TextBox txtFullName = null!;
-        private TextBox txtKeyword = null!;
-
-        private ComboBox cboRole = null!;
+        private RoundedComboBox cboRole = null!;
         private CheckBox chkIsActive = null!;
+        private TableLayoutPanel panelActions = null!;
+        private RoundedButton btnAdd = null!;
+        private RoundedButton btnUpdate = null!;
+        private RoundedButton btnDelete = null!;
+        private RoundedButton btnToggleLock = null!;
 
-        private Button btnLoad = null!;
-        private Button btnAdd = null!;
-        private Button btnUpdate = null!;
-        private Button btnDelete = null!;
-        private Button btnSearch = null!;
+        private Panel panelList = null!;
+        private TableLayoutPanel panelSearch = null!;
+        private RoundedTextBox txtKeyword = null!;
+        private RoundedButton btnSearch = null!;
+        private RoundedButton btnLoad = null!;
+        private RoundedPanel panelGridCard = null!;
+        private DataGridView dgvUsers = null!;
 
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
-
+            }
             base.Dispose(disposing);
         }
 
         private void InitializeComponent()
         {
-            lblTitle = new Label();
-            lblKeyword = new Label();
-
+            panelCrud = new Panel();
+            panelCrudBorder = new Panel();
+            flowCrud = new FlowLayoutPanel();
+            lblCrudHeader = new Label();
             lblUserId = new Label();
+            txtUserId = new RoundedTextBox();
             lblUsername = new Label();
+            txtUsername = new RoundedTextBox();
             lblPassword = new Label();
+            txtPassword = new RoundedTextBox();
             lblFullName = new Label();
+            txtFullName = new RoundedTextBox();
             lblRole = new Label();
+            cboRole = new RoundedComboBox();
+            chkIsActive = new CheckBox();
+            panelActions = new TableLayoutPanel();
+            btnAdd = new RoundedButton();
+            btnUpdate = new RoundedButton();
+            btnDelete = new RoundedButton();
+            btnToggleLock = new RoundedButton();
 
-            grpSearch = new GroupBox();
-            grpInformation = new GroupBox();
-
+            panelList = new Panel();
+            panelSearch = new TableLayoutPanel();
+            txtKeyword = new RoundedTextBox();
+            btnSearch = new RoundedButton();
+            btnLoad = new RoundedButton();
+            panelGridCard = new RoundedPanel();
             dgvUsers = new DataGridView();
 
-            txtUserId = new TextBox();
-            txtUsername = new TextBox();
-            txtPassword = new TextBox();
-            txtFullName = new TextBox();
-            txtKeyword = new TextBox();
-
-            cboRole = new ComboBox();
-            chkIsActive = new CheckBox();
-
-            btnLoad = new Button();
-            btnAdd = new Button();
-            btnUpdate = new Button();
-            btnDelete = new Button();
-            btnSearch = new Button();
-
+            panelCrud.SuspendLayout();
+            flowCrud.SuspendLayout();
+            panelActions.SuspendLayout();
+            panelList.SuspendLayout();
+            panelSearch.SuspendLayout();
+            panelGridCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
-            grpSearch.SuspendLayout();
-            grpInformation.SuspendLayout();
             SuspendLayout();
 
-            // FORM
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 720);
-            MinimumSize = new Size(900, 650);
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Quản lý tài khoản";
-            Font = new Font("Segoe UI", 9F);
-            BackColor = Color.White;
+            // 
+            // Section 2 - CRUD Form (Rounded + DPI-safe FlowLayoutPanel)
+            // 
+            lblCrudHeader.Text = "THÔNG TIN TÀI KHOẢN";
+            lblCrudHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCrudHeader.ForeColor = ThemeColors.TextPrimary;
+            lblCrudHeader.AutoSize = true;
+            lblCrudHeader.Margin = new Padding(0, 0, 0, 8);
 
-            // TITLE
-            lblTitle.Text = "QUẢN LÝ TÀI KHOẢN NGƯỜI DÙNG";
-            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblTitle.Location = new Point(25, 18);
-            lblTitle.Size = new Size(550, 35);
-
-            // SEARCH GROUP
-            grpSearch.Text = "Tìm kiếm tài khoản";
-            grpSearch.Location = new Point(25, 65);
-            grpSearch.Size = new Size(950, 85);
-
-            lblKeyword.Text = "Từ khóa:";
-            lblKeyword.Location = new Point(20, 38);
-            lblKeyword.AutoSize = true;
-
-            txtKeyword.Location = new Point(100, 33);
-            txtKeyword.Size = new Size(590, 25);
-            txtKeyword.PlaceholderText = "Nhập tên đăng nhập hoặc họ tên...";
-
-            btnSearch.Text = "Tìm kiếm";
-            btnSearch.Location = new Point(710, 30);
-            btnSearch.Size = new Size(100, 32);
-            btnSearch.Click += btnSearch_Click;
-
-            btnLoad.Text = "Tải lại";
-            btnLoad.Location = new Point(825, 30);
-            btnLoad.Size = new Size(100, 32);
-            btnLoad.Click += btnLoad_Click;
-
-            grpSearch.Controls.Add(lblKeyword);
-            grpSearch.Controls.Add(txtKeyword);
-            grpSearch.Controls.Add(btnSearch);
-            grpSearch.Controls.Add(btnLoad);
-
-            // INFORMATION GROUP
-            grpInformation.Text = "Thông tin tài khoản";
-            grpInformation.Location = new Point(25, 160);
-            grpInformation.Size = new Size(950, 220);
-
-            lblUserId.Text = "Mã tài khoản:";
-            lblUserId.Location = new Point(25, 40);
+            lblUserId.Text = "Mã tài khoản";
+            lblUserId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblUserId.ForeColor = ThemeColors.TextMuted;
             lblUserId.AutoSize = true;
+            lblUserId.Margin = new Padding(0, 4, 0, 3);
 
-            txtUserId.Location = new Point(155, 35);
-            txtUserId.Size = new Size(290, 25);
+            txtUserId.Name = "txtUserId";
+            txtUserId.Size = new Size(246, 36);
+            txtUserId.CornerRadius = 9;
+            txtUserId.Margin = new Padding(0, 0, 0, 2);
             txtUserId.ReadOnly = true;
             txtUserId.PlaceholderText = "Tự động tăng";
 
-            lblUsername.Text = "Tên đăng nhập:";
-            lblUsername.Location = new Point(25, 88);
+            lblUsername.Text = "Tên đăng nhập";
+            lblUsername.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblUsername.ForeColor = ThemeColors.TextMuted;
             lblUsername.AutoSize = true;
+            lblUsername.Margin = new Padding(0, 6, 0, 3);
 
-            txtUsername.Location = new Point(155, 83);
-            txtUsername.Size = new Size(290, 25);
-            txtUsername.PlaceholderText = "Ví dụ: nhanvien01";
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(246, 36);
+            txtUsername.CornerRadius = 9;
+            txtUsername.Margin = new Padding(0, 0, 0, 2);
+            txtUsername.PlaceholderText = "VD: nhanvien01";
 
-            lblPassword.Text = "Mật khẩu:";
-            lblPassword.Location = new Point(25, 136);
+            lblPassword.Text = "Mật khẩu";
+            lblPassword.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblPassword.ForeColor = ThemeColors.TextMuted;
             lblPassword.AutoSize = true;
+            lblPassword.Margin = new Padding(0, 6, 0, 3);
 
-            txtPassword.Location = new Point(155, 131);
-            txtPassword.Size = new Size(290, 25);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(246, 36);
+            txtPassword.CornerRadius = 9;
+            txtPassword.Margin = new Padding(0, 0, 0, 2);
             txtPassword.UseSystemPasswordChar = true;
             txtPassword.PlaceholderText = "Để trống nếu không đổi khi sửa";
 
-            lblFullName.Text = "Họ và tên:";
-            lblFullName.Location = new Point(490, 40);
+            lblFullName.Text = "Họ và tên";
+            lblFullName.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblFullName.ForeColor = ThemeColors.TextMuted;
             lblFullName.AutoSize = true;
+            lblFullName.Margin = new Padding(0, 6, 0, 3);
 
-            txtFullName.Location = new Point(625, 35);
-            txtFullName.Size = new Size(290, 25);
+            txtFullName.Name = "txtFullName";
+            txtFullName.Size = new Size(246, 36);
+            txtFullName.CornerRadius = 9;
+            txtFullName.Margin = new Padding(0, 0, 0, 2);
+            txtFullName.PlaceholderText = "Nhập họ và tên nhân viên";
 
-            lblRole.Text = "Vai trò:";
-            lblRole.Location = new Point(490, 88);
+            lblRole.Text = "Vai trò";
+            lblRole.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblRole.ForeColor = ThemeColors.TextMuted;
             lblRole.AutoSize = true;
+            lblRole.Margin = new Padding(0, 6, 0, 3);
 
-            cboRole.Location = new Point(625, 83);
-            cboRole.Size = new Size(290, 25);
+            cboRole.Name = "cboRole";
+            cboRole.Size = new Size(246, 36);
+            cboRole.CornerRadius = 9;
+            cboRole.Margin = new Padding(0, 0, 0, 4);
             cboRole.DropDownStyle = ComboBoxStyle.DropDownList;
 
+            chkIsActive.Name = "chkIsActive";
             chkIsActive.Text = "Đang hoạt động (Kích hoạt)";
-            chkIsActive.Location = new Point(625, 134);
+            chkIsActive.ForeColor = ThemeColors.TextPrimary;
             chkIsActive.AutoSize = true;
             chkIsActive.Checked = true;
+            chkIsActive.Margin = new Padding(0, 6, 0, 4);
 
-            grpInformation.Controls.Add(lblUserId);
-            grpInformation.Controls.Add(txtUserId);
-            grpInformation.Controls.Add(lblUsername);
-            grpInformation.Controls.Add(txtUsername);
-            grpInformation.Controls.Add(lblPassword);
-            grpInformation.Controls.Add(txtPassword);
-            grpInformation.Controls.Add(lblFullName);
-            grpInformation.Controls.Add(txtFullName);
-            grpInformation.Controls.Add(lblRole);
-            grpInformation.Controls.Add(cboRole);
-            grpInformation.Controls.Add(chkIsActive);
-
-            // BUTTONS
+            btnAdd.Name = "btnAdd";
             btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(180, 400);
-            btnAdd.Size = new Size(130, 38);
+            btnAdd.CornerRadius = 9;
+            btnAdd.Dock = DockStyle.Fill;
+            btnAdd.Margin = new Padding(0, 0, 6, 0);
+            ThemeColors.StylePrimaryButton(btnAdd);
             btnAdd.Click += btnAdd_Click;
 
-            btnUpdate.Text = "Sửa";
-            btnUpdate.Location = new Point(350, 400);
-            btnUpdate.Size = new Size(130, 38);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Text = "Cập nhật";
+            btnUpdate.CornerRadius = 9;
+            btnUpdate.Dock = DockStyle.Fill;
+            btnUpdate.Margin = new Padding(0, 0, 6, 0);
+            ThemeColors.StyleSecondaryButton(btnUpdate);
             btnUpdate.Click += btnUpdate_Click;
 
+            btnDelete.Name = "btnDelete";
             btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(520, 400);
-            btnDelete.Size = new Size(130, 38);
+            btnDelete.CornerRadius = 9;
+            btnDelete.Dock = DockStyle.Fill;
+            btnDelete.Margin = new Padding(0);
+            ThemeColors.StyleDangerButton(btnDelete);
             btnDelete.Click += btnDelete_Click;
 
-            // DATAGRIDVIEW
+            panelActions.BackColor = ThemeColors.CrudPanelBg;
+            panelActions.ColumnCount = 3;
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            panelActions.RowCount = 1;
+            panelActions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelActions.Controls.Add(btnAdd, 0, 0);
+            panelActions.Controls.Add(btnUpdate, 1, 0);
+            panelActions.Controls.Add(btnDelete, 2, 0);
+            panelActions.Size = new Size(246, 36);
+            panelActions.Margin = new Padding(0, 12, 0, 6);
+
+            btnToggleLock.Name = "btnToggleLock";
+            btnToggleLock.Text = "Khóa / Mở khóa";
+            btnToggleLock.CornerRadius = 9;
+            btnToggleLock.Size = new Size(246, 36);
+            btnToggleLock.Margin = new Padding(0, 4, 0, 4);
+            ThemeColors.StyleNeutralButton(btnToggleLock);
+            btnToggleLock.Click += btnToggleLock_Click;
+
+            flowCrud.BackColor = ThemeColors.CrudPanelBg;
+            flowCrud.Dock = DockStyle.Fill;
+            flowCrud.FlowDirection = FlowDirection.TopDown;
+            flowCrud.WrapContents = false;
+            flowCrud.AutoScroll = true;
+            flowCrud.Padding = new Padding(16, 14, 14, 16);
+            flowCrud.Controls.Add(lblCrudHeader);
+            flowCrud.Controls.Add(lblUserId);
+            flowCrud.Controls.Add(txtUserId);
+            flowCrud.Controls.Add(lblUsername);
+            flowCrud.Controls.Add(txtUsername);
+            flowCrud.Controls.Add(lblPassword);
+            flowCrud.Controls.Add(txtPassword);
+            flowCrud.Controls.Add(lblFullName);
+            flowCrud.Controls.Add(txtFullName);
+            flowCrud.Controls.Add(lblRole);
+            flowCrud.Controls.Add(cboRole);
+            flowCrud.Controls.Add(chkIsActive);
+            flowCrud.Controls.Add(panelActions);
+            flowCrud.Controls.Add(btnToggleLock);
+
+            panelCrudBorder.BackColor = ThemeColors.Divider;
+            panelCrudBorder.Dock = DockStyle.Right;
+            panelCrudBorder.Width = 1;
+
+            panelCrud.BackColor = ThemeColors.CrudPanelBg;
+            panelCrud.Dock = DockStyle.Left;
+            panelCrud.Width = 290;
+            panelCrud.Controls.Add(flowCrud);
+            panelCrud.Controls.Add(panelCrudBorder);
+
+            // 
+            // panelSearch (Uniform 36px rounded row)
+            // 
+            txtKeyword.Name = "txtKeyword";
+            txtKeyword.Dock = DockStyle.Fill;
+            txtKeyword.CornerRadius = 10;
+            txtKeyword.ShowSearchIcon = true;
+            txtKeyword.Font = new Font("Segoe UI", 9.5F);
+            txtKeyword.Margin = new Padding(0, 0, 8, 0);
+            txtKeyword.PlaceholderText = "Nhập tên đăng nhập hoặc họ tên...";
+
+            btnSearch.Name = "btnSearch";
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.CornerRadius = 10;
+            btnSearch.Dock = DockStyle.Fill;
+            btnSearch.Margin = new Padding(0, 0, 6, 0);
+            ThemeColors.StylePrimaryButton(btnSearch);
+            btnSearch.Click += btnSearch_Click;
+
+            btnLoad.Name = "btnLoad";
+            btnLoad.Text = "Tải lại";
+            btnLoad.CornerRadius = 10;
+            btnLoad.Dock = DockStyle.Fill;
+            btnLoad.Margin = new Padding(0);
+            ThemeColors.StyleNeutralButton(btnLoad);
+            btnLoad.Click += btnLoad_Click;
+
+            panelSearch.BackColor = ThemeColors.ContentBg;
+            panelSearch.ColumnCount = 3;
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 88F));
+            panelSearch.RowCount = 1;
+            panelSearch.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            panelSearch.Controls.Add(txtKeyword, 0, 0);
+            panelSearch.Controls.Add(btnSearch, 1, 0);
+            panelSearch.Controls.Add(btnLoad, 2, 0);
+            panelSearch.Dock = DockStyle.Top;
+            panelSearch.Height = 46;
+            panelSearch.Padding = new Padding(0, 0, 0, 10);
+
+            // 
+            // panelGridCard (Rounded card wrapping DataGridView)
+            // 
             dgvUsers.Name = "dgvUsers";
-            dgvUsers.Location = new Point(25, 455);
-            dgvUsers.Size = new Size(950, 235);
-            dgvUsers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvUsers.BackgroundColor = Color.White;
-            dgvUsers.BorderStyle = BorderStyle.FixedSingle;
-            dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvUsers.MultiSelect = false;
-            dgvUsers.ReadOnly = true;
-            dgvUsers.AllowUserToAddRows = false;
-            dgvUsers.RowHeadersVisible = false;
-            dgvUsers.ColumnHeadersHeight = 35;
-            dgvUsers.RowTemplate.Height = 30;
-            dgvUsers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvUsers.Dock = DockStyle.Fill;
+            ThemeColors.StyleDataGridView(dgvUsers);
             dgvUsers.CellClick += dgvUsers_CellClick;
 
-            Controls.Add(lblTitle);
-            Controls.Add(grpSearch);
-            Controls.Add(grpInformation);
-            Controls.Add(btnAdd);
-            Controls.Add(btnUpdate);
-            Controls.Add(btnDelete);
-            Controls.Add(dgvUsers);
+            panelGridCard.BackColor = ThemeColors.ContentBg;
+            panelGridCard.FillColor = Color.White;
+            panelGridCard.BorderColor = ThemeColors.Divider;
+            panelGridCard.CornerRadius = 12;
+            panelGridCard.Dock = DockStyle.Fill;
+            panelGridCard.Padding = new Padding(6);
+            panelGridCard.Controls.Add(dgvUsers);
 
+            // 
+            // panelList (Section 3 - Search + Rounded Grid Card)
+            // 
+            panelList.BackColor = ThemeColors.ContentBg;
+            panelList.Dock = DockStyle.Fill;
+            panelList.Padding = new Padding(14, 14, 16, 16);
+            panelList.Controls.Add(panelGridCard);
+            panelList.Controls.Add(panelSearch);
+
+            // 
+            // FormUserManagement
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = ThemeColors.ContentBg;
+            ClientSize = new Size(1050, 660);
+            Controls.Add(panelList);
+            Controls.Add(panelCrud);
+            Font = new Font("Segoe UI", 9.5F);
+            Name = "FormUserManagement";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản trị tài khoản";
             Load += FormUserManagement_Load;
 
+            panelCrud.ResumeLayout(false);
+            flowCrud.ResumeLayout(false);
+            flowCrud.PerformLayout();
+            panelActions.ResumeLayout(false);
+            panelList.ResumeLayout(false);
+            panelSearch.ResumeLayout(false);
+            panelGridCard.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvUsers).EndInit();
-            grpSearch.ResumeLayout(false);
-            grpSearch.PerformLayout();
-            grpInformation.ResumeLayout(false);
-            grpInformation.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
     }
 }

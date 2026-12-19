@@ -30,8 +30,8 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
             cboRole.Items.Clear();
-            cboRole.Items.AddRange(new object[] { "Cashier", "Admin" });
-            cboRole.SelectedIndex = 0;
+            cboRole.Items.AddRange(new object[] { "Admin", "Cashier", "Warehouse" });
+            cboRole.SelectedIndex = 1;
             ApplyPermissions();
         }
 
@@ -41,7 +41,8 @@ namespace MiniSupermarket.WinForms
             btnAdd.Enabled = isAdmin;
             btnUpdate.Enabled = isAdmin;
             btnDelete.Enabled = isAdmin;
-            btnDelete.Text = isAdmin ? "Xóa" : "Xóa (Chỉ Admin)";
+            btnToggleLock.Enabled = isAdmin;
+            btnDelete.Text = isAdmin ? "Xóa" : "Xóa";
 
             if (SessionManager.IsLoggedIn)
             {
@@ -290,6 +291,42 @@ namespace MiniSupermarket.WinForms
             }
         }
 
+        private async void btnToggleLock_Click(object? sender, EventArgs e)
+        {
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chỉ Admin mới có quyền khóa/mở khóa tài khoản!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(txtUserId.Text, out int id))
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản cần khóa/mở khóa!");
+                return;
+            }
+
+            try
+            {
+                using var client = GetAuthenticatedClient();
+                var response = await client.PutAsync($"users/{id}/toggle-lock", null);
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Cập nhật trạng thái tài khoản thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearInputs();
+                    await LoadUsersAsync();
+                }
+                else
+                {
+                    string error = await response.Content.ReadAsStringAsync();
+                    MessageBox.Show("Thao tác thất bại!\n" + error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
+            }
+        }
+
         private void ClearInputs()
         {
             txtUserId.Clear();
@@ -297,7 +334,7 @@ namespace MiniSupermarket.WinForms
             txtUsername.ReadOnly = false;
             txtPassword.Clear();
             txtFullName.Clear();
-            cboRole.SelectedIndex = 0;
+            cboRole.SelectedIndex = 1;
             chkIsActive.Checked = true;
             txtUsername.Focus();
         }

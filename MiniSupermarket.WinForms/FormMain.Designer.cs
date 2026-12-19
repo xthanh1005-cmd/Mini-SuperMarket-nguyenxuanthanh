@@ -22,7 +22,7 @@ namespace MiniSupermarket.WinForms
             AutoScaleMode = AutoScaleMode.Font;
 
             Name = "FormMain";
-            Text = "Mini Supermarket - Hệ thống quản lý";
+            Text = "Hệ thống Cửa hàng Thực phẩm Sạch Organic Farm";
             StartPosition = FormStartPosition.CenterScreen;
             WindowState = FormWindowState.Maximized;
             MinimumSize = new Size(900, 650);

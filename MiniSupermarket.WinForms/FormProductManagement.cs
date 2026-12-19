@@ -36,24 +36,15 @@ namespace MiniSupermarket.WinForms
             ApplyPermissions();
         }
 
-        // Phân quyền người dùng: chỉ Admin được phép xóa sản phẩm
+        // Phân quyền người dùng: Admin và Warehouse được phép thêm/sửa/xóa sản phẩm
         private void ApplyPermissions()
         {
-            bool isAdmin = string.Equals(
-                SessionManager.CurrentRole,
-                "Admin",
-                StringComparison.OrdinalIgnoreCase);
+            bool canManage = SessionManager.IsAdmin || SessionManager.IsWarehouse;
 
-            bool canAddOrEdit = isAdmin || string.Equals(
-                SessionManager.CurrentRole,
-                "Cashier",
-                StringComparison.OrdinalIgnoreCase);
-
-            btnAdd.Enabled = canAddOrEdit;
-            btnUpdate.Enabled = canAddOrEdit;
-            btnDelete.Enabled = isAdmin;
-            btnDelete.Text = isAdmin ? "Xóa" : "Xóa (Chỉ Admin)";
-            btnDelete.Width = isAdmin ? 130 : 150;
+            btnAdd.Enabled = canManage;
+            btnUpdate.Enabled = canManage;
+            btnDelete.Enabled = canManage;
+            btnDelete.Text = canManage ? "Xóa" : "Xóa";
 
             btnSearch.Enabled = true;
             btnLoad.Enabled = true;
@@ -128,11 +119,7 @@ namespace MiniSupermarket.WinForms
                     ?? new List<ProductDto>();
 
                 dgvProducts.DataSource = products;
-
-                if (dgvProducts.Columns["Price"] is DataGridViewColumn priceCol)
-                {
-                    priceCol.DefaultCellStyle.Format = "N0";
-                }
+                FormatProductsGrid();
             }
             catch (Exception ex)
             {
@@ -141,6 +128,46 @@ namespace MiniSupermarket.WinForms
                     "Lỗi kết nối",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        // Định dạng tiêu đề tiếng Việt và độ rộng cột cho lưới sản phẩm
+        private void FormatProductsGrid()
+        {
+            if (dgvProducts.Columns["ProductId"] is DataGridViewColumn colId)
+            {
+                colId.HeaderText = "Mã SP";
+                colId.FillWeight = 52;
+            }
+            if (dgvProducts.Columns["Barcode"] is DataGridViewColumn colBarcode)
+            {
+                colBarcode.HeaderText = "Mã vạch";
+                colBarcode.FillWeight = 118;
+            }
+            if (dgvProducts.Columns["ProductName"] is DataGridViewColumn colName)
+            {
+                colName.HeaderText = "Tên sản phẩm";
+                colName.FillWeight = 175;
+            }
+            if (dgvProducts.Columns["Price"] is DataGridViewColumn colPrice)
+            {
+                colPrice.HeaderText = "Giá bán";
+                colPrice.DefaultCellStyle.Format = "N0";
+                colPrice.FillWeight = 78;
+            }
+            if (dgvProducts.Columns["StockQuantity"] is DataGridViewColumn colStock)
+            {
+                colStock.HeaderText = "Tồn kho";
+                colStock.FillWeight = 62;
+            }
+            if (dgvProducts.Columns["CategoryId"] is DataGridViewColumn colCatId)
+            {
+                colCatId.Visible = false;
+            }
+            if (dgvProducts.Columns["CategoryName"] is DataGridViewColumn colCatName)
+            {
+                colCatName.HeaderText = "Nhóm hàng";
+                colCatName.FillWeight = 120;
             }
         }
 
@@ -319,13 +346,13 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // DELETE: Xóa sản phẩm (Chỉ Admin)
+        // DELETE: Xóa sản phẩm (Admin, Warehouse)
         private async void btnDelete_Click(object? sender, EventArgs e)
         {
-            if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse)
             {
                 MessageBox.Show(
-                    "Bạn không có quyền xóa sản phẩm!\nChỉ Admin mới được thực hiện chức năng này.",
+                    "Bạn không có quyền xóa sản phẩm!\nChỉ Admin hoặc Thủ kho mới được thực hiện chức năng này.",
                     "Từ chối truy cập",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -390,11 +417,7 @@ namespace MiniSupermarket.WinForms
                     ?? new List<ProductDto>();
 
                 dgvProducts.DataSource = result;
-
-                if (dgvProducts.Columns["Price"] is DataGridViewColumn priceCol)
-                {
-                    priceCol.DefaultCellStyle.Format = "N0";
-                }
+                FormatProductsGrid();
 
                 if (result.Count == 0)
                 {
