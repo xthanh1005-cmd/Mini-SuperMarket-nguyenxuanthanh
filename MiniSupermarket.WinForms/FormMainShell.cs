@@ -100,15 +100,15 @@ namespace MiniSupermarket.WinForms
                     break;
 
                 case "CASHIER":
-                    // Thu ngân: Chỉ truy cập màn hình Bán hàng (POS) và Khách hàng
+                    // Thu ngân: Truy cập Bán hàng (POS), Khách hàng, và xem (chỉ đọc) Sản phẩm, Hóa đơn & Chi tiết hóa đơn
                     btnPOS.Visible = true;
                     btnCustomer.Visible = true;
                     btnCategory.Visible = false;
-                    btnProduct.Visible = false;
+                    btnProduct.Visible = true;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
-                    btnOrderManage.Visible = false;
-                    btnOrderDetailManage.Visible = false;
+                    btnOrderManage.Visible = true;
+                    btnOrderDetailManage.Visible = true;
                     break;
 
                 case "WAREHOUSE":
@@ -179,10 +179,10 @@ namespace MiniSupermarket.WinForms
             OpenChildForm(new FormCategoryManagement(), "Quản lý Danh mục", btnCategory);
         }
 
-        // 3. Quản lý Sản phẩm (Admin & Warehouse)
+        // 3. Quản lý Sản phẩm (Admin & Warehouse toàn quyền, Cashier chỉ xem)
         private void btnProduct_Click(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse)
+            if (!SessionManager.IsAdmin && !SessionManager.IsWarehouse && !SessionManager.IsCashier)
             {
                 MessageBox.Show("Bạn không có quyền quản lý sản phẩm & tồn kho!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
@@ -223,23 +223,23 @@ namespace MiniSupermarket.WinForms
             OpenChildForm(new FormUserManagement(), "Quản trị Tài khoản", btnUserManage);
         }
 
-        // 7. Quản lý Hóa đơn (Chỉ Admin)
+        // 7. Quản lý Hóa đơn (Admin toàn quyền, Cashier chỉ xem)
         private void btnOrderManage_Click(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin)
+            if (!SessionManager.IsAdmin && !SessionManager.IsCashier)
             {
-                MessageBox.Show("Chỉ tài khoản Admin mới có quyền quản lý hóa đơn!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("Bạn không có quyền truy cập quản lý hóa đơn!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
             OpenChildForm(new FormOrderManagement(), "Quản lý Hóa đơn", btnOrderManage);
         }
 
-        // 8. Chi tiết Hóa đơn (Chỉ Admin)
+        // 8. Chi tiết Hóa đơn (Admin toàn quyền, Cashier chỉ xem)
         private void btnOrderDetailManage_Click(object? sender, EventArgs e)
         {
-            if (!SessionManager.IsAdmin)
+            if (!SessionManager.IsAdmin && !SessionManager.IsCashier)
             {
-                MessageBox.Show("Chỉ tài khoản Admin mới có quyền quản lý chi tiết hóa đơn!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("Bạn không có quyền truy cập chi tiết hóa đơn!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
             OpenChildForm(new FormOrderDetailManagement(), "Chi tiết Hóa đơn", btnOrderDetailManage);

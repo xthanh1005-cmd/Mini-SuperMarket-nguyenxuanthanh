@@ -153,8 +153,9 @@ namespace MiniSupermarket.API.Controllers
             return Ok(orders);
         }
 
-        // 4. CREATE: Tạo đơn hàng + trừ tồn kho + cộng điểm khách hàng (Transaction)
+        // 4. CREATE: Tạo đơn hàng + trừ tồn kho + cộng điểm khách hàng (Transaction) - Chỉ Admin (POS dùng /checkout)
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([FromBody] CreateOrderDto dto)
         {
             if (dto.Items == null || dto.Items.Count == 0)
@@ -447,8 +448,9 @@ namespace MiniSupermarket.API.Controllers
             });
         }
 
-        // 5. UPDATE: Cập nhật trạng thái và ghi chú đơn hàng
+        // 5. UPDATE: Cập nhật trạng thái và ghi chú đơn hàng (Chỉ Admin)
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateOrderDto dto)
         {
             var order = await _context.Orders.FindAsync(id);

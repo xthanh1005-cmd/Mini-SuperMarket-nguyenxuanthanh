@@ -8,7 +8,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Cashier")]
     public class OrderDetailsController : ControllerBase
     {
         private readonly SupermarketDbContext _context;
@@ -100,8 +100,9 @@ namespace MiniSupermarket.API.Controllers
             return Ok(detail);
         }
 
-        // 4. CREATE: Thêm 1 dòng sản phẩm vào đơn hàng hiện có
+        // 4. CREATE: Thêm 1 dòng sản phẩm vào đơn hàng hiện có (Chỉ Admin)
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([FromBody] CreateOrderDetailDto dto)
         {
             if (dto.Quantity <= 0)
@@ -160,8 +161,9 @@ namespace MiniSupermarket.API.Controllers
                 });
         }
 
-        // 5. UPDATE: Cập nhật số lượng dòng chi tiết và đồng bộ tồn kho + tổng tiền
+        // 5. UPDATE: Cập nhật số lượng dòng chi tiết và đồng bộ tồn kho + tổng tiền (Chỉ Admin)
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateOrderDetailDto dto)
         {
             if (dto.Quantity <= 0)
