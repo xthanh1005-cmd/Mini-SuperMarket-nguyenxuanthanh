@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http.Json;
@@ -12,7 +13,14 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormPOS : Form
     {
+        private static readonly NumberFormatInfo ViNumberFormat = new()
+        {
+            NumberGroupSeparator = ".",
+            NumberDecimalDigits = 0
+        };
+
         private readonly List<PosCartItemDto> _cart = new();
+        private bool _isFormattingCash;
 
         public FormPOS()
         {
@@ -231,7 +239,7 @@ namespace MiniSupermarket.WinForms
             dgvCart.DataSource = null;
             dgvCart.DataSource = _cart.ToList();
             decimal total = _cart.Sum(x => x.TotalPrice);
-            lblTotalAmount.Text = $"{total:N0} đ";
+            lblTotalAmount.Text = $"{total.ToString("N0", ViNumberFormat)} đ";
             CalculateChange();
         }
 
@@ -271,16 +279,58 @@ namespace MiniSupermarket.WinForms
 
         private void txtCashReceived_TextChanged(object? sender, EventArgs e)
         {
+            if (_isFormattingCash) return;
+
+            _isFormattingCash = true;
+            try
+            {
+                string raw = txtCashReceived.Text;
+                int caretIndex = txtCashReceived.SelectionStart;
+
+                // Đếm số chữ số trước vị trí con trỏ để giữ đúng vị trí khi tự thêm dấu chấm
+                int digitsBeforeCaret = 0;
+                for (int i = 0; i < Math.Min(caretIndex, raw.Length); i++)
+                {
+                    if (char.IsDigit(raw[i])) digitsBeforeCaret++;
+                }
+
+                string digits = new string(raw.Where(char.IsDigit).ToArray());
+                if (string.IsNullOrEmpty(digits))
+                {
+                    txtCashReceived.Text = string.Empty;
+                    txtCashReceived.SelectionStart = 0;
+                }
+                else if (decimal.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out decimal amount))
+                {
+                    string formatted = amount.ToString("N0", ViNumberFormat);
+                    txtCashReceived.Text = formatted;
+
+                    int newCaret = 0;
+                    int digitsSeen = 0;
+                    while (newCaret < formatted.Length && digitsSeen < digitsBeforeCaret)
+                    {
+                        if (char.IsDigit(formatted[newCaret])) digitsSeen++;
+                        newCaret++;
+                    }
+                    txtCashReceived.SelectionStart = newCaret;
+                }
+            }
+            finally
+            {
+                _isFormattingCash = false;
+            }
+
             CalculateChange();
         }
 
         private void CalculateChange()
         {
             decimal total = _cart.Sum(x => x.TotalPrice);
-            if (decimal.TryParse(txtCashReceived.Text.Replace(",", "").Replace(".", "").Trim(), out decimal cashReceived))
+            string digits = new string(txtCashReceived.Text.Where(char.IsDigit).ToArray());
+            if (decimal.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out decimal cashReceived))
             {
                 decimal change = cashReceived - total;
-                lblChange.Text = change >= 0 ? $"{change:N0} đ" : "Chưa đủ tiền!";
+                lblChange.Text = change >= 0 ? $"{change.ToString("N0", ViNumberFormat)} đ" : "Chưa đủ tiền!";
                 lblChange.ForeColor = change >= 0 ? Color.Black : Color.Red;
             }
             else
