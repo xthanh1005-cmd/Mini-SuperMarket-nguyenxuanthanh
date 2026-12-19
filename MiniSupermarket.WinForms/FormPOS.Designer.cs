@@ -6,26 +6,28 @@ namespace MiniSupermarket.WinForms
 
         private TableLayoutPanel layoutMain = null!;
         private Panel panelLeft = null!;
-        private Panel panelBarcodeTop = null!;
+        private TableLayoutPanel panelBarcodeTop = null!;
         private Label lblBarcodePrompt = null!;
         private TextBox txtBarcode = null!;
         private Button btnAddBarcode = null!;
         private DataGridView dgvCart = null!;
-        private Panel panelCartFooter = null!;
+        private FlowLayoutPanel panelCartFooter = null!;
         private Button btnRemoveItem = null!;
         private Button btnIncreaseQty = null!;
         private Button btnDecreaseQty = null!;
 
         private Panel panelRight = null!;
         private GroupBox grpCustomer = null!;
+        private FlowLayoutPanel flowCustomer = null!;
         private Label lblPhone = null!;
+        private TableLayoutPanel panelPhoneRow = null!;
         private TextBox txtCustomerPhone = null!;
         private Button btnFindCustomer = null!;
-        private Label lblCustomerLabel = null!;
         private Label lblCustomerName = null!;
         private Label lblCustomerRank = null!;
 
         private GroupBox grpPayment = null!;
+        private FlowLayoutPanel flowPayment = null!;
         private Label lblTotalCaption = null!;
         private Label lblTotalAmount = null!;
         private Label lblCashCaption = null!;
@@ -48,26 +50,28 @@ namespace MiniSupermarket.WinForms
         {
             layoutMain = new TableLayoutPanel();
             panelLeft = new Panel();
-            panelBarcodeTop = new Panel();
+            panelBarcodeTop = new TableLayoutPanel();
             lblBarcodePrompt = new Label();
             txtBarcode = new TextBox();
             btnAddBarcode = new Button();
             dgvCart = new DataGridView();
-            panelCartFooter = new Panel();
+            panelCartFooter = new FlowLayoutPanel();
             btnRemoveItem = new Button();
             btnIncreaseQty = new Button();
             btnDecreaseQty = new Button();
 
             panelRight = new Panel();
             grpCustomer = new GroupBox();
+            flowCustomer = new FlowLayoutPanel();
             lblPhone = new Label();
+            panelPhoneRow = new TableLayoutPanel();
             txtCustomerPhone = new TextBox();
             btnFindCustomer = new Button();
-            lblCustomerLabel = new Label();
             lblCustomerName = new Label();
             lblCustomerRank = new Label();
 
             grpPayment = new GroupBox();
+            flowPayment = new FlowLayoutPanel();
             lblTotalCaption = new Label();
             lblTotalAmount = new Label();
             lblCashCaption = new Label();
@@ -84,7 +88,10 @@ namespace MiniSupermarket.WinForms
             ((System.ComponentModel.ISupportInitialize)dgvCart).BeginInit();
             panelRight.SuspendLayout();
             grpCustomer.SuspendLayout();
+            flowCustomer.SuspendLayout();
+            panelPhoneRow.SuspendLayout();
             grpPayment.SuspendLayout();
+            flowPayment.SuspendLayout();
             SuspendLayout();
 
             // 
@@ -102,55 +109,61 @@ namespace MiniSupermarket.WinForms
             layoutMain.Name = "layoutMain";
 
             // 
-            // panelBarcodeTop
+            // panelBarcodeTop (DPI-safe TableLayoutPanel)
             // 
-            lblBarcodePrompt.Text = "Quét mã vạch (Barcode):";
-            lblBarcodePrompt.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblBarcodePrompt.Text = "Quét mã vạch:";
+            lblBarcodePrompt.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblBarcodePrompt.ForeColor = ThemeColors.TextPrimary;
             lblBarcodePrompt.AutoSize = true;
-            lblBarcodePrompt.Location = new Point(12, 18);
+            lblBarcodePrompt.Anchor = AnchorStyles.Left;
+            lblBarcodePrompt.Margin = new Padding(4, 0, 10, 0);
 
             txtBarcode.Name = "txtBarcode";
-            txtBarcode.Font = new Font("Segoe UI", 11F);
-            txtBarcode.Location = new Point(190, 14);
-            txtBarcode.Size = new Size(310, 27);
-            txtBarcode.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtBarcode.Font = new Font("Segoe UI", 10.5F);
+            txtBarcode.Dock = DockStyle.Fill;
+            txtBarcode.Margin = new Padding(0, 6, 8, 6);
             txtBarcode.PlaceholderText = "Nhập/quét mã vạch rồi nhấn Enter...";
             txtBarcode.KeyDown += txtBarcode_KeyDown;
 
             btnAddBarcode.Name = "btnAddBarcode";
             btnAddBarcode.Text = "Thêm SP";
+            btnAddBarcode.Dock = DockStyle.Fill;
+            btnAddBarcode.Margin = new Padding(0, 5, 4, 5);
             ThemeColors.StylePrimaryButton(btnAddBarcode);
-            btnAddBarcode.Location = new Point(510, 12);
-            btnAddBarcode.Size = new Size(95, 32);
-            btnAddBarcode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnAddBarcode.Click += btnAddBarcode_Click;
 
             panelBarcodeTop.BackColor = Color.White;
-            panelBarcodeTop.Controls.Add(lblBarcodePrompt);
-            panelBarcodeTop.Controls.Add(txtBarcode);
-            panelBarcodeTop.Controls.Add(btnAddBarcode);
+            panelBarcodeTop.ColumnCount = 3;
+            panelBarcodeTop.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            panelBarcodeTop.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panelBarcodeTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 102F));
+            panelBarcodeTop.RowCount = 1;
+            panelBarcodeTop.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelBarcodeTop.Controls.Add(lblBarcodePrompt, 0, 0);
+            panelBarcodeTop.Controls.Add(txtBarcode, 1, 0);
+            panelBarcodeTop.Controls.Add(btnAddBarcode, 2, 0);
             panelBarcodeTop.Dock = DockStyle.Top;
-            panelBarcodeTop.Height = 58;
-            panelBarcodeTop.Size = new Size(620, 58);
+            panelBarcodeTop.Height = 52;
+            panelBarcodeTop.Padding = new Padding(8, 4, 8, 4);
 
             // 
             // panelCartFooter
             // 
             btnIncreaseQty.Text = "+ Tăng SL";
-            btnIncreaseQty.Location = new Point(10, 10);
-            btnIncreaseQty.Size = new Size(100, 34);
+            btnIncreaseQty.Size = new Size(102, 34);
+            btnIncreaseQty.Margin = new Padding(0, 0, 8, 0);
             ThemeColors.StyleNeutralButton(btnIncreaseQty);
             btnIncreaseQty.Click += btnIncreaseQty_Click;
 
             btnDecreaseQty.Text = "- Giảm SL";
-            btnDecreaseQty.Location = new Point(120, 10);
-            btnDecreaseQty.Size = new Size(100, 34);
+            btnDecreaseQty.Size = new Size(102, 34);
+            btnDecreaseQty.Margin = new Padding(0, 0, 8, 0);
             ThemeColors.StyleNeutralButton(btnDecreaseQty);
             btnDecreaseQty.Click += btnDecreaseQty_Click;
 
             btnRemoveItem.Text = "Xóa dòng";
-            btnRemoveItem.Location = new Point(230, 10);
-            btnRemoveItem.Size = new Size(100, 34);
+            btnRemoveItem.Size = new Size(102, 34);
+            btnRemoveItem.Margin = new Padding(0);
             ThemeColors.StyleDangerButton(btnRemoveItem);
             btnRemoveItem.Click += btnRemoveItem_Click;
 
@@ -159,7 +172,9 @@ namespace MiniSupermarket.WinForms
             panelCartFooter.Controls.Add(btnDecreaseQty);
             panelCartFooter.Controls.Add(btnRemoveItem);
             panelCartFooter.Dock = DockStyle.Bottom;
-            panelCartFooter.Height = 54;
+            panelCartFooter.Height = 52;
+            panelCartFooter.Padding = new Padding(10, 9, 10, 9);
+            panelCartFooter.WrapContents = false;
 
             // 
             // dgvCart
@@ -179,135 +194,147 @@ namespace MiniSupermarket.WinForms
             panelLeft.Margin = new Padding(0, 0, 8, 0);
 
             // 
-            // grpCustomer
+            // grpCustomer (DPI-safe FlowLayoutPanel)
             // 
             lblPhone.Text = "SĐT khách hàng thành viên:";
             lblPhone.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblPhone.Location = new Point(14, 28);
+            lblPhone.ForeColor = ThemeColors.TextMuted;
             lblPhone.AutoSize = true;
+            lblPhone.Margin = new Padding(0, 2, 0, 4);
 
             txtCustomerPhone.Name = "txtCustomerPhone";
-            txtCustomerPhone.Font = new Font("Segoe UI", 10.5F);
-            txtCustomerPhone.Location = new Point(14, 54);
-            txtCustomerPhone.Size = new Size(215, 26);
-            txtCustomerPhone.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtCustomerPhone.Font = new Font("Segoe UI", 10F);
+            txtCustomerPhone.Dock = DockStyle.Fill;
+            txtCustomerPhone.Margin = new Padding(0, 2, 6, 2);
             txtCustomerPhone.PlaceholderText = "Nhập SĐT tích điểm...";
             txtCustomerPhone.KeyDown += txtCustomerPhone_KeyDown;
             txtCustomerPhone.Leave += txtCustomerPhone_Leave;
 
             btnFindCustomer.Text = "Tìm";
+            btnFindCustomer.Dock = DockStyle.Fill;
+            btnFindCustomer.Margin = new Padding(0);
             ThemeColors.StyleSecondaryButton(btnFindCustomer);
-            btnFindCustomer.Location = new Point(238, 52);
-            btnFindCustomer.Size = new Size(72, 30);
-            btnFindCustomer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnFindCustomer.Click += btnFindCustomer_Click;
 
-            lblCustomerLabel.Text = "Khách hàng:";
-            lblCustomerLabel.Location = new Point(14, 96);
-            lblCustomerLabel.AutoSize = true;
+            panelPhoneRow.ColumnCount = 2;
+            panelPhoneRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panelPhoneRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
+            panelPhoneRow.RowCount = 1;
+            panelPhoneRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelPhoneRow.Controls.Add(txtCustomerPhone, 0, 0);
+            panelPhoneRow.Controls.Add(btnFindCustomer, 1, 0);
+            panelPhoneRow.Size = new Size(288, 32);
+            panelPhoneRow.Margin = new Padding(0, 0, 0, 8);
 
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Text = "Khách vãng lai";
             lblCustomerName.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblCustomerName.ForeColor = Color.FromArgb(24, 30, 48);
-            lblCustomerName.Location = new Point(100, 95);
-            lblCustomerName.Size = new Size(210, 24);
-            lblCustomerName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblCustomerName.ForeColor = ThemeColors.TextPrimary;
+            lblCustomerName.AutoSize = true;
+            lblCustomerName.Margin = new Padding(0, 2, 0, 2);
 
             lblCustomerRank.Name = "lblCustomerRank";
             lblCustomerRank.Text = "Hạng thẻ: - | Điểm: 0";
-            lblCustomerRank.ForeColor = Color.FromArgb(75, 85, 99);
-            lblCustomerRank.Location = new Point(14, 124);
-            lblCustomerRank.Size = new Size(296, 22);
-            lblCustomerRank.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblCustomerRank.ForeColor = ThemeColors.TextMuted;
+            lblCustomerRank.AutoSize = true;
+            lblCustomerRank.Margin = new Padding(0, 2, 0, 2);
+
+            flowCustomer.Dock = DockStyle.Fill;
+            flowCustomer.FlowDirection = FlowDirection.TopDown;
+            flowCustomer.WrapContents = false;
+            flowCustomer.AutoScroll = true;
+            flowCustomer.Padding = new Padding(12, 8, 12, 8);
+            flowCustomer.Controls.Add(lblPhone);
+            flowCustomer.Controls.Add(panelPhoneRow);
+            flowCustomer.Controls.Add(lblCustomerName);
+            flowCustomer.Controls.Add(lblCustomerRank);
 
             grpCustomer.Text = "Thông tin Khách hàng";
-            grpCustomer.Font = new Font("Segoe UI", 9.5F);
+            grpCustomer.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            grpCustomer.ForeColor = ThemeColors.TextPrimary;
             grpCustomer.BackColor = Color.White;
-            grpCustomer.Controls.Add(lblPhone);
-            grpCustomer.Controls.Add(txtCustomerPhone);
-            grpCustomer.Controls.Add(btnFindCustomer);
-            grpCustomer.Controls.Add(lblCustomerLabel);
-            grpCustomer.Controls.Add(lblCustomerName);
-            grpCustomer.Controls.Add(lblCustomerRank);
+            grpCustomer.Controls.Add(flowCustomer);
             grpCustomer.Dock = DockStyle.Top;
-            grpCustomer.Height = 160;
-            grpCustomer.Size = new Size(326, 160);
+            grpCustomer.Height = 162;
 
             // 
-            // grpPayment
+            // grpPayment (DPI-safe FlowLayoutPanel)
             // 
             lblTotalCaption.Text = "TỔNG TIỀN THANH TOÁN:";
-            lblTotalCaption.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTotalCaption.ForeColor = Color.FromArgb(55, 65, 81);
-            lblTotalCaption.Location = new Point(14, 32);
+            lblTotalCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblTotalCaption.ForeColor = ThemeColors.TextMuted;
             lblTotalCaption.AutoSize = true;
+            lblTotalCaption.Margin = new Padding(0, 4, 0, 2);
 
             lblTotalAmount.Name = "lblTotalAmount";
             lblTotalAmount.Text = "0 đ";
             lblTotalAmount.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblTotalAmount.ForeColor = Color.FromArgb(185, 28, 28);
-            lblTotalAmount.Location = new Point(14, 58);
-            lblTotalAmount.Size = new Size(296, 44);
-            lblTotalAmount.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTotalAmount.AutoSize = true;
+            lblTotalAmount.Margin = new Padding(0, 0, 0, 10);
 
             lblCashCaption.Text = "Tiền khách đưa (đ):";
-            lblCashCaption.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblCashCaption.Location = new Point(14, 118);
+            lblCashCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCashCaption.ForeColor = ThemeColors.TextMuted;
             lblCashCaption.AutoSize = true;
+            lblCashCaption.Margin = new Padding(0, 4, 0, 4);
 
             txtCashReceived.Name = "txtCashReceived";
             txtCashReceived.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtCashReceived.Location = new Point(14, 144);
-            txtCashReceived.Size = new Size(296, 29);
-            txtCashReceived.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtCashReceived.Size = new Size(288, 30);
+            txtCashReceived.Margin = new Padding(0, 0, 0, 10);
             txtCashReceived.PlaceholderText = "0";
             txtCashReceived.TextChanged += txtCashReceived_TextChanged;
 
             lblChangeCaption.Text = "Tiền thừa trả khách:";
-            lblChangeCaption.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblChangeCaption.Location = new Point(14, 190);
+            lblChangeCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblChangeCaption.ForeColor = ThemeColors.TextMuted;
             lblChangeCaption.AutoSize = true;
+            lblChangeCaption.Margin = new Padding(0, 4, 0, 2);
 
             lblChange.Name = "lblChange";
             lblChange.Text = "0 đ";
             lblChange.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblChange.ForeColor = Color.Black;
-            lblChange.Location = new Point(14, 216);
-            lblChange.Size = new Size(296, 32);
-            lblChange.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblChange.ForeColor = ThemeColors.TextPrimary;
+            lblChange.AutoSize = true;
+            lblChange.Margin = new Padding(0, 0, 0, 14);
 
             btnCheckout.Name = "btnCheckout";
             btnCheckout.Text = "THANH TOÁN (F9)";
+            btnCheckout.Size = new Size(288, 48);
+            btnCheckout.Margin = new Padding(0, 2, 0, 8);
             ThemeColors.StylePrimaryButton(btnCheckout);
-            btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            btnCheckout.Location = new Point(14, 268);
-            btnCheckout.Size = new Size(296, 52);
-            btnCheckout.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnCheckout.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
             btnCheckout.Click += btnCheckout_Click;
 
             btnClearCart.Name = "btnClearCart";
             btnClearCart.Text = "HỦY GIỎ HÀNG";
+            btnClearCart.Size = new Size(288, 38);
+            btnClearCart.Margin = new Padding(0);
             ThemeColors.StyleDangerButton(btnClearCart);
-            btnClearCart.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnClearCart.Location = new Point(14, 332);
-            btnClearCart.Size = new Size(296, 42);
-            btnClearCart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnClearCart.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnClearCart.Click += btnClearCart_Click;
 
+            flowPayment.Dock = DockStyle.Fill;
+            flowPayment.FlowDirection = FlowDirection.TopDown;
+            flowPayment.WrapContents = false;
+            flowPayment.AutoScroll = true;
+            flowPayment.Padding = new Padding(12, 10, 12, 10);
+            flowPayment.Controls.Add(lblTotalCaption);
+            flowPayment.Controls.Add(lblTotalAmount);
+            flowPayment.Controls.Add(lblCashCaption);
+            flowPayment.Controls.Add(txtCashReceived);
+            flowPayment.Controls.Add(lblChangeCaption);
+            flowPayment.Controls.Add(lblChange);
+            flowPayment.Controls.Add(btnCheckout);
+            flowPayment.Controls.Add(btnClearCart);
+
             grpPayment.Text = "Thanh toán";
-            grpPayment.Font = new Font("Segoe UI", 9.5F);
+            grpPayment.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            grpPayment.ForeColor = ThemeColors.TextPrimary;
             grpPayment.BackColor = Color.White;
-            grpPayment.Controls.Add(lblTotalCaption);
-            grpPayment.Controls.Add(lblTotalAmount);
-            grpPayment.Controls.Add(lblCashCaption);
-            grpPayment.Controls.Add(txtCashReceived);
-            grpPayment.Controls.Add(lblChangeCaption);
-            grpPayment.Controls.Add(lblChange);
-            grpPayment.Controls.Add(btnCheckout);
-            grpPayment.Controls.Add(btnClearCart);
+            grpPayment.Controls.Add(flowPayment);
             grpPayment.Dock = DockStyle.Fill;
-            grpPayment.Size = new Size(326, 410);
 
             // 
             // panelRight
@@ -341,9 +368,13 @@ namespace MiniSupermarket.WinForms
             ((System.ComponentModel.ISupportInitialize)dgvCart).EndInit();
             panelRight.ResumeLayout(false);
             grpCustomer.ResumeLayout(false);
-            grpCustomer.PerformLayout();
+            flowCustomer.ResumeLayout(false);
+            flowCustomer.PerformLayout();
+            panelPhoneRow.ResumeLayout(false);
+            panelPhoneRow.PerformLayout();
             grpPayment.ResumeLayout(false);
-            grpPayment.PerformLayout();
+            flowPayment.ResumeLayout(false);
+            flowPayment.PerformLayout();
             ResumeLayout(false);
         }
     }

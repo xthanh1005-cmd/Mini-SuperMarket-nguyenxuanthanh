@@ -631,11 +631,6 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        private void btnClear_Click(object? sender, EventArgs e)
-        {
-            ClearInputs();
-        }
-
         private void FormatCustomerColumns()
         {
             if (dgvCustomers.Columns["CustomerId"] is DataGridViewColumn colId)

@@ -365,11 +365,6 @@ namespace MiniSupermarket.WinForms
             await LoadOrderDetailsAsync();
         }
 
-        private void btnClear_Click(object? sender, EventArgs e)
-        {
-            ClearInputs();
-        }
-
         private void ClearInputs()
         {
             txtOrderDetailId.Clear();

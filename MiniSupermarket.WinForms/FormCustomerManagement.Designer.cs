@@ -6,6 +6,7 @@
 
         private Panel panelCrud = null!;
         private Panel panelCrudBorder = null!;
+        private FlowLayoutPanel flowCrud = null!;
         private Label lblCrudHeader = null!;
         private Label lblCustomerId = null!;
         private TextBox txtCustomerId = null!;
@@ -19,10 +20,10 @@
         private TextBox txtRewardPoints = null!;
         private Label lblMembershipRank = null!;
         private ComboBox cboMembershipRank = null!;
+        private TableLayoutPanel panelActions = null!;
         private Button btnAdd = null!;
         private Button btnUpdate = null!;
         private Button btnDelete = null!;
-        private Button btnClear = null!;
 
         private Panel panelList = null!;
         private TableLayoutPanel panelSearch = null!;
@@ -44,6 +45,7 @@
         {
             panelCrud = new Panel();
             panelCrudBorder = new Panel();
+            flowCrud = new FlowLayoutPanel();
             lblCrudHeader = new Label();
             lblCustomerId = new Label();
             txtCustomerId = new TextBox();
@@ -57,10 +59,10 @@
             txtRewardPoints = new TextBox();
             lblMembershipRank = new Label();
             cboMembershipRank = new ComboBox();
+            panelActions = new TableLayoutPanel();
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
-            btnClear = new Button();
 
             panelList = new Panel();
             panelSearch = new TableLayoutPanel();
@@ -70,29 +72,31 @@
             dgvCustomers = new DataGridView();
 
             panelCrud.SuspendLayout();
+            flowCrud.SuspendLayout();
+            panelActions.SuspendLayout();
             panelList.SuspendLayout();
             panelSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).BeginInit();
             SuspendLayout();
 
             // 
-            // panelCrud (Section 2 - CRUD Form)
+            // Section 2 - CRUD Form (DPI-safe FlowLayoutPanel)
             // 
             lblCrudHeader.Text = "THÔNG TIN KHÁCH HÀNG";
             lblCrudHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblCrudHeader.ForeColor = ThemeColors.TextPrimary;
-            lblCrudHeader.Location = new Point(16, 16);
-            lblCrudHeader.Size = new Size(250, 22);
+            lblCrudHeader.AutoSize = true;
+            lblCrudHeader.Margin = new Padding(0, 0, 0, 8);
 
             lblCustomerId.Text = "Mã khách hàng";
             lblCustomerId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblCustomerId.ForeColor = ThemeColors.TextMuted;
-            lblCustomerId.Location = new Point(16, 48);
             lblCustomerId.AutoSize = true;
+            lblCustomerId.Margin = new Padding(0, 6, 0, 3);
 
             txtCustomerId.Name = "txtCustomerId";
-            txtCustomerId.Location = new Point(16, 68);
-            txtCustomerId.Size = new Size(250, 26);
+            txtCustomerId.Size = new Size(246, 26);
+            txtCustomerId.Margin = new Padding(0, 0, 0, 2);
             txtCustomerId.ReadOnly = true;
             txtCustomerId.BackColor = Color.FromArgb(238, 245, 240);
             txtCustomerId.PlaceholderText = "Tự động tăng";
@@ -100,34 +104,34 @@
             lblCustomerName.Text = "Tên khách hàng";
             lblCustomerName.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblCustomerName.ForeColor = ThemeColors.TextMuted;
-            lblCustomerName.Location = new Point(16, 104);
             lblCustomerName.AutoSize = true;
+            lblCustomerName.Margin = new Padding(0, 8, 0, 3);
 
             txtCustomerName.Name = "txtCustomerName";
-            txtCustomerName.Location = new Point(16, 124);
-            txtCustomerName.Size = new Size(250, 26);
+            txtCustomerName.Size = new Size(246, 26);
+            txtCustomerName.Margin = new Padding(0, 0, 0, 2);
             txtCustomerName.PlaceholderText = "Nhập họ tên khách hàng";
 
             lblPhoneNumber.Text = "Số điện thoại";
             lblPhoneNumber.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblPhoneNumber.ForeColor = ThemeColors.TextMuted;
-            lblPhoneNumber.Location = new Point(16, 160);
             lblPhoneNumber.AutoSize = true;
+            lblPhoneNumber.Margin = new Padding(0, 8, 0, 3);
 
             txtPhoneNumber.Name = "txtPhoneNumber";
-            txtPhoneNumber.Location = new Point(16, 180);
-            txtPhoneNumber.Size = new Size(250, 26);
+            txtPhoneNumber.Size = new Size(246, 26);
+            txtPhoneNumber.Margin = new Padding(0, 0, 0, 2);
             txtPhoneNumber.PlaceholderText = "VD: 0901234567";
 
             lblAddress.Text = "Địa chỉ";
             lblAddress.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblAddress.ForeColor = ThemeColors.TextMuted;
-            lblAddress.Location = new Point(16, 216);
             lblAddress.AutoSize = true;
+            lblAddress.Margin = new Padding(0, 8, 0, 3);
 
             txtAddress.Name = "txtAddress";
-            txtAddress.Location = new Point(16, 236);
-            txtAddress.Size = new Size(250, 56);
+            txtAddress.Size = new Size(246, 62);
+            txtAddress.Margin = new Padding(0, 0, 0, 4);
             txtAddress.Multiline = true;
             txtAddress.ScrollBars = ScrollBars.Vertical;
             txtAddress.PlaceholderText = "Số nhà, đường, phường, tỉnh/TP";
@@ -135,79 +139,88 @@
             lblRewardPoints.Text = "Điểm tích lũy";
             lblRewardPoints.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblRewardPoints.ForeColor = ThemeColors.TextMuted;
-            lblRewardPoints.Location = new Point(16, 302);
             lblRewardPoints.AutoSize = true;
+            lblRewardPoints.Margin = new Padding(0, 8, 0, 3);
 
             txtRewardPoints.Name = "txtRewardPoints";
-            txtRewardPoints.Location = new Point(16, 322);
-            txtRewardPoints.Size = new Size(250, 26);
+            txtRewardPoints.Size = new Size(246, 26);
+            txtRewardPoints.Margin = new Padding(0, 0, 0, 2);
             txtRewardPoints.Text = "0";
             txtRewardPoints.TextChanged += textBox5_TextChanged;
 
             lblMembershipRank.Text = "Hạng thành viên";
             lblMembershipRank.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblMembershipRank.ForeColor = ThemeColors.TextMuted;
-            lblMembershipRank.Location = new Point(16, 358);
             lblMembershipRank.AutoSize = true;
+            lblMembershipRank.Margin = new Padding(0, 8, 0, 3);
 
             cboMembershipRank.Name = "cboMembershipRank";
-            cboMembershipRank.Location = new Point(16, 378);
-            cboMembershipRank.Size = new Size(250, 26);
+            cboMembershipRank.Size = new Size(246, 26);
+            cboMembershipRank.Margin = new Padding(0, 0, 0, 4);
             cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
 
             btnAdd.Name = "btnAdd";
             btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(16, 424);
-            btnAdd.Size = new Size(78, 34);
+            btnAdd.Dock = DockStyle.Fill;
+            btnAdd.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StylePrimaryButton(btnAdd);
             btnAdd.Click += btnAdd_Click;
 
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Text = "Cập nhật";
-            btnUpdate.Location = new Point(100, 424);
-            btnUpdate.Size = new Size(86, 34);
+            btnUpdate.Dock = DockStyle.Fill;
+            btnUpdate.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StyleSecondaryButton(btnUpdate);
             btnUpdate.Click += btnUpdate_Click;
 
             btnDelete.Name = "btnDelete";
             btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(192, 424);
-            btnDelete.Size = new Size(74, 34);
+            btnDelete.Dock = DockStyle.Fill;
+            btnDelete.Margin = new Padding(0);
             ThemeColors.StyleDangerButton(btnDelete);
             btnDelete.Click += btnDelete_Click;
 
-            btnClear.Name = "btnClear";
-            btnClear.Text = "Xóa trắng";
-            btnClear.Location = new Point(16, 466);
-            btnClear.Size = new Size(100, 32);
-            ThemeColors.StyleNeutralButton(btnClear);
-            btnClear.Click += btnClear_Click;
+            panelActions.ColumnCount = 3;
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            panelActions.RowCount = 1;
+            panelActions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelActions.Controls.Add(btnAdd, 0, 0);
+            panelActions.Controls.Add(btnUpdate, 1, 0);
+            panelActions.Controls.Add(btnDelete, 2, 0);
+            panelActions.Size = new Size(246, 36);
+            panelActions.Margin = new Padding(0, 14, 0, 6);
+
+            flowCrud.BackColor = ThemeColors.CrudPanelBg;
+            flowCrud.Dock = DockStyle.Fill;
+            flowCrud.FlowDirection = FlowDirection.TopDown;
+            flowCrud.WrapContents = false;
+            flowCrud.AutoScroll = true;
+            flowCrud.Padding = new Padding(16, 14, 14, 16);
+            flowCrud.Controls.Add(lblCrudHeader);
+            flowCrud.Controls.Add(lblCustomerId);
+            flowCrud.Controls.Add(txtCustomerId);
+            flowCrud.Controls.Add(lblCustomerName);
+            flowCrud.Controls.Add(txtCustomerName);
+            flowCrud.Controls.Add(lblPhoneNumber);
+            flowCrud.Controls.Add(txtPhoneNumber);
+            flowCrud.Controls.Add(lblAddress);
+            flowCrud.Controls.Add(txtAddress);
+            flowCrud.Controls.Add(lblRewardPoints);
+            flowCrud.Controls.Add(txtRewardPoints);
+            flowCrud.Controls.Add(lblMembershipRank);
+            flowCrud.Controls.Add(cboMembershipRank);
+            flowCrud.Controls.Add(panelActions);
 
             panelCrudBorder.BackColor = ThemeColors.Divider;
             panelCrudBorder.Dock = DockStyle.Right;
             panelCrudBorder.Width = 1;
 
             panelCrud.BackColor = ThemeColors.CrudPanelBg;
-            panelCrud.AutoScroll = true;
             panelCrud.Dock = DockStyle.Left;
-            panelCrud.Width = 285;
-            panelCrud.Controls.Add(lblCrudHeader);
-            panelCrud.Controls.Add(lblCustomerId);
-            panelCrud.Controls.Add(txtCustomerId);
-            panelCrud.Controls.Add(lblCustomerName);
-            panelCrud.Controls.Add(txtCustomerName);
-            panelCrud.Controls.Add(lblPhoneNumber);
-            panelCrud.Controls.Add(txtPhoneNumber);
-            panelCrud.Controls.Add(lblAddress);
-            panelCrud.Controls.Add(txtAddress);
-            panelCrud.Controls.Add(lblRewardPoints);
-            panelCrud.Controls.Add(txtRewardPoints);
-            panelCrud.Controls.Add(lblMembershipRank);
-            panelCrud.Controls.Add(cboMembershipRank);
-            panelCrud.Controls.Add(btnAdd);
-            panelCrud.Controls.Add(btnUpdate);
-            panelCrud.Controls.Add(btnDelete);
-            panelCrud.Controls.Add(btnClear);
+            panelCrud.Width = 290;
+            panelCrud.Controls.Add(flowCrud);
             panelCrud.Controls.Add(panelCrudBorder);
 
             // 
@@ -280,7 +293,9 @@
             Load += FormCustomerManagement_Load;
 
             panelCrud.ResumeLayout(false);
-            panelCrud.PerformLayout();
+            flowCrud.ResumeLayout(false);
+            flowCrud.PerformLayout();
+            panelActions.ResumeLayout(false);
             panelList.ResumeLayout(false);
             panelSearch.ResumeLayout(false);
             panelSearch.PerformLayout();

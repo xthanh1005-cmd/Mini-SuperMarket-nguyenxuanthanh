@@ -19,11 +19,11 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 │  panelSidebar            │  panelTopHeader (lblTitle & lblUserInfo)          │
 │  (Dock = Left, W = 230)  ├───────────────────────┬───────────────────────────┤
 │  Nền #DDF0E4             │  Phần 2: Form CRUD    │  Phần 3: Tìm kiếm & Bảng  │
-│  - 🌿 Hệ thống Cửa hàng  │  (Dock = Left, W=285) │  (Dock = Fill)            │
+│  - 🌿 Hệ thống Cửa hàng  │  (Dock = Left, W=290) │  (Dock = Fill)            │
 │    Thực phẩm Sạch        │  - Ô nhập liệu dọc    │  - Thanh tìm kiếm + Lọc   │
-│    Organic Farm          │  - Thêm / Cập nhật    │  - DataGridView nền xanh  │
-│  - btnPOS                │  - Xóa / Xóa trắng    │    lá nhạt                │
-│  - btnCategory           │                       │                           │
+│    Organic Farm          │    (FlowLayoutPanel)  │  - DataGridView nền xanh  │
+│  - btnPOS                │  - Thêm / Cập nhật    │    lá nhạt                │
+│  - btnCategory           │  - Xóa                │                           │
 │  - btnProduct            │                       │                           │
 │  - btnCustomer           │                       │                           │
 │  - btnReports            │                       │                           │
@@ -54,7 +54,7 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 | **`FormProductManagement.cs`** | Quản lý sản phẩm & tồn kho (CRUD, lọc nhóm hàng, tìm kiếm) | `/api/products`, `GET categories` | `Admin`, `Warehouse` |
 | **`FormCustomerManagement.cs`** | Quản lý khách hàng thành viên, điểm thưởng & hạng thẻ | `/api/customers` | `Admin`, `Cashier` |
 | **`FormQuickReport.cs`** | *(Bài tập mở rộng)* Báo cáo doanh thu nhanh theo ngày: 3 thẻ KPI (`lblTotalOrders`, `lblTotalRevenue`, `lblBestSeller`) & danh sách hóa đơn | `GET orders/quick-report?date=...` | Chỉ `Admin` |
-| **`FormUserManagement.cs`** | Quản trị tài khoản nhân viên: thêm, sửa, xóa, đổi vai trò (`Admin`/`Cashier`/`Warehouse`), **đặt lại mật khẩu**, **khóa/mở khóa tài khoản** | `/api/users`, `PUT users/{id}/reset-password`, `PUT users/{id}/toggle-lock` | Chỉ `Admin` |
+| **`FormUserManagement.cs`** | Quản trị tài khoản nhân viên: thêm, sửa, xóa, đổi vai trò (`Admin`/`Cashier`/`Warehouse`), **khóa/mở khóa tài khoản** | `/api/users`, `PUT users/{id}/toggle-lock` | Chỉ `Admin` |
 | **`FormOrderManagement.cs`** | Quản lý hóa đơn (bố cục 3 phần CRUD): xem, tìm kiếm, tạo nhanh, cập nhật trạng thái/ghi chú, xóa (hoàn kho) | `/api/orders` | Chỉ `Admin` |
 | **`FormOrderDetailManagement.cs`** | Quản lý chi tiết hóa đơn (bố cục 3 phần CRUD): lọc theo hóa đơn, tìm kiếm, thêm/sửa số lượng/xóa (tự đồng bộ tồn kho & tổng tiền) | `/api/orderdetails` | Chỉ `Admin` |
 

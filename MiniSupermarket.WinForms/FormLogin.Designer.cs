@@ -138,11 +138,11 @@ namespace MiniSupermarket.WinForms
             rootLayout.Size = new Size(850, 600);
             rootLayout.TabIndex = 0;
             // 
-            // loginPanel
+            // loginPanel (Dock order: Fill -> Bottom)
             // 
             loginPanel.BackColor = Color.White;
-            loginPanel.Controls.Add(btnLogin);
             loginPanel.Controls.Add(loginLayout);
+            loginPanel.Controls.Add(btnLogin);
             loginPanel.Dock = DockStyle.Fill;
             loginPanel.Location = new Point(173, 111);
             loginPanel.Name = "loginPanel";

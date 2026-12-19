@@ -6,6 +6,7 @@ namespace MiniSupermarket.WinForms
 
         private Panel panelCrud = null!;
         private Panel panelCrudBorder = null!;
+        private FlowLayoutPanel flowCrud = null!;
         private Label lblCrudHeader = null!;
         private Label lblOrderDetailId = null!;
         private TextBox txtOrderDetailId = null!;
@@ -19,10 +20,10 @@ namespace MiniSupermarket.WinForms
         private TextBox txtUnitPrice = null!;
         private Label lblSubTotal = null!;
         private TextBox txtSubTotal = null!;
+        private TableLayoutPanel panelActions = null!;
         private Button btnAdd = null!;
         private Button btnUpdate = null!;
         private Button btnDelete = null!;
-        private Button btnClear = null!;
 
         private Panel panelList = null!;
         private TableLayoutPanel panelSearch = null!;
@@ -45,6 +46,7 @@ namespace MiniSupermarket.WinForms
         {
             panelCrud = new Panel();
             panelCrudBorder = new Panel();
+            flowCrud = new FlowLayoutPanel();
             lblCrudHeader = new Label();
             lblOrderDetailId = new Label();
             txtOrderDetailId = new TextBox();
@@ -58,10 +60,10 @@ namespace MiniSupermarket.WinForms
             txtUnitPrice = new TextBox();
             lblSubTotal = new Label();
             txtSubTotal = new TextBox();
+            panelActions = new TableLayoutPanel();
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
-            btnClear = new Button();
 
             panelList = new Panel();
             panelSearch = new TableLayoutPanel();
@@ -72,30 +74,32 @@ namespace MiniSupermarket.WinForms
             dgvOrderDetails = new DataGridView();
 
             panelCrud.SuspendLayout();
+            flowCrud.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numQuantity).BeginInit();
+            panelActions.SuspendLayout();
             panelList.SuspendLayout();
             panelSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrderDetails).BeginInit();
             SuspendLayout();
 
             // 
-            // panelCrud (Section 2 - CRUD Form)
+            // Section 2 - CRUD Form (DPI-safe FlowLayoutPanel)
             // 
             lblCrudHeader.Text = "THÔNG TIN CHI TIẾT HÓA ĐƠN";
             lblCrudHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblCrudHeader.ForeColor = ThemeColors.TextPrimary;
-            lblCrudHeader.Location = new Point(16, 16);
-            lblCrudHeader.Size = new Size(256, 22);
+            lblCrudHeader.AutoSize = true;
+            lblCrudHeader.Margin = new Padding(0, 0, 0, 8);
 
             lblOrderDetailId.Text = "Mã chi tiết";
             lblOrderDetailId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblOrderDetailId.ForeColor = ThemeColors.TextMuted;
-            lblOrderDetailId.Location = new Point(16, 48);
             lblOrderDetailId.AutoSize = true;
+            lblOrderDetailId.Margin = new Padding(0, 6, 0, 3);
 
             txtOrderDetailId.Name = "txtOrderDetailId";
-            txtOrderDetailId.Location = new Point(16, 68);
-            txtOrderDetailId.Size = new Size(256, 26);
+            txtOrderDetailId.Size = new Size(246, 26);
+            txtOrderDetailId.Margin = new Padding(0, 0, 0, 2);
             txtOrderDetailId.ReadOnly = true;
             txtOrderDetailId.BackColor = Color.FromArgb(238, 245, 240);
             txtOrderDetailId.PlaceholderText = "Tự động tăng";
@@ -103,35 +107,35 @@ namespace MiniSupermarket.WinForms
             lblOrder.Text = "Hóa đơn";
             lblOrder.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblOrder.ForeColor = ThemeColors.TextMuted;
-            lblOrder.Location = new Point(16, 104);
             lblOrder.AutoSize = true;
+            lblOrder.Margin = new Padding(0, 8, 0, 3);
 
             cboOrder.Name = "cboOrder";
-            cboOrder.Location = new Point(16, 124);
-            cboOrder.Size = new Size(256, 26);
+            cboOrder.Size = new Size(246, 26);
+            cboOrder.Margin = new Padding(0, 0, 0, 2);
             cboOrder.DropDownStyle = ComboBoxStyle.DropDownList;
 
             lblProduct.Text = "Sản phẩm";
             lblProduct.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblProduct.ForeColor = ThemeColors.TextMuted;
-            lblProduct.Location = new Point(16, 160);
             lblProduct.AutoSize = true;
+            lblProduct.Margin = new Padding(0, 8, 0, 3);
 
             cboProduct.Name = "cboProduct";
-            cboProduct.Location = new Point(16, 180);
-            cboProduct.Size = new Size(256, 26);
+            cboProduct.Size = new Size(246, 26);
+            cboProduct.Margin = new Padding(0, 0, 0, 2);
             cboProduct.DropDownStyle = ComboBoxStyle.DropDownList;
             cboProduct.SelectedIndexChanged += cboProduct_SelectedIndexChanged;
 
             lblQuantity.Text = "Số lượng";
             lblQuantity.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblQuantity.ForeColor = ThemeColors.TextMuted;
-            lblQuantity.Location = new Point(16, 216);
             lblQuantity.AutoSize = true;
+            lblQuantity.Margin = new Padding(0, 8, 0, 3);
 
             numQuantity.Name = "numQuantity";
-            numQuantity.Location = new Point(16, 236);
-            numQuantity.Size = new Size(256, 26);
+            numQuantity.Size = new Size(246, 26);
+            numQuantity.Margin = new Padding(0, 0, 0, 2);
             numQuantity.Minimum = 1;
             numQuantity.Maximum = 10000;
             numQuantity.Value = 1;
@@ -140,12 +144,12 @@ namespace MiniSupermarket.WinForms
             lblUnitPrice.Text = "Đơn giá (VNĐ)";
             lblUnitPrice.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblUnitPrice.ForeColor = ThemeColors.TextMuted;
-            lblUnitPrice.Location = new Point(16, 272);
             lblUnitPrice.AutoSize = true;
+            lblUnitPrice.Margin = new Padding(0, 8, 0, 3);
 
             txtUnitPrice.Name = "txtUnitPrice";
-            txtUnitPrice.Location = new Point(16, 292);
-            txtUnitPrice.Size = new Size(256, 26);
+            txtUnitPrice.Size = new Size(246, 26);
+            txtUnitPrice.Margin = new Padding(0, 0, 0, 2);
             txtUnitPrice.ReadOnly = true;
             txtUnitPrice.BackColor = Color.FromArgb(238, 245, 240);
             txtUnitPrice.Text = "0";
@@ -153,69 +157,78 @@ namespace MiniSupermarket.WinForms
             lblSubTotal.Text = "Thành tiền (VNĐ)";
             lblSubTotal.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblSubTotal.ForeColor = ThemeColors.TextMuted;
-            lblSubTotal.Location = new Point(16, 328);
             lblSubTotal.AutoSize = true;
+            lblSubTotal.Margin = new Padding(0, 8, 0, 3);
 
             txtSubTotal.Name = "txtSubTotal";
-            txtSubTotal.Location = new Point(16, 348);
-            txtSubTotal.Size = new Size(256, 26);
+            txtSubTotal.Size = new Size(246, 26);
+            txtSubTotal.Margin = new Padding(0, 0, 0, 4);
             txtSubTotal.ReadOnly = true;
             txtSubTotal.BackColor = Color.FromArgb(238, 245, 240);
             txtSubTotal.Text = "0";
 
             btnAdd.Name = "btnAdd";
             btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(16, 396);
-            btnAdd.Size = new Size(80, 34);
+            btnAdd.Dock = DockStyle.Fill;
+            btnAdd.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StylePrimaryButton(btnAdd);
             btnAdd.Click += btnAdd_Click;
 
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Text = "Cập nhật";
-            btnUpdate.Location = new Point(102, 396);
-            btnUpdate.Size = new Size(88, 34);
+            btnUpdate.Dock = DockStyle.Fill;
+            btnUpdate.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StyleSecondaryButton(btnUpdate);
             btnUpdate.Click += btnUpdate_Click;
 
             btnDelete.Name = "btnDelete";
             btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(196, 396);
-            btnDelete.Size = new Size(76, 34);
+            btnDelete.Dock = DockStyle.Fill;
+            btnDelete.Margin = new Padding(0);
             ThemeColors.StyleDangerButton(btnDelete);
             btnDelete.Click += btnDelete_Click;
 
-            btnClear.Name = "btnClear";
-            btnClear.Text = "Xóa trắng";
-            btnClear.Location = new Point(16, 438);
-            btnClear.Size = new Size(100, 32);
-            ThemeColors.StyleNeutralButton(btnClear);
-            btnClear.Click += btnClear_Click;
+            panelActions.ColumnCount = 3;
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            panelActions.RowCount = 1;
+            panelActions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelActions.Controls.Add(btnAdd, 0, 0);
+            panelActions.Controls.Add(btnUpdate, 1, 0);
+            panelActions.Controls.Add(btnDelete, 2, 0);
+            panelActions.Size = new Size(246, 36);
+            panelActions.Margin = new Padding(0, 14, 0, 6);
+
+            flowCrud.BackColor = ThemeColors.CrudPanelBg;
+            flowCrud.Dock = DockStyle.Fill;
+            flowCrud.FlowDirection = FlowDirection.TopDown;
+            flowCrud.WrapContents = false;
+            flowCrud.AutoScroll = true;
+            flowCrud.Padding = new Padding(16, 14, 14, 16);
+            flowCrud.Controls.Add(lblCrudHeader);
+            flowCrud.Controls.Add(lblOrderDetailId);
+            flowCrud.Controls.Add(txtOrderDetailId);
+            flowCrud.Controls.Add(lblOrder);
+            flowCrud.Controls.Add(cboOrder);
+            flowCrud.Controls.Add(lblProduct);
+            flowCrud.Controls.Add(cboProduct);
+            flowCrud.Controls.Add(lblQuantity);
+            flowCrud.Controls.Add(numQuantity);
+            flowCrud.Controls.Add(lblUnitPrice);
+            flowCrud.Controls.Add(txtUnitPrice);
+            flowCrud.Controls.Add(lblSubTotal);
+            flowCrud.Controls.Add(txtSubTotal);
+            flowCrud.Controls.Add(panelActions);
 
             panelCrudBorder.BackColor = ThemeColors.Divider;
             panelCrudBorder.Dock = DockStyle.Right;
             panelCrudBorder.Width = 1;
 
             panelCrud.BackColor = ThemeColors.CrudPanelBg;
-            panelCrud.AutoScroll = true;
             panelCrud.Dock = DockStyle.Left;
             panelCrud.Width = 290;
-            panelCrud.Controls.Add(lblCrudHeader);
-            panelCrud.Controls.Add(lblOrderDetailId);
-            panelCrud.Controls.Add(txtOrderDetailId);
-            panelCrud.Controls.Add(lblOrder);
-            panelCrud.Controls.Add(cboOrder);
-            panelCrud.Controls.Add(lblProduct);
-            panelCrud.Controls.Add(cboProduct);
-            panelCrud.Controls.Add(lblQuantity);
-            panelCrud.Controls.Add(numQuantity);
-            panelCrud.Controls.Add(lblUnitPrice);
-            panelCrud.Controls.Add(txtUnitPrice);
-            panelCrud.Controls.Add(lblSubTotal);
-            panelCrud.Controls.Add(txtSubTotal);
-            panelCrud.Controls.Add(btnAdd);
-            panelCrud.Controls.Add(btnUpdate);
-            panelCrud.Controls.Add(btnDelete);
-            panelCrud.Controls.Add(btnClear);
+            panelCrud.Controls.Add(flowCrud);
             panelCrud.Controls.Add(panelCrudBorder);
 
             // 
@@ -295,8 +308,10 @@ namespace MiniSupermarket.WinForms
             Load += FormOrderDetailManagement_Load;
 
             panelCrud.ResumeLayout(false);
-            panelCrud.PerformLayout();
+            flowCrud.ResumeLayout(false);
+            flowCrud.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numQuantity).EndInit();
+            panelActions.ResumeLayout(false);
             panelList.ResumeLayout(false);
             panelSearch.ResumeLayout(false);
             panelSearch.PerformLayout();

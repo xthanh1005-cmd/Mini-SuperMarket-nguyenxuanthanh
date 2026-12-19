@@ -41,9 +41,8 @@ namespace MiniSupermarket.WinForms
             btnAdd.Enabled = isAdmin;
             btnUpdate.Enabled = isAdmin;
             btnDelete.Enabled = isAdmin;
-            btnResetPassword.Enabled = isAdmin;
             btnToggleLock.Enabled = isAdmin;
-            btnDelete.Text = isAdmin ? "Xóa" : "Xóa (Chỉ Admin)";
+            btnDelete.Text = isAdmin ? "Xóa" : "Xóa";
 
             if (SessionManager.IsLoggedIn)
             {
@@ -292,50 +291,6 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        private async void btnResetPassword_Click(object? sender, EventArgs e)
-        {
-            if (!SessionManager.IsAdmin)
-            {
-                MessageBox.Show("Chỉ Admin mới có quyền đặt lại mật khẩu!", "Từ chối truy cập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!int.TryParse(txtUserId.Text, out int id))
-            {
-                MessageBox.Show("Vui lòng chọn tài khoản cần đặt lại mật khẩu!");
-                return;
-            }
-
-            string newPassword = string.IsNullOrWhiteSpace(txtPassword.Text) ? "123456" : txtPassword.Text.Trim();
-            DialogResult confirm = MessageBox.Show(
-                $"Đặt lại mật khẩu cho tài khoản '{txtUsername.Text}' thành '{newPassword}'?",
-                "Xác nhận đặt lại mật khẩu",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            try
-            {
-                using var client = GetAuthenticatedClient();
-                var response = await client.PutAsJsonAsync($"users/{id}/reset-password", new { NewPassword = newPassword });
-                if (response.IsSuccessStatusCode)
-                {
-                    MessageBox.Show("Đặt lại mật khẩu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    txtPassword.Clear();
-                }
-                else
-                {
-                    string error = await response.Content.ReadAsStringAsync();
-                    MessageBox.Show("Đặt lại mật khẩu thất bại!\n" + error);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi: " + ex.Message);
-            }
-        }
-
         private async void btnToggleLock_Click(object? sender, EventArgs e)
         {
             if (!SessionManager.IsAdmin)
@@ -370,11 +325,6 @@ namespace MiniSupermarket.WinForms
             {
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
-        }
-
-        private void btnClear_Click(object? sender, EventArgs e)
-        {
-            ClearInputs();
         }
 
         private void ClearInputs()

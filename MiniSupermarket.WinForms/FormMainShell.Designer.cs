@@ -115,23 +115,23 @@ namespace MiniSupermarket.WinForms
             // 
             // lblFooterCaption
             // 
-            lblFooterCaption.AutoSize = false;
+            lblFooterCaption.AutoSize = true;
+            lblFooterCaption.Dock = DockStyle.Top;
             lblFooterCaption.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
             lblFooterCaption.ForeColor = ThemeColors.TextMuted;
-            lblFooterCaption.Location = new Point(12, 10);
             lblFooterCaption.Name = "lblFooterCaption";
-            lblFooterCaption.Size = new Size(205, 16);
+            lblFooterCaption.Padding = new Padding(0, 0, 0, 4);
             lblFooterCaption.Text = "ĐANG ĐĂNG NHẬP";
 
             // 
             // lblFooterUser
             // 
             lblFooterUser.AutoSize = false;
+            lblFooterUser.Dock = DockStyle.Fill;
             lblFooterUser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblFooterUser.ForeColor = ThemeColors.SidebarText;
-            lblFooterUser.Location = new Point(12, 28);
             lblFooterUser.Name = "lblFooterUser";
-            lblFooterUser.Size = new Size(205, 36);
+            lblFooterUser.Padding = new Padding(0, 2, 0, 6);
             lblFooterUser.Text = "Chưa đăng nhập";
             lblFooterUser.TextAlign = ContentAlignment.MiddleLeft;
 
@@ -140,30 +140,31 @@ namespace MiniSupermarket.WinForms
             // 
             btnLogout.BackColor = Color.White;
             btnLogout.Cursor = Cursors.Hand;
+            btnLogout.Dock = DockStyle.Bottom;
             btnLogout.FlatAppearance.BorderColor = ThemeColors.PrimaryGreen;
             btnLogout.FlatAppearance.BorderSize = 1;
             btnLogout.FlatAppearance.MouseOverBackColor = ThemeColors.DangerSoftBg;
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnLogout.ForeColor = ThemeColors.SidebarText;
-            btnLogout.Location = new Point(12, 70);
+            btnLogout.Height = 34;
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(205, 32);
             btnLogout.Text = "Đăng xuất";
             btnLogout.TextAlign = ContentAlignment.MiddleCenter;
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
 
             // 
-            // panelUserFooter
+            // panelUserFooter (Dock order: Fill -> Bottom -> Top)
             // 
             panelUserFooter.BackColor = ThemeColors.SidebarFooterBg;
-            panelUserFooter.Controls.Add(btnLogout);
             panelUserFooter.Controls.Add(lblFooterUser);
+            panelUserFooter.Controls.Add(btnLogout);
             panelUserFooter.Controls.Add(lblFooterCaption);
             panelUserFooter.Dock = DockStyle.Bottom;
-            panelUserFooter.Height = 112;
+            panelUserFooter.Height = 122;
             panelUserFooter.Name = "panelUserFooter";
+            panelUserFooter.Padding = new Padding(12, 10, 12, 12);
 
             // 
             // panelSidebarBorder
@@ -196,6 +197,7 @@ namespace MiniSupermarket.WinForms
             lblTitle.Size = new Size(620, 59);
             lblTitle.Text = "BÀN LÀM VIỆC HỆ THỐNG";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.UseMnemonic = false;
 
             // 
             // lblUserInfo

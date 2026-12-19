@@ -398,11 +398,6 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        private void btnClear_Click(object? sender, EventArgs e)
-        {
-            ClearInputs();
-        }
-
         // Xóa dữ liệu trên các ô nhập
         private void ClearInputs()
         {

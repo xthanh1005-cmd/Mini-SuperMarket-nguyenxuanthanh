@@ -6,6 +6,7 @@
 
         private Panel panelCrud = null!;
         private Panel panelCrudBorder = null!;
+        private FlowLayoutPanel flowCrud = null!;
         private Label lblCrudHeader = null!;
         private Label lblId = null!;
         private TextBox txtId = null!;
@@ -13,10 +14,10 @@
         private TextBox txtCategoryName = null!;
         private Label lblDescription = null!;
         private TextBox txtDescription = null!;
+        private TableLayoutPanel panelActions = null!;
         private Button btnAdd = null!;
         private Button btnUpdate = null!;
         private Button btnDelete = null!;
-        private Button btnClear = null!;
 
         private Panel panelList = null!;
         private TableLayoutPanel panelSearch = null!;
@@ -38,6 +39,7 @@
         {
             panelCrud = new Panel();
             panelCrudBorder = new Panel();
+            flowCrud = new FlowLayoutPanel();
             lblCrudHeader = new Label();
             lblId = new Label();
             txtId = new TextBox();
@@ -45,10 +47,10 @@
             txtCategoryName = new TextBox();
             lblDescription = new Label();
             txtDescription = new TextBox();
+            panelActions = new TableLayoutPanel();
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
-            btnClear = new Button();
 
             panelList = new Panel();
             panelSearch = new TableLayoutPanel();
@@ -58,29 +60,31 @@
             dgvCategories = new DataGridView();
 
             panelCrud.SuspendLayout();
+            flowCrud.SuspendLayout();
+            panelActions.SuspendLayout();
             panelList.SuspendLayout();
             panelSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             SuspendLayout();
 
             // 
-            // panelCrud (Section 2 - CRUD Form)
+            // Section 2 - CRUD Form (DPI-safe FlowLayoutPanel)
             // 
             lblCrudHeader.Text = "THÔNG TIN DANH MỤC";
             lblCrudHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblCrudHeader.ForeColor = ThemeColors.TextPrimary;
-            lblCrudHeader.Location = new Point(16, 16);
-            lblCrudHeader.Size = new Size(250, 22);
+            lblCrudHeader.AutoSize = true;
+            lblCrudHeader.Margin = new Padding(0, 0, 0, 8);
 
             lblId.Text = "Mã danh mục";
             lblId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblId.ForeColor = ThemeColors.TextMuted;
-            lblId.Location = new Point(16, 48);
             lblId.AutoSize = true;
+            lblId.Margin = new Padding(0, 8, 0, 3);
 
             txtId.Name = "txtId";
-            txtId.Location = new Point(16, 68);
-            txtId.Size = new Size(250, 26);
+            txtId.Size = new Size(246, 26);
+            txtId.Margin = new Padding(0, 0, 0, 2);
             txtId.ReadOnly = true;
             txtId.BackColor = Color.FromArgb(238, 245, 240);
             txtId.PlaceholderText = "Tự động tăng";
@@ -88,74 +92,86 @@
             lblCategoryName.Text = "Tên danh mục";
             lblCategoryName.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblCategoryName.ForeColor = ThemeColors.TextMuted;
-            lblCategoryName.Location = new Point(16, 108);
             lblCategoryName.AutoSize = true;
+            lblCategoryName.Margin = new Padding(0, 8, 0, 3);
 
             txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Location = new Point(16, 128);
-            txtCategoryName.Size = new Size(250, 26);
+            txtCategoryName.Size = new Size(246, 26);
+            txtCategoryName.Margin = new Padding(0, 0, 0, 2);
             txtCategoryName.PlaceholderText = "Nhập tên danh mục";
 
             lblDescription.Text = "Mô tả";
             lblDescription.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblDescription.ForeColor = ThemeColors.TextMuted;
-            lblDescription.Location = new Point(16, 168);
             lblDescription.AutoSize = true;
+            lblDescription.Margin = new Padding(0, 8, 0, 3);
 
             txtDescription.Name = "txtDescription";
-            txtDescription.Location = new Point(16, 188);
-            txtDescription.Size = new Size(250, 82);
+            txtDescription.Size = new Size(246, 76);
+            txtDescription.Margin = new Padding(0, 0, 0, 6);
             txtDescription.Multiline = true;
             txtDescription.ScrollBars = ScrollBars.Vertical;
             txtDescription.PlaceholderText = "Nhập mô tả danh mục";
 
+            // 
+            // panelActions (Thêm / Cập nhật / Xóa)
+            // 
             btnAdd.Name = "btnAdd";
             btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(16, 294);
-            btnAdd.Size = new Size(78, 34);
+            btnAdd.Dock = DockStyle.Fill;
+            btnAdd.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StylePrimaryButton(btnAdd);
             btnAdd.Click += btnAdd_Click;
 
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Text = "Cập nhật";
-            btnUpdate.Location = new Point(100, 294);
-            btnUpdate.Size = new Size(86, 34);
+            btnUpdate.Dock = DockStyle.Fill;
+            btnUpdate.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StyleSecondaryButton(btnUpdate);
             btnUpdate.Click += btnUpdate_Click;
 
             btnDelete.Name = "btnDelete";
             btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(192, 294);
-            btnDelete.Size = new Size(74, 34);
+            btnDelete.Dock = DockStyle.Fill;
+            btnDelete.Margin = new Padding(0);
             ThemeColors.StyleDangerButton(btnDelete);
             btnDelete.Click += btnDelete_Click;
 
-            btnClear.Name = "btnClear";
-            btnClear.Text = "Xóa trắng";
-            btnClear.Location = new Point(16, 336);
-            btnClear.Size = new Size(100, 32);
-            ThemeColors.StyleNeutralButton(btnClear);
-            btnClear.Click += btnClear_Click;
+            panelActions.ColumnCount = 3;
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+            panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            panelActions.RowCount = 1;
+            panelActions.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelActions.Controls.Add(btnAdd, 0, 0);
+            panelActions.Controls.Add(btnUpdate, 1, 0);
+            panelActions.Controls.Add(btnDelete, 2, 0);
+            panelActions.Size = new Size(246, 36);
+            panelActions.Margin = new Padding(0, 14, 0, 6);
+
+            flowCrud.BackColor = ThemeColors.CrudPanelBg;
+            flowCrud.Dock = DockStyle.Fill;
+            flowCrud.FlowDirection = FlowDirection.TopDown;
+            flowCrud.WrapContents = false;
+            flowCrud.AutoScroll = true;
+            flowCrud.Padding = new Padding(16, 14, 14, 16);
+            flowCrud.Controls.Add(lblCrudHeader);
+            flowCrud.Controls.Add(lblId);
+            flowCrud.Controls.Add(txtId);
+            flowCrud.Controls.Add(lblCategoryName);
+            flowCrud.Controls.Add(txtCategoryName);
+            flowCrud.Controls.Add(lblDescription);
+            flowCrud.Controls.Add(txtDescription);
+            flowCrud.Controls.Add(panelActions);
 
             panelCrudBorder.BackColor = ThemeColors.Divider;
             panelCrudBorder.Dock = DockStyle.Right;
             panelCrudBorder.Width = 1;
 
             panelCrud.BackColor = ThemeColors.CrudPanelBg;
-            panelCrud.AutoScroll = true;
             panelCrud.Dock = DockStyle.Left;
-            panelCrud.Width = 285;
-            panelCrud.Controls.Add(lblCrudHeader);
-            panelCrud.Controls.Add(lblId);
-            panelCrud.Controls.Add(txtId);
-            panelCrud.Controls.Add(lblCategoryName);
-            panelCrud.Controls.Add(txtCategoryName);
-            panelCrud.Controls.Add(lblDescription);
-            panelCrud.Controls.Add(txtDescription);
-            panelCrud.Controls.Add(btnAdd);
-            panelCrud.Controls.Add(btnUpdate);
-            panelCrud.Controls.Add(btnDelete);
-            panelCrud.Controls.Add(btnClear);
+            panelCrud.Width = 290;
+            panelCrud.Controls.Add(flowCrud);
             panelCrud.Controls.Add(panelCrudBorder);
 
             // 
@@ -228,7 +244,9 @@
             Load += FormCategoryManagement_Load;
 
             panelCrud.ResumeLayout(false);
-            panelCrud.PerformLayout();
+            flowCrud.ResumeLayout(false);
+            flowCrud.PerformLayout();
+            panelActions.ResumeLayout(false);
             panelList.ResumeLayout(false);
             panelSearch.ResumeLayout(false);
             panelSearch.PerformLayout();

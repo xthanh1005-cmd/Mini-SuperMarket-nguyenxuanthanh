@@ -4,7 +4,7 @@ namespace MiniSupermarket.WinForms
     {
         private System.ComponentModel.IContainer components = null!;
 
-        private Panel panelFilter = null!;
+        private FlowLayoutPanel panelFilter = null!;
         private Label lblDatePrompt = null!;
         private DateTimePicker dtpReportDate = null!;
         private Button btnRunReport = null!;
@@ -38,7 +38,7 @@ namespace MiniSupermarket.WinForms
 
         private void InitializeComponent()
         {
-            panelFilter = new Panel();
+            panelFilter = new FlowLayoutPanel();
             lblDatePrompt = new Label();
             dtpReportDate = new DateTimePicker();
             btnRunReport = new Button();
@@ -71,42 +71,46 @@ namespace MiniSupermarket.WinForms
             SuspendLayout();
 
             // 
-            // panelFilter
+            // panelFilter (DPI-safe FlowLayoutPanel)
             // 
             lblDatePrompt.Text = "Chọn ngày báo cáo:";
             lblDatePrompt.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblDatePrompt.ForeColor = ThemeColors.TextPrimary;
             lblDatePrompt.AutoSize = true;
-            lblDatePrompt.Location = new Point(20, 22);
+            lblDatePrompt.Margin = new Padding(0, 8, 10, 0);
 
             dtpReportDate.Name = "dtpReportDate";
             dtpReportDate.Format = DateTimePickerFormat.Custom;
             dtpReportDate.CustomFormat = "dd/MM/yyyy";
-            dtpReportDate.Font = new Font("Segoe UI", 10.5F);
-            dtpReportDate.Location = new Point(170, 18);
-            dtpReportDate.Size = new Size(160, 27);
+            dtpReportDate.Font = new Font("Segoe UI", 10F);
+            dtpReportDate.Size = new Size(155, 28);
+            dtpReportDate.Margin = new Padding(0, 4, 12, 0);
 
             btnRunReport.Name = "btnRunReport";
             btnRunReport.Text = "Xem báo cáo";
             ThemeColors.StylePrimaryButton(btnRunReport);
-            btnRunReport.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnRunReport.Location = new Point(350, 15);
-            btnRunReport.Size = new Size(140, 34);
+            btnRunReport.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnRunReport.Size = new Size(135, 34);
+            btnRunReport.Margin = new Padding(0, 1, 14, 0);
             btnRunReport.Click += btnRunReport_Click;
 
             lblStatus.Name = "lblStatus";
             lblStatus.Text = "";
-            lblStatus.ForeColor = Color.FromArgb(75, 85, 99);
+            lblStatus.ForeColor = ThemeColors.TextMuted;
             lblStatus.Font = new Font("Segoe UI", 9.5F, FontStyle.Italic);
-            lblStatus.Location = new Point(510, 22);
             lblStatus.AutoSize = true;
+            lblStatus.Margin = new Padding(0, 8, 0, 0);
 
             panelFilter.BackColor = Color.White;
+            panelFilter.FlowDirection = FlowDirection.LeftToRight;
+            panelFilter.WrapContents = false;
+            panelFilter.Padding = new Padding(16, 13, 16, 10);
             panelFilter.Controls.Add(lblDatePrompt);
             panelFilter.Controls.Add(dtpReportDate);
             panelFilter.Controls.Add(btnRunReport);
             panelFilter.Controls.Add(lblStatus);
             panelFilter.Dock = DockStyle.Top;
-            panelFilter.Height = 64;
+            panelFilter.Height = 62;
 
             // 
             // KPI Card 1: Total Orders
