@@ -1,5 +1,4 @@
 using System;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace MiniSupermarket.WinForms
@@ -19,8 +18,14 @@ namespace MiniSupermarket.WinForms
 
         private void FormMainShell_Load(object? sender, EventArgs e)
         {
-            // 1. Hiển thị thông tin phiên người dùng đăng nhập
-            lblUserInfo.Text = $"Nhân viên: {SessionManager.CurrentUsername} | Vai trò: [{SessionManager.CurrentRole}]";
+            // 1. Hiển thị thông tin phiên người dùng đăng nhập ở Header và Footer Sidebar
+            string fullName = string.IsNullOrWhiteSpace(SessionManager.CurrentFullName)
+                ? SessionManager.CurrentUsername
+                : SessionManager.CurrentFullName;
+
+            Text = $"Organic Farm POS - {SessionManager.CurrentRole}";
+            lblUserInfo.Text = $"{fullName} ({SessionManager.CurrentUsername})  |  {SessionManager.CurrentRole}";
+            lblFooterUser.Text = $"{fullName}\n{SessionManager.CurrentUsername} - {SessionManager.CurrentRole}";
 
             // 2. Kích hoạt phân quyền giao diện theo vai trò (Role-Based Access)
             ApplyRolePermissions(SessionManager.CurrentRole);
@@ -62,18 +67,17 @@ namespace MiniSupermarket.WinForms
         /// </summary>
         private void HighlightActiveButton(Button activeButton)
         {
-            Color defaultColor = Color.FromArgb(24, 30, 48);
-            Color activeColor = Color.FromArgb(41, 100, 180);
-
             foreach (Control ctrl in panelMenuItems.Controls)
             {
                 if (ctrl is Button btn && btn != btnLogout)
                 {
-                    btn.BackColor = defaultColor;
+                    btn.BackColor = ThemeColors.SidebarBg;
+                    btn.ForeColor = ThemeColors.SidebarText;
                 }
             }
 
-            activeButton.BackColor = activeColor;
+            activeButton.BackColor = ThemeColors.SidebarActiveBg;
+            activeButton.ForeColor = ThemeColors.SidebarActiveText;
         }
 
         /// <summary>
@@ -84,13 +88,15 @@ namespace MiniSupermarket.WinForms
             switch ((role ?? string.Empty).Trim().ToUpperInvariant())
             {
                 case "ADMIN":
-                    // Quản trị viên: Có toàn quyền sử dụng tất cả 6 nút chức năng
+                    // Quản trị viên: Có toàn quyền sử dụng tất cả 8 nút chức năng (gồm Hóa đơn & Chi tiết Hóa đơn)
                     btnPOS.Visible = true;
                     btnCategory.Visible = true;
                     btnProduct.Visible = true;
                     btnCustomer.Visible = true;
                     btnReports.Visible = true;
                     btnUserManage.Visible = true;
+                    btnOrderManage.Visible = true;
+                    btnOrderDetailManage.Visible = true;
                     break;
 
                 case "CASHIER":
@@ -101,6 +107,8 @@ namespace MiniSupermarket.WinForms
                     btnProduct.Visible = false;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
+                    btnOrderManage.Visible = false;
+                    btnOrderDetailManage.Visible = false;
                     break;
 
                 case "WAREHOUSE":
@@ -109,6 +117,8 @@ namespace MiniSupermarket.WinForms
                     btnCustomer.Visible = false;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
+                    btnOrderManage.Visible = false;
+                    btnOrderDetailManage.Visible = false;
                     btnCategory.Visible = true;
                     btnProduct.Visible = true;
                     break;
@@ -134,15 +144,15 @@ namespace MiniSupermarket.WinForms
             switch ((role ?? string.Empty).Trim().ToUpperInvariant())
             {
                 case "ADMIN":
-                    OpenChildForm(new FormCategoryManagement(), "QUẢN LÝ DANH MỤC NHÓM HÀNG", btnCategory);
+                    OpenChildForm(new FormCategoryManagement(), "Quản lý Danh mục", btnCategory);
                     break;
 
                 case "WAREHOUSE":
-                    OpenChildForm(new FormProductManagement(), "QUẢN LÝ THÔNG TIN SẢN PHẨM & KHO HÀNG", btnProduct);
+                    OpenChildForm(new FormProductManagement(), "Quản lý Sản phẩm & Kho hàng", btnProduct);
                     break;
 
                 case "CASHIER":
-                    OpenChildForm(new FormPOS(), "HỆ THỐNG QUẦY BÁN HÀNG & THU NGÂN (POS)", btnPOS);
+                    OpenChildForm(new FormPOS(), "Bán hàng tại Quầy (POS)", btnPOS);
                     break;
             }
         }
@@ -155,7 +165,7 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Bạn không có quyền truy cập màn hình Bán hàng (POS)!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            OpenChildForm(new FormPOS(), "HỆ THỐNG QUẦY BÁN HÀNG & THU NGÂN (POS)", btnPOS);
+            OpenChildForm(new FormPOS(), "Bán hàng tại Quầy (POS)", btnPOS);
         }
 
         // 2. Quản lý Danh mục (Admin & Warehouse)
@@ -166,7 +176,7 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Bạn không có quyền quản lý danh mục nhóm hàng!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            OpenChildForm(new FormCategoryManagement(), "QUẢN LÝ DANH MỤC NHÓM HÀNG", btnCategory);
+            OpenChildForm(new FormCategoryManagement(), "Quản lý Danh mục", btnCategory);
         }
 
         // 3. Quản lý Sản phẩm (Admin & Warehouse)
@@ -177,7 +187,7 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Bạn không có quyền quản lý sản phẩm & tồn kho!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            OpenChildForm(new FormProductManagement(), "QUẢN LÝ THÔNG TIN SẢN PHẨM & KHO HÀNG", btnProduct);
+            OpenChildForm(new FormProductManagement(), "Quản lý Sản phẩm & Kho hàng", btnProduct);
         }
 
         // 4. Quản lý Khách hàng (Admin & Cashier)
@@ -188,7 +198,7 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Bạn không có quyền quản lý khách hàng thành viên!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            OpenChildForm(new FormCustomerManagement(), "QUẢN LÝ KHÁCH HÀNG & TÍCH ĐIỂM", btnCustomer);
+            OpenChildForm(new FormCustomerManagement(), "Quản lý Khách hàng", btnCustomer);
         }
 
         // 5. Báo cáo Doanh thu (Chỉ Admin - Phân quyền hai lớp Defense-in-Depth)
@@ -199,7 +209,7 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Bạn không có quyền xem dữ liệu tài chính của siêu thị!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            OpenChildForm(new FormQuickReport(), "BÁO CÁO DOANH THU & HIỆU SUẤT", btnReports);
+            OpenChildForm(new FormQuickReport(), "Báo cáo Doanh thu", btnReports);
         }
 
         // 6. Quản trị Tài khoản Người dùng (Chỉ Admin)
@@ -210,7 +220,29 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Chỉ tài khoản Admin mới có quyền quản trị người dùng!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            OpenChildForm(new FormUserManagement(), "QUẢN TRỊ TÀI KHOẢN VÀ PHÂN QUYỀN HỆ THỐNG", btnUserManage);
+            OpenChildForm(new FormUserManagement(), "Quản trị Tài khoản", btnUserManage);
+        }
+
+        // 7. Quản lý Hóa đơn (Chỉ Admin)
+        private void btnOrderManage_Click(object? sender, EventArgs e)
+        {
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chỉ tài khoản Admin mới có quyền quản lý hóa đơn!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            OpenChildForm(new FormOrderManagement(), "Quản lý Hóa đơn", btnOrderManage);
+        }
+
+        // 8. Chi tiết Hóa đơn (Chỉ Admin)
+        private void btnOrderDetailManage_Click(object? sender, EventArgs e)
+        {
+            if (!SessionManager.IsAdmin)
+            {
+                MessageBox.Show("Chỉ tài khoản Admin mới có quyền quản lý chi tiết hóa đơn!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+            OpenChildForm(new FormOrderDetailManagement(), "Chi tiết Hóa đơn", btnOrderDetailManage);
         }
 
         // Sự kiện Đăng xuất phiên làm việc

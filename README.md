@@ -2,7 +2,7 @@
 
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: `229162`)  
 > **Đề tài:** Phát triển Phần mềm Quản lý Bán hàng và Tồn kho theo mô hình Client - Server — Cửa hàng Thực phẩm Sạch Organic Farm  
-> **Nội dung đã hoàn thành (Buổi 4):** Thiết kế kiến trúc **Single-Form WinForms Shell (`FormMainShell`)** gồm Sidebar điều hướng + Header + vùng nhúng động Form con, tích hợp đầy đủ **6 Form con nghiệp vụ** (gồm `FormPOS` và `FormQuickReport`), cơ chế **phân quyền RBAC 2 lớp** cho 3 vai trò (`Admin` / `Cashier` / `Warehouse`), cập nhật **15 tài khoản mẫu chuẩn RBAC** và **15 địa chỉ khách hàng chuẩn đơn vị hành chính 2 cấp Việt Nam (sau sáp nhập 01/07/2025)**
+> **Nội dung đã hoàn thành (Buổi 4):** Thiết kế kiến trúc **Single-Form WinForms Shell (`FormMainShell`)** tông **xanh lá nhạt Organic Farm** theo bố cục **3 phần chuẩn CRUD** *(Menu Sidebar | Form CRUD | Thanh tìm kiếm & Danh sách)*, tích hợp đầy đủ **8 Form con nghiệp vụ** (gồm `FormPOS`, `FormQuickReport`, và 2 màn hình chỉ dành cho Admin: `FormOrderManagement`, `FormOrderDetailManagement`), hiển thị thông tin người đang đăng nhập ngay phía trên nút Đăng xuất, **phân quyền RBAC 3 lớp** (`Admin` / `Cashier` / `Warehouse`), **15 tài khoản mẫu RBAC** và **15 địa chỉ khách hàng chuẩn 2 cấp Việt Nam (sau 01/07/2025)**
 
 ---
 
@@ -11,29 +11,34 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 * **`MiniSupermarket.API` (Backend):** ASP.NET Core Web API (`.NET 9.0`), **Entity Framework Core Code-First** kết nối **SQL Server LocalDB**, tự động chạy Migrations khi khởi động, xác thực **JWT Bearer Token** (`HS256`) và phân quyền `[Authorize(Roles = ...)]` cho 3 vai trò (`Admin`, `Cashier`, `Warehouse`).
 * **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (`.NET 9.0`) khởi chạy từ `FormLogin`, sau khi đăng nhập thành công sẽ mở màn hình điều khiển trung tâm **`FormMainShell`** theo kiến trúc **Single-Form Shell**.
 
-### Sơ đồ bố cục `FormMainShell`
+### Sơ đồ bố cục `FormMainShell` (Tông xanh lá nhạt Organic Farm — 3 phần chuẩn CRUD)
 ```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                                FormMainShell                                │
-├──────────────────────────┬──────────────────────────────────────────────────┤
-│  panelSidebar            │  panelTopHeader (lblTitle & lblUserInfo)         │
-│  (Dock = Left, W = 230)  ├──────────────────────────────────────────────────┤
-│  - 🛒 MiniMart POS       │                                                  │
-│  - btnPOS                │  panelMainContent                                │
-│  - btnCategory           │  (Dock = Fill)                                   │
-│  - btnProduct            │                                                  │
-│  - btnCustomer           │  [Vùng nhúng động các Form con]                  │
-│  - btnReports            │  TopLevel = false, FormBorderStyle = None,       │
-│  - btnUserManage         │  Dock = Fill                                     │
-│  ──────────────────────  │  (FormPOS / FormCategory / FormProduct / ...)    │
-│  - panelUserFooter       │                                                  │
-│    (btnLogout)           │                                                  │
-└──────────────────────────┴──────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                FormMainShell                                 │
+├──────────────────────────┬───────────────────────────────────────────────────┤
+│  panelSidebar            │  panelTopHeader (lblTitle & lblUserInfo)          │
+│  (Dock = Left, W = 230)  ├───────────────────────┬───────────────────────────┤
+│  Nền #DDF0E4             │  Phần 2: Form CRUD    │  Phần 3: Tìm kiếm & Bảng  │
+│  - 🌿 Organic Farm       │  (Dock = Left, W=285) │  (Dock = Fill)            │
+│  - btnPOS                │  - Ô nhập liệu dọc    │  - Thanh tìm kiếm + Lọc   │
+│  - btnCategory           │  - Thêm / Cập nhật    │  - DataGridView nền xanh  │
+│  - btnProduct            │  - Xóa / Xóa trắng    │    lá nhạt                │
+│  - btnCustomer           │                       │                           │
+│  - btnReports            │                       │                           │
+│  - btnUserManage         │                       │                           │
+│  - btnOrderManage        │  *(Chỉ Admin)*        │                           │
+│  - btnOrderDetailManage  │  *(Chỉ Admin)*        │                           │
+│  ──────────────────────  │                       │                           │
+│  ĐANG ĐĂNG NHẬP          │                       │                           │
+│  <Họ tên / user - Role>  │                       │                           │
+│  [     Đăng xuất      ]  │                       │                           │
+└──────────────────────────┴───────────────────────┴───────────────────────────┘
 ```
 
 ### Cơ chế điều hướng động & Bảo vệ tài nguyên
 * **`OpenChildForm(Form childForm, string screenTitle, Button senderButton)`:** Tự động đóng & giải phóng (`Close()` + `Dispose()`) Form con cũ trước khi nhúng Form mới vào `panelMainContent`, đồng bộ tiêu đề màn hình lên `lblTitle`.
-* **`HighlightActiveButton(Button activeButton)`:** Tô màu nền nổi bật (`RGB(41, 100, 180)`) cho nút đang chọn và khôi phục màu gốc (`RGB(24, 30, 48)`) cho các nút menu còn lại.
+* **`HighlightActiveButton(Button activeButton)`:** Tô màu nền nổi bật (`#52B788`, chữ trắng) cho nút đang chọn và khôi phục màu nền xanh lá nhạt (`#DDF0E4`, chữ `#1B4332`) cho các nút menu còn lại.
+* **Khu vực chân Sidebar (`panelUserFooter`):** Hiển thị rõ **`ĐANG ĐĂNG NHẬP` + Họ tên, Username & Vai trò** ngay phía trên nút **Đăng xuất**.
 * **Đăng xuất an toàn (`btnLogout_Click`):** Xác nhận người dùng, xóa sạch `SessionManager` (`JwtToken`, `CurrentUserId`, `CurrentUsername`, `CurrentFullName`, `CurrentRole`) và Header Authorization trên `HttpClient`, sau đó quay lại `FormLogin`.
 
 ---
@@ -48,6 +53,8 @@ Dự án được tổ chức theo mô hình Client - Server gồm 2 project đ�
 | **`FormCustomerManagement.cs`** | Quản lý khách hàng thành viên, điểm thưởng & hạng thẻ | `/api/customers` | `Admin`, `Cashier` |
 | **`FormQuickReport.cs`** | *(Bài tập mở rộng)* Báo cáo doanh thu nhanh theo ngày: 3 thẻ KPI (`lblTotalOrders`, `lblTotalRevenue`, `lblBestSeller`) & danh sách hóa đơn | `GET orders/quick-report?date=...` | Chỉ `Admin` |
 | **`FormUserManagement.cs`** | Quản trị tài khoản nhân viên: thêm, sửa, xóa, đổi vai trò (`Admin`/`Cashier`/`Warehouse`), **đặt lại mật khẩu**, **khóa/mở khóa tài khoản** | `/api/users`, `PUT users/{id}/reset-password`, `PUT users/{id}/toggle-lock` | Chỉ `Admin` |
+| **`FormOrderManagement.cs`** | Quản lý hóa đơn (bố cục 3 phần CRUD): xem, tìm kiếm, tạo nhanh, cập nhật trạng thái/ghi chú, xóa (hoàn kho) | `/api/orders` | Chỉ `Admin` |
+| **`FormOrderDetailManagement.cs`** | Quản lý chi tiết hóa đơn (bố cục 3 phần CRUD): lọc theo hóa đơn, tìm kiếm, thêm/sửa số lượng/xóa (tự đồng bộ tồn kho & tổng tiền) | `/api/orderdetails` | Chỉ `Admin` |
 
 ---
 
@@ -60,9 +67,9 @@ Hệ thống áp dụng **bảo vệ phân quyền 3 lớp**:
 
 | Vai trò (`Role`) | Form mở mặc định | Các Form được cấp phép | Quyền hạn bị chặn |
 | :--- | :--- | :--- | :--- |
-| **`Admin`** | `FormCategoryManagement` | Tất cả 6 Form (`POS`, `Category`, `Product`, `Customer`, `QuickReport`, `UserManagement`) | Không bị chặn (Toàn quyền hệ thống) |
-| **`Cashier`** | `FormPOS` | `FormPOS`, `FormCustomerManagement` | Quản lý danh mục, sản phẩm/tồn kho, xem báo cáo doanh thu, quản lý tài khoản |
-| **`Warehouse`** | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` | Bán hàng POS, quản lý khách hàng, xem báo cáo doanh thu, quản lý tài khoản |
+| **`Admin`** | `FormCategoryManagement` | Tất cả **8 Form** (`POS`, `Category`, `Product`, `Customer`, `QuickReport`, `UserManagement`, `OrderManagement`, `OrderDetailManagement`) | Không bị chặn (Toàn quyền hệ thống) |
+| **`Cashier`** | `FormPOS` | `FormPOS`, `FormCustomerManagement` | Quản lý danh mục, sản phẩm/tồn kho, xem báo cáo doanh thu, quản lý tài khoản, **quản lý hóa đơn & chi tiết hóa đơn** |
+| **`Warehouse`** | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` | Bán hàng POS, quản lý khách hàng, xem báo cáo doanh thu, quản lý tài khoản, **quản lý hóa đơn & chi tiết hóa đơn** |
 
 ### Bộ 15 Tài khoản Mẫu Kiểm thử RBAC (Mật khẩu ban đầu: `123456`, mã hóa SHA-256)
 
@@ -113,7 +120,7 @@ Update-Database
 * **Sản phẩm (`/api/products`):** `GET`, `GET /{id}`, `GET /barcode/{barcode}`, `GET /search?keyword=...`, `GET /by-category/{categoryId}` (`Admin,Cashier,Warehouse`); `POST`, `PUT /{id}`, `DELETE /{id}` (`Admin,Warehouse`)
 * **Khách hàng (`/api/customers`, `Admin,Cashier`):** `GET`, `GET /{id}`, `GET /phone/{phone}`, `GET /search?keyword=...`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
 * **Đơn hàng (`/api/orders`):** `GET`, `GET /{id}`, `GET /search?keyword=...`, `POST`, `POST /checkout`, `PUT /{id}` (`Admin,Cashier`); `GET /quick-report?date=yyyy-MM-dd` *(chỉ `Admin`)*; `DELETE /{id}` *(chỉ `Admin`)*
-* **Chi tiết đơn hàng (`/api/orderdetails`, `Admin,Cashier`):** `GET`, `GET /by-order/{orderId}`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` *(chỉ `Admin`)*
+* **Chi tiết đơn hàng (`/api/orderdetails`, chỉ `Admin`):** `GET`, `GET /by-order/{orderId}`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}`
 
 ---
 

@@ -40,12 +40,12 @@ namespace MiniSupermarket.WinForms
             // 
             lblTitle.Dock = DockStyle.Fill;
             lblTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.FromArgb(45, 70, 105);
+            lblTitle.ForeColor = ThemeColors.TextPrimary;
             lblTitle.Location = new Point(3, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(442, 70);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "MINI SUPERMARKET";
+            lblTitle.Text = "🌿 ORGANIC FARM";
             lblTitle.TextAlign = ContentAlignment.BottomCenter;
             // 
             // lblSubtitle
@@ -105,10 +105,11 @@ namespace MiniSupermarket.WinForms
             // 
             // btnLogin
             // 
-            btnLogin.BackColor = Color.FromArgb(45, 90, 145);
+            btnLogin.BackColor = ThemeColors.PrimaryGreen;
             btnLogin.Cursor = Cursors.Hand;
             btnLogin.Dock = DockStyle.Bottom;
             btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatAppearance.MouseOverBackColor = ThemeColors.PrimaryGreenHover;
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnLogin.ForeColor = Color.White;
@@ -177,7 +178,7 @@ namespace MiniSupermarket.WinForms
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 247, 250);
+            BackColor = ThemeColors.ContentBg;
             ClientSize = new Size(850, 600);
             Controls.Add(rootLayout);
             Font = new Font("Segoe UI", 9F);

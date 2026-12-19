@@ -44,8 +44,7 @@ namespace MiniSupermarket.WinForms
             btnAdd.Enabled = canManage;
             btnUpdate.Enabled = canManage;
             btnDelete.Enabled = canManage;
-            btnDelete.Text = canManage ? "Xóa" : "Xóa (Admin/Kho)";
-            btnDelete.Width = canManage ? 130 : 150;
+            btnDelete.Text = canManage ? "Xóa" : "Xóa";
 
             btnSearch.Enabled = true;
             btnLoad.Enabled = true;
@@ -397,6 +396,11 @@ namespace MiniSupermarket.WinForms
             {
                 MessageBox.Show("Lỗi tìm kiếm: " + ex.Message);
             }
+        }
+
+        private void btnClear_Click(object? sender, EventArgs e)
+        {
+            ClearInputs();
         }
 
         // Xóa dữ liệu trên các ô nhập

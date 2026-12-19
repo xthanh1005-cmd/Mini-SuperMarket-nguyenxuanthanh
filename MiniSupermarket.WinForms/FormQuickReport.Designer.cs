@@ -87,12 +87,8 @@ namespace MiniSupermarket.WinForms
 
             btnRunReport.Name = "btnRunReport";
             btnRunReport.Text = "Xem báo cáo";
-            btnRunReport.BackColor = Color.FromArgb(41, 100, 180);
-            btnRunReport.ForeColor = Color.White;
-            btnRunReport.FlatStyle = FlatStyle.Flat;
-            btnRunReport.FlatAppearance.BorderSize = 0;
+            ThemeColors.StylePrimaryButton(btnRunReport);
             btnRunReport.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnRunReport.Cursor = Cursors.Hand;
             btnRunReport.Location = new Point(350, 15);
             btnRunReport.Size = new Size(140, 34);
             btnRunReport.Click += btnRunReport_Click;
@@ -117,7 +113,7 @@ namespace MiniSupermarket.WinForms
             // 
             lblCardOrdersTitle.Text = "TỔNG SỐ HÓA ĐƠN";
             lblCardOrdersTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblCardOrdersTitle.ForeColor = Color.FromArgb(219, 234, 254);
+            lblCardOrdersTitle.ForeColor = Color.FromArgb(236, 253, 245);
             lblCardOrdersTitle.Dock = DockStyle.Top;
             lblCardOrdersTitle.Height = 32;
             lblCardOrdersTitle.TextAlign = ContentAlignment.BottomLeft;
@@ -129,7 +125,7 @@ namespace MiniSupermarket.WinForms
             lblTotalOrders.Dock = DockStyle.Fill;
             lblTotalOrders.TextAlign = ContentAlignment.MiddleLeft;
 
-            panelCardOrders.BackColor = Color.FromArgb(37, 99, 235);
+            panelCardOrders.BackColor = ThemeColors.SecondaryGreen;
             panelCardOrders.Padding = new Padding(20, 12, 20, 12);
             panelCardOrders.Margin = new Padding(0, 0, 10, 0);
             panelCardOrders.Dock = DockStyle.Fill;
@@ -153,7 +149,7 @@ namespace MiniSupermarket.WinForms
             lblTotalRevenue.Dock = DockStyle.Fill;
             lblTotalRevenue.TextAlign = ContentAlignment.MiddleLeft;
 
-            panelCardRevenue.BackColor = Color.FromArgb(21, 128, 61);
+            panelCardRevenue.BackColor = ThemeColors.PrimaryGreen;
             panelCardRevenue.Padding = new Padding(20, 12, 20, 12);
             panelCardRevenue.Margin = new Padding(5, 0, 5, 0);
             panelCardRevenue.Dock = DockStyle.Fill;
@@ -165,7 +161,7 @@ namespace MiniSupermarket.WinForms
             // 
             lblCardBestSellerTitle.Text = "MẶT HÀNG BÁN CHẠY NHẤT";
             lblCardBestSellerTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblCardBestSellerTitle.ForeColor = Color.FromArgb(254, 243, 199);
+            lblCardBestSellerTitle.ForeColor = ThemeColors.TextMuted;
             lblCardBestSellerTitle.Dock = DockStyle.Top;
             lblCardBestSellerTitle.Height = 32;
             lblCardBestSellerTitle.TextAlign = ContentAlignment.BottomLeft;
@@ -173,11 +169,11 @@ namespace MiniSupermarket.WinForms
             lblBestSeller.Name = "lblBestSeller";
             lblBestSeller.Text = "Chưa có dữ liệu";
             lblBestSeller.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblBestSeller.ForeColor = Color.White;
+            lblBestSeller.ForeColor = ThemeColors.TextPrimary;
             lblBestSeller.Dock = DockStyle.Fill;
             lblBestSeller.TextAlign = ContentAlignment.MiddleLeft;
 
-            panelCardBestSeller.BackColor = Color.FromArgb(217, 119, 6);
+            panelCardBestSeller.BackColor = ThemeColors.SidebarBg;
             panelCardBestSeller.Padding = new Padding(20, 12, 20, 12);
             panelCardBestSeller.Margin = new Padding(10, 0, 0, 0);
             panelCardBestSeller.Dock = DockStyle.Fill;
@@ -205,25 +201,14 @@ namespace MiniSupermarket.WinForms
             // 
             lblOrdersHeading.Text = "DANH SÁCH HÓA ĐƠN TRONG NGÀY";
             lblOrdersHeading.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblOrdersHeading.ForeColor = Color.FromArgb(24, 30, 48);
+            lblOrdersHeading.ForeColor = ThemeColors.TextPrimary;
             lblOrdersHeading.Dock = DockStyle.Top;
             lblOrdersHeading.Height = 36;
             lblOrdersHeading.Padding = new Padding(4, 8, 0, 0);
 
             dgvReportOrders.Name = "dgvReportOrders";
             dgvReportOrders.Dock = DockStyle.Fill;
-            dgvReportOrders.BackgroundColor = Color.White;
-            dgvReportOrders.BorderStyle = BorderStyle.FixedSingle;
-            dgvReportOrders.AllowUserToAddRows = false;
-            dgvReportOrders.AllowUserToDeleteRows = false;
-            dgvReportOrders.ReadOnly = true;
-            dgvReportOrders.RowHeadersVisible = false;
-            dgvReportOrders.MultiSelect = false;
-            dgvReportOrders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvReportOrders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvReportOrders.ColumnHeadersHeight = 36;
-            dgvReportOrders.RowTemplate.Height = 30;
-            dgvReportOrders.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            ThemeColors.StyleDataGridView(dgvReportOrders);
 
             panelOrdersContainer.Dock = DockStyle.Fill;
             panelOrdersContainer.Padding = new Padding(16, 4, 16, 16);
@@ -235,7 +220,7 @@ namespace MiniSupermarket.WinForms
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = ThemeColors.ContentBg;
             ClientSize = new Size(1020, 620);
             Controls.Add(panelOrdersContainer);
             Controls.Add(layoutKpi);

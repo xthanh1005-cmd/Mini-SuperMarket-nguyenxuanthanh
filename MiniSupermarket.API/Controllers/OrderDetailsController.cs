@@ -8,7 +8,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Cashier")]
+    [Authorize(Roles = "Admin")]
     public class OrderDetailsController : ControllerBase
     {
         private readonly SupermarketDbContext _context;

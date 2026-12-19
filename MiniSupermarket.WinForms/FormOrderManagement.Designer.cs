@@ -4,255 +4,308 @@ namespace MiniSupermarket.WinForms
     {
         private System.ComponentModel.IContainer components = null!;
 
-        private Label lblTitle = null!;
-        private GroupBox grpCreateOrder = null!;
+        private Panel panelCrud = null!;
+        private Panel panelCrudBorder = null!;
+        private Label lblCrudHeader = null!;
+        private Label lblOrderId = null!;
+        private TextBox txtOrderId = null!;
         private Label lblCustomer = null!;
         private ComboBox cboCustomer = null!;
-        private Label lblNote = null!;
-        private TextBox txtNote = null!;
         private Label lblProduct = null!;
         private ComboBox cboProduct = null!;
         private Label lblQuantity = null!;
         private NumericUpDown numQuantity = null!;
-        private Button btnAddItem = null!;
-        private Button btnRemoveItem = null!;
-        private DataGridView dgvCart = null!;
-        private Label lblCartTotal = null!;
-        private Button btnCreateOrder = null!;
+        private Label lblStatus = null!;
+        private ComboBox cboStatus = null!;
+        private Label lblTotalAmount = null!;
+        private TextBox txtTotalAmount = null!;
+        private Label lblNote = null!;
+        private TextBox txtNote = null!;
+        private Button btnAdd = null!;
+        private Button btnUpdate = null!;
+        private Button btnDelete = null!;
+        private Button btnClear = null!;
 
-        private GroupBox grpOrderHistory = null!;
-        private Label lblKeyword = null!;
+        private Panel panelList = null!;
+        private TableLayoutPanel panelSearch = null!;
         private TextBox txtKeyword = null!;
         private Button btnSearch = null!;
         private Button btnLoad = null!;
-        private Button btnDeleteOrder = null!;
         private DataGridView dgvOrders = null!;
-        private DataGridView dgvOrderDetails = null!;
 
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
-
+            }
             base.Dispose(disposing);
         }
 
         private void InitializeComponent()
         {
-            lblTitle = new Label();
-            grpCreateOrder = new GroupBox();
+            panelCrud = new Panel();
+            panelCrudBorder = new Panel();
+            lblCrudHeader = new Label();
+            lblOrderId = new Label();
+            txtOrderId = new TextBox();
             lblCustomer = new Label();
             cboCustomer = new ComboBox();
-            lblNote = new Label();
-            txtNote = new TextBox();
             lblProduct = new Label();
             cboProduct = new ComboBox();
             lblQuantity = new Label();
             numQuantity = new NumericUpDown();
-            btnAddItem = new Button();
-            btnRemoveItem = new Button();
-            dgvCart = new DataGridView();
-            lblCartTotal = new Label();
-            btnCreateOrder = new Button();
+            lblStatus = new Label();
+            cboStatus = new ComboBox();
+            lblTotalAmount = new Label();
+            txtTotalAmount = new TextBox();
+            lblNote = new Label();
+            txtNote = new TextBox();
+            btnAdd = new Button();
+            btnUpdate = new Button();
+            btnDelete = new Button();
+            btnClear = new Button();
 
-            grpOrderHistory = new GroupBox();
-            lblKeyword = new Label();
+            panelList = new Panel();
+            panelSearch = new TableLayoutPanel();
             txtKeyword = new TextBox();
             btnSearch = new Button();
             btnLoad = new Button();
-            btnDeleteOrder = new Button();
             dgvOrders = new DataGridView();
-            dgvOrderDetails = new DataGridView();
 
+            panelCrud.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numQuantity).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvCart).BeginInit();
+            panelList.SuspendLayout();
+            panelSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrders).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvOrderDetails).BeginInit();
-            grpCreateOrder.SuspendLayout();
-            grpOrderHistory.SuspendLayout();
             SuspendLayout();
 
-            // FORM
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 720);
-            MinimumSize = new Size(920, 660);
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Quản lý đơn hàng & Bán hàng";
-            Font = new Font("Segoe UI", 9F);
-            BackColor = Color.White;
+            // 
+            // panelCrud (Section 2 - CRUD Form)
+            // 
+            lblCrudHeader.Text = "THÔNG TIN HÓA ĐƠN";
+            lblCrudHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCrudHeader.ForeColor = ThemeColors.TextPrimary;
+            lblCrudHeader.Location = new Point(16, 16);
+            lblCrudHeader.Size = new Size(256, 22);
 
-            // TITLE
-            lblTitle.Text = "QUẢN LÝ ĐƠN HÀNG & BÁN HÀNG (POS)";
-            lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblTitle.Location = new Point(20, 14);
-            lblTitle.Size = new Size(600, 32);
+            lblOrderId.Text = "Mã hóa đơn";
+            lblOrderId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblOrderId.ForeColor = ThemeColors.TextMuted;
+            lblOrderId.Location = new Point(16, 46);
+            lblOrderId.AutoSize = true;
 
-            // GROUP CREATE ORDER
-            grpCreateOrder.Text = "Tạo đơn hàng mới";
-            grpCreateOrder.Location = new Point(20, 52);
-            grpCreateOrder.Size = new Size(960, 275);
-            grpCreateOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtOrderId.Name = "txtOrderId";
+            txtOrderId.Location = new Point(16, 66);
+            txtOrderId.Size = new Size(256, 26);
+            txtOrderId.ReadOnly = true;
+            txtOrderId.BackColor = Color.FromArgb(238, 245, 240);
+            txtOrderId.PlaceholderText = "Tự động tăng";
 
-            lblCustomer.Text = "Khách hàng:";
-            lblCustomer.Location = new Point(15, 28);
+            lblCustomer.Text = "Khách hàng";
+            lblCustomer.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblCustomer.ForeColor = ThemeColors.TextMuted;
+            lblCustomer.Location = new Point(16, 100);
             lblCustomer.AutoSize = true;
 
-            cboCustomer.Location = new Point(100, 24);
-            cboCustomer.Size = new Size(270, 25);
+            cboCustomer.Name = "cboCustomer";
+            cboCustomer.Location = new Point(16, 120);
+            cboCustomer.Size = new Size(256, 26);
             cboCustomer.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            lblNote.Text = "Ghi chú:";
-            lblNote.Location = new Point(390, 28);
-            lblNote.AutoSize = true;
-
-            txtNote.Location = new Point(455, 24);
-            txtNote.Size = new Size(485, 25);
-            txtNote.PlaceholderText = "Ghi chú đơn hàng (nếu có)...";
-
-            lblProduct.Text = "Sản phẩm:";
-            lblProduct.Location = new Point(15, 64);
+            lblProduct.Text = "Sản phẩm (khi tạo mới)";
+            lblProduct.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblProduct.ForeColor = ThemeColors.TextMuted;
+            lblProduct.Location = new Point(16, 154);
             lblProduct.AutoSize = true;
 
-            cboProduct.Location = new Point(100, 60);
-            cboProduct.Size = new Size(370, 25);
+            cboProduct.Name = "cboProduct";
+            cboProduct.Location = new Point(16, 174);
+            cboProduct.Size = new Size(256, 26);
             cboProduct.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            lblQuantity.Text = "SL:";
-            lblQuantity.Location = new Point(485, 64);
+            lblQuantity.Text = "Số lượng";
+            lblQuantity.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblQuantity.ForeColor = ThemeColors.TextMuted;
+            lblQuantity.Location = new Point(16, 208);
             lblQuantity.AutoSize = true;
 
-            numQuantity.Location = new Point(515, 60);
-            numQuantity.Size = new Size(70, 25);
+            numQuantity.Name = "numQuantity";
+            numQuantity.Location = new Point(16, 228);
+            numQuantity.Size = new Size(120, 26);
             numQuantity.Minimum = 1;
-            numQuantity.Maximum = 1000;
+            numQuantity.Maximum = 10000;
             numQuantity.Value = 1;
 
-            btnAddItem.Text = "+ Thêm vào giỏ";
-            btnAddItem.Location = new Point(600, 58);
-            btnAddItem.Size = new Size(125, 29);
-            btnAddItem.Click += btnAddItem_Click;
+            lblStatus.Text = "Trạng thái";
+            lblStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblStatus.ForeColor = ThemeColors.TextMuted;
+            lblStatus.Location = new Point(146, 208);
+            lblStatus.AutoSize = true;
 
-            btnRemoveItem.Text = "Bỏ khỏi giỏ";
-            btnRemoveItem.Location = new Point(735, 58);
-            btnRemoveItem.Size = new Size(105, 29);
-            btnRemoveItem.Click += btnRemoveItem_Click;
+            cboStatus.Name = "cboStatus";
+            cboStatus.Location = new Point(146, 228);
+            cboStatus.Size = new Size(126, 26);
+            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            dgvCart.Location = new Point(15, 96);
-            dgvCart.Size = new Size(925, 130);
-            dgvCart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dgvCart.BackgroundColor = Color.White;
-            dgvCart.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCart.MultiSelect = false;
-            dgvCart.ReadOnly = true;
-            dgvCart.AllowUserToAddRows = false;
-            dgvCart.RowHeadersVisible = false;
+            lblTotalAmount.Text = "Tổng tiền (VNĐ)";
+            lblTotalAmount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTotalAmount.ForeColor = ThemeColors.TextMuted;
+            lblTotalAmount.Location = new Point(16, 262);
+            lblTotalAmount.AutoSize = true;
 
-            lblCartTotal.Text = "Tổng tiền: 0 VNĐ";
-            lblCartTotal.Location = new Point(15, 236);
-            lblCartTotal.Size = new Size(450, 28);
-            lblCartTotal.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            lblCartTotal.ForeColor = Color.FromArgb(198, 40, 40);
+            txtTotalAmount.Name = "txtTotalAmount";
+            txtTotalAmount.Location = new Point(16, 282);
+            txtTotalAmount.Size = new Size(256, 26);
+            txtTotalAmount.ReadOnly = true;
+            txtTotalAmount.BackColor = Color.FromArgb(238, 245, 240);
+            txtTotalAmount.Text = "0";
 
-            btnCreateOrder.Text = "Thanh toán & Tạo đơn";
-            btnCreateOrder.Location = new Point(760, 233);
-            btnCreateOrder.Size = new Size(180, 34);
-            btnCreateOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCreateOrder.BackColor = Color.FromArgb(46, 125, 50);
-            btnCreateOrder.ForeColor = Color.White;
-            btnCreateOrder.FlatStyle = FlatStyle.Flat;
-            btnCreateOrder.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnCreateOrder.Click += btnCreateOrder_Click;
+            lblNote.Text = "Ghi chú";
+            lblNote.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblNote.ForeColor = ThemeColors.TextMuted;
+            lblNote.Location = new Point(16, 316);
+            lblNote.AutoSize = true;
 
-            grpCreateOrder.Controls.Add(lblCustomer);
-            grpCreateOrder.Controls.Add(cboCustomer);
-            grpCreateOrder.Controls.Add(lblNote);
-            grpCreateOrder.Controls.Add(txtNote);
-            grpCreateOrder.Controls.Add(lblProduct);
-            grpCreateOrder.Controls.Add(cboProduct);
-            grpCreateOrder.Controls.Add(lblQuantity);
-            grpCreateOrder.Controls.Add(numQuantity);
-            grpCreateOrder.Controls.Add(btnAddItem);
-            grpCreateOrder.Controls.Add(btnRemoveItem);
-            grpCreateOrder.Controls.Add(dgvCart);
-            grpCreateOrder.Controls.Add(lblCartTotal);
-            grpCreateOrder.Controls.Add(btnCreateOrder);
+            txtNote.Name = "txtNote";
+            txtNote.Location = new Point(16, 336);
+            txtNote.Size = new Size(256, 62);
+            txtNote.Multiline = true;
+            txtNote.ScrollBars = ScrollBars.Vertical;
+            txtNote.PlaceholderText = "Nhập ghi chú hóa đơn...";
 
-            // GROUP ORDER HISTORY
-            grpOrderHistory.Text = "Danh sách đơn hàng & Chi tiết hóa đơn";
-            grpOrderHistory.Location = new Point(20, 336);
-            grpOrderHistory.Size = new Size(960, 368);
-            grpOrderHistory.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnAdd.Name = "btnAdd";
+            btnAdd.Text = "Thêm";
+            btnAdd.Location = new Point(16, 414);
+            btnAdd.Size = new Size(80, 34);
+            ThemeColors.StylePrimaryButton(btnAdd);
+            btnAdd.Click += btnAdd_Click;
 
-            lblKeyword.Text = "Tìm đơn:";
-            lblKeyword.Location = new Point(15, 30);
-            lblKeyword.AutoSize = true;
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Text = "Cập nhật";
+            btnUpdate.Location = new Point(102, 414);
+            btnUpdate.Size = new Size(88, 34);
+            ThemeColors.StyleSecondaryButton(btnUpdate);
+            btnUpdate.Click += btnUpdate_Click;
 
-            txtKeyword.Location = new Point(85, 26);
-            txtKeyword.Size = new Size(450, 25);
-            txtKeyword.PlaceholderText = "Nhập mã đơn, tên/SĐT khách hàng hoặc ghi chú...";
+            btnDelete.Name = "btnDelete";
+            btnDelete.Text = "Xóa";
+            btnDelete.Location = new Point(196, 414);
+            btnDelete.Size = new Size(76, 34);
+            ThemeColors.StyleDangerButton(btnDelete);
+            btnDelete.Click += btnDelete_Click;
 
+            btnClear.Name = "btnClear";
+            btnClear.Text = "Xóa trắng";
+            btnClear.Location = new Point(16, 456);
+            btnClear.Size = new Size(100, 32);
+            ThemeColors.StyleNeutralButton(btnClear);
+            btnClear.Click += btnClear_Click;
+
+            panelCrudBorder.BackColor = ThemeColors.Divider;
+            panelCrudBorder.Dock = DockStyle.Right;
+            panelCrudBorder.Width = 1;
+
+            panelCrud.BackColor = ThemeColors.CrudPanelBg;
+            panelCrud.AutoScroll = true;
+            panelCrud.Dock = DockStyle.Left;
+            panelCrud.Width = 290;
+            panelCrud.Controls.Add(lblCrudHeader);
+            panelCrud.Controls.Add(lblOrderId);
+            panelCrud.Controls.Add(txtOrderId);
+            panelCrud.Controls.Add(lblCustomer);
+            panelCrud.Controls.Add(cboCustomer);
+            panelCrud.Controls.Add(lblProduct);
+            panelCrud.Controls.Add(cboProduct);
+            panelCrud.Controls.Add(lblQuantity);
+            panelCrud.Controls.Add(numQuantity);
+            panelCrud.Controls.Add(lblStatus);
+            panelCrud.Controls.Add(cboStatus);
+            panelCrud.Controls.Add(lblTotalAmount);
+            panelCrud.Controls.Add(txtTotalAmount);
+            panelCrud.Controls.Add(lblNote);
+            panelCrud.Controls.Add(txtNote);
+            panelCrud.Controls.Add(btnAdd);
+            panelCrud.Controls.Add(btnUpdate);
+            panelCrud.Controls.Add(btnDelete);
+            panelCrud.Controls.Add(btnClear);
+            panelCrud.Controls.Add(panelCrudBorder);
+
+            // 
+            // panelSearch
+            // 
+            txtKeyword.Name = "txtKeyword";
+            txtKeyword.Dock = DockStyle.Fill;
+            txtKeyword.Font = new Font("Segoe UI", 10F);
+            txtKeyword.Margin = new Padding(0, 4, 8, 4);
+            txtKeyword.PlaceholderText = "Tìm mã HĐ, tên/SĐT khách hoặc ghi chú...";
+
+            btnSearch.Name = "btnSearch";
             btnSearch.Text = "Tìm kiếm";
-            btnSearch.Location = new Point(550, 24);
-            btnSearch.Size = new Size(95, 30);
+            btnSearch.Dock = DockStyle.Fill;
+            btnSearch.Margin = new Padding(0, 3, 6, 3);
+            ThemeColors.StylePrimaryButton(btnSearch);
             btnSearch.Click += btnSearch_Click;
 
+            btnLoad.Name = "btnLoad";
             btnLoad.Text = "Tải lại";
-            btnLoad.Location = new Point(655, 24);
-            btnLoad.Size = new Size(95, 30);
+            btnLoad.Dock = DockStyle.Fill;
+            btnLoad.Margin = new Padding(0, 3, 0, 3);
+            ThemeColors.StyleNeutralButton(btnLoad);
             btnLoad.Click += btnLoad_Click;
 
-            btnDeleteOrder.Text = "Xóa đơn";
-            btnDeleteOrder.Location = new Point(765, 24);
-            btnDeleteOrder.Size = new Size(175, 30);
-            btnDeleteOrder.Click += btnDeleteOrder_Click;
+            panelSearch.ColumnCount = 3;
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 88F));
+            panelSearch.RowCount = 1;
+            panelSearch.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelSearch.Controls.Add(txtKeyword, 0, 0);
+            panelSearch.Controls.Add(btnSearch, 1, 0);
+            panelSearch.Controls.Add(btnLoad, 2, 0);
+            panelSearch.Dock = DockStyle.Top;
+            panelSearch.Height = 42;
+            panelSearch.Padding = new Padding(0, 0, 0, 6);
 
-            dgvOrders.Location = new Point(15, 66);
-            dgvOrders.Size = new Size(510, 286);
-            dgvOrders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            dgvOrders.BackgroundColor = Color.White;
-            dgvOrders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvOrders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOrders.MultiSelect = false;
-            dgvOrders.ReadOnly = true;
-            dgvOrders.AllowUserToAddRows = false;
-            dgvOrders.RowHeadersVisible = false;
+            // 
+            // dgvOrders
+            // 
+            dgvOrders.Name = "dgvOrders";
+            dgvOrders.Dock = DockStyle.Fill;
+            ThemeColors.StyleDataGridView(dgvOrders);
             dgvOrders.CellClick += dgvOrders_CellClick;
 
-            dgvOrderDetails.Location = new Point(538, 66);
-            dgvOrderDetails.Size = new Size(402, 286);
-            dgvOrderDetails.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvOrderDetails.BackgroundColor = Color.White;
-            dgvOrderDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvOrderDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOrderDetails.MultiSelect = false;
-            dgvOrderDetails.ReadOnly = true;
-            dgvOrderDetails.AllowUserToAddRows = false;
-            dgvOrderDetails.RowHeadersVisible = false;
+            // 
+            // panelList (Section 3 - Search + DataGridView)
+            // 
+            panelList.BackColor = ThemeColors.ContentBg;
+            panelList.Dock = DockStyle.Fill;
+            panelList.Padding = new Padding(14, 14, 16, 16);
+            panelList.Controls.Add(dgvOrders);
+            panelList.Controls.Add(panelSearch);
 
-            grpOrderHistory.Controls.Add(lblKeyword);
-            grpOrderHistory.Controls.Add(txtKeyword);
-            grpOrderHistory.Controls.Add(btnSearch);
-            grpOrderHistory.Controls.Add(btnLoad);
-            grpOrderHistory.Controls.Add(btnDeleteOrder);
-            grpOrderHistory.Controls.Add(dgvOrders);
-            grpOrderHistory.Controls.Add(dgvOrderDetails);
-
-            Controls.Add(lblTitle);
-            Controls.Add(grpCreateOrder);
-            Controls.Add(grpOrderHistory);
-
+            // 
+            // FormOrderManagement
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = ThemeColors.ContentBg;
+            ClientSize = new Size(1050, 660);
+            Controls.Add(panelList);
+            Controls.Add(panelCrud);
+            Font = new Font("Segoe UI", 9.5F);
+            Name = "FormOrderManagement";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý hóa đơn";
             Load += FormOrderManagement_Load;
 
+            panelCrud.ResumeLayout(false);
+            panelCrud.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numQuantity).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvCart).EndInit();
+            panelList.ResumeLayout(false);
+            panelSearch.ResumeLayout(false);
+            panelSearch.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrders).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvOrderDetails).EndInit();
-            grpCreateOrder.ResumeLayout(false);
-            grpCreateOrder.PerformLayout();
-            grpOrderHistory.ResumeLayout(false);
-            grpOrderHistory.PerformLayout();
             ResumeLayout(false);
         }
     }

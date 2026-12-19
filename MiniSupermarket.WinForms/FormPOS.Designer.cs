@@ -119,12 +119,7 @@ namespace MiniSupermarket.WinForms
 
             btnAddBarcode.Name = "btnAddBarcode";
             btnAddBarcode.Text = "Thêm SP";
-            btnAddBarcode.BackColor = Color.FromArgb(41, 100, 180);
-            btnAddBarcode.ForeColor = Color.White;
-            btnAddBarcode.FlatStyle = FlatStyle.Flat;
-            btnAddBarcode.FlatAppearance.BorderSize = 0;
-            btnAddBarcode.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnAddBarcode.Cursor = Cursors.Hand;
+            ThemeColors.StylePrimaryButton(btnAddBarcode);
             btnAddBarcode.Location = new Point(510, 12);
             btnAddBarcode.Size = new Size(95, 32);
             btnAddBarcode.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -144,23 +139,19 @@ namespace MiniSupermarket.WinForms
             btnIncreaseQty.Text = "+ Tăng SL";
             btnIncreaseQty.Location = new Point(10, 10);
             btnIncreaseQty.Size = new Size(100, 34);
-            btnIncreaseQty.BackColor = Color.FromArgb(241, 245, 249);
-            btnIncreaseQty.FlatStyle = FlatStyle.Flat;
+            ThemeColors.StyleNeutralButton(btnIncreaseQty);
             btnIncreaseQty.Click += btnIncreaseQty_Click;
 
             btnDecreaseQty.Text = "- Giảm SL";
             btnDecreaseQty.Location = new Point(120, 10);
             btnDecreaseQty.Size = new Size(100, 34);
-            btnDecreaseQty.BackColor = Color.FromArgb(241, 245, 249);
-            btnDecreaseQty.FlatStyle = FlatStyle.Flat;
+            ThemeColors.StyleNeutralButton(btnDecreaseQty);
             btnDecreaseQty.Click += btnDecreaseQty_Click;
 
             btnRemoveItem.Text = "Xóa dòng";
             btnRemoveItem.Location = new Point(230, 10);
             btnRemoveItem.Size = new Size(100, 34);
-            btnRemoveItem.BackColor = Color.FromArgb(254, 226, 226);
-            btnRemoveItem.ForeColor = Color.FromArgb(153, 27, 27);
-            btnRemoveItem.FlatStyle = FlatStyle.Flat;
+            ThemeColors.StyleDangerButton(btnRemoveItem);
             btnRemoveItem.Click += btnRemoveItem_Click;
 
             panelCartFooter.BackColor = Color.White;
@@ -175,22 +166,12 @@ namespace MiniSupermarket.WinForms
             // 
             dgvCart.Name = "dgvCart";
             dgvCart.Dock = DockStyle.Fill;
-            dgvCart.BackgroundColor = Color.White;
-            dgvCart.BorderStyle = BorderStyle.FixedSingle;
-            dgvCart.AllowUserToAddRows = false;
-            dgvCart.AllowUserToDeleteRows = false;
-            dgvCart.ReadOnly = true;
-            dgvCart.RowHeadersVisible = false;
-            dgvCart.MultiSelect = false;
-            dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCart.ColumnHeadersHeight = 36;
-            dgvCart.RowTemplate.Height = 32;
-            dgvCart.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            ThemeColors.StyleDataGridView(dgvCart);
 
             // 
             // panelLeft
             // 
-            panelLeft.BackColor = Color.FromArgb(244, 245, 247);
+            panelLeft.BackColor = ThemeColors.ContentBg;
             panelLeft.Controls.Add(dgvCart);
             panelLeft.Controls.Add(panelCartFooter);
             panelLeft.Controls.Add(panelBarcodeTop);
@@ -215,10 +196,7 @@ namespace MiniSupermarket.WinForms
             txtCustomerPhone.Leave += txtCustomerPhone_Leave;
 
             btnFindCustomer.Text = "Tìm";
-            btnFindCustomer.BackColor = Color.FromArgb(41, 100, 180);
-            btnFindCustomer.ForeColor = Color.White;
-            btnFindCustomer.FlatStyle = FlatStyle.Flat;
-            btnFindCustomer.FlatAppearance.BorderSize = 0;
+            ThemeColors.StyleSecondaryButton(btnFindCustomer);
             btnFindCustomer.Location = new Point(238, 52);
             btnFindCustomer.Size = new Size(72, 30);
             btnFindCustomer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -301,12 +279,8 @@ namespace MiniSupermarket.WinForms
 
             btnCheckout.Name = "btnCheckout";
             btnCheckout.Text = "THANH TOÁN (F9)";
-            btnCheckout.BackColor = Color.FromArgb(21, 128, 61);
-            btnCheckout.ForeColor = Color.White;
-            btnCheckout.FlatStyle = FlatStyle.Flat;
-            btnCheckout.FlatAppearance.BorderSize = 0;
+            ThemeColors.StylePrimaryButton(btnCheckout);
             btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            btnCheckout.Cursor = Cursors.Hand;
             btnCheckout.Location = new Point(14, 268);
             btnCheckout.Size = new Size(296, 52);
             btnCheckout.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -314,12 +288,8 @@ namespace MiniSupermarket.WinForms
 
             btnClearCart.Name = "btnClearCart";
             btnClearCart.Text = "HỦY GIỎ HÀNG";
-            btnClearCart.BackColor = Color.FromArgb(185, 28, 28);
-            btnClearCart.ForeColor = Color.White;
-            btnClearCart.FlatStyle = FlatStyle.Flat;
-            btnClearCart.FlatAppearance.BorderSize = 0;
+            ThemeColors.StyleDangerButton(btnClearCart);
             btnClearCart.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnClearCart.Cursor = Cursors.Hand;
             btnClearCart.Location = new Point(14, 332);
             btnClearCart.Size = new Size(296, 42);
             btnClearCart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -342,7 +312,7 @@ namespace MiniSupermarket.WinForms
             // 
             // panelRight
             // 
-            panelRight.BackColor = Color.FromArgb(244, 245, 247);
+            panelRight.BackColor = ThemeColors.ContentBg;
             panelRight.Controls.Add(grpPayment);
             panelRight.Controls.Add(grpCustomer);
             panelRight.Dock = DockStyle.Fill;
@@ -353,7 +323,7 @@ namespace MiniSupermarket.WinForms
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = ThemeColors.ContentBg;
             ClientSize = new Size(1020, 620);
             Controls.Add(layoutMain);
             Font = new Font("Segoe UI", 9.5F);
