@@ -36,6 +36,10 @@ namespace MiniSupermarket.WinForms
         public static readonly Color NeutralBorder = Color.FromArgb(183, 228, 199);    // #B7E4C7
         public static readonly Color NeutralHoverBg = Color.FromArgb(230, 244, 235);
 
+        public static readonly Color InputBorder = Color.FromArgb(199, 229, 211);      // #C7E5D3
+        public static readonly Color InputFocusBorder = Color.FromArgb(64, 145, 108);  // #40916C
+        public static readonly Color InputReadOnlyBg = Color.FromArgb(238, 245, 240);  // #EEF5F0
+
         public static readonly Color GridHeaderBg = Color.FromArgb(82, 183, 136);      // #52B788
         public static readonly Color GridHeaderText = Color.White;
         public static readonly Color GridAltRowBg = Color.FromArgb(237, 247, 241);     // #EDF7F1
@@ -100,7 +104,7 @@ namespace MiniSupermarket.WinForms
         {
             dgv.EnableHeadersVisualStyles = false;
             dgv.BackgroundColor = Color.White;
-            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.BorderStyle = BorderStyle.None;
             dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgv.GridColor = GridLineColor;
             dgv.RowHeadersVisible = false;
@@ -110,7 +114,7 @@ namespace MiniSupermarket.WinForms
             dgv.AllowUserToAddRows = false;
             dgv.AllowUserToDeleteRows = false;
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgv.ColumnHeadersHeight = 36;
+            dgv.ColumnHeadersHeight = 38;
             dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dgv.ColumnHeadersDefaultCellStyle.BackColor = GridHeaderBg;
@@ -118,12 +122,15 @@ namespace MiniSupermarket.WinForms
             dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = GridHeaderBg;
             dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = GridHeaderText;
             dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dgv.RowTemplate.Height = 30;
+            dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dgv.RowTemplate.Height = 32;
             dgv.DefaultCellStyle.BackColor = Color.White;
             dgv.DefaultCellStyle.ForeColor = TextPrimary;
             dgv.DefaultCellStyle.SelectionBackColor = GridSelectionBg;
             dgv.DefaultCellStyle.SelectionForeColor = GridSelectionText;
             dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            dgv.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
             dgv.AlternatingRowsDefaultCellStyle.BackColor = GridAltRowBg;
             dgv.AlternatingRowsDefaultCellStyle.ForeColor = TextPrimary;
             dgv.AlternatingRowsDefaultCellStyle.SelectionBackColor = GridSelectionBg;

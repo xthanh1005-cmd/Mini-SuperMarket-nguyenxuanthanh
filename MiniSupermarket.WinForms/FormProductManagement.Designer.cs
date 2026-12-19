@@ -9,28 +9,29 @@ namespace MiniSupermarket.WinForms
         private FlowLayoutPanel flowCrud = null!;
         private Label lblCrudHeader = null!;
         private Label lblProductId = null!;
-        private TextBox txtProductId = null!;
+        private RoundedTextBox txtProductId = null!;
         private Label lblBarcode = null!;
-        private TextBox txtBarcode = null!;
+        private RoundedTextBox txtBarcode = null!;
         private Label lblProductName = null!;
-        private TextBox txtProductName = null!;
+        private RoundedTextBox txtProductName = null!;
         private Label lblCategory = null!;
-        private ComboBox cboCategory = null!;
+        private RoundedComboBox cboCategory = null!;
         private Label lblPrice = null!;
-        private TextBox txtPrice = null!;
+        private RoundedTextBox txtPrice = null!;
         private Label lblStockQuantity = null!;
-        private TextBox txtStockQuantity = null!;
+        private RoundedTextBox txtStockQuantity = null!;
         private TableLayoutPanel panelActions = null!;
-        private Button btnAdd = null!;
-        private Button btnUpdate = null!;
-        private Button btnDelete = null!;
+        private RoundedButton btnAdd = null!;
+        private RoundedButton btnUpdate = null!;
+        private RoundedButton btnDelete = null!;
 
         private Panel panelList = null!;
         private TableLayoutPanel panelSearch = null!;
-        private TextBox txtKeyword = null!;
-        private ComboBox cboFilterCategory = null!;
-        private Button btnSearch = null!;
-        private Button btnLoad = null!;
+        private RoundedTextBox txtKeyword = null!;
+        private RoundedComboBox cboFilterCategory = null!;
+        private RoundedButton btnSearch = null!;
+        private RoundedButton btnLoad = null!;
+        private RoundedPanel panelGridCard = null!;
         private DataGridView dgvProducts = null!;
 
         protected override void Dispose(bool disposing)
@@ -49,28 +50,29 @@ namespace MiniSupermarket.WinForms
             flowCrud = new FlowLayoutPanel();
             lblCrudHeader = new Label();
             lblProductId = new Label();
-            txtProductId = new TextBox();
+            txtProductId = new RoundedTextBox();
             lblBarcode = new Label();
-            txtBarcode = new TextBox();
+            txtBarcode = new RoundedTextBox();
             lblProductName = new Label();
-            txtProductName = new TextBox();
+            txtProductName = new RoundedTextBox();
             lblCategory = new Label();
-            cboCategory = new ComboBox();
+            cboCategory = new RoundedComboBox();
             lblPrice = new Label();
-            txtPrice = new TextBox();
+            txtPrice = new RoundedTextBox();
             lblStockQuantity = new Label();
-            txtStockQuantity = new TextBox();
+            txtStockQuantity = new RoundedTextBox();
             panelActions = new TableLayoutPanel();
-            btnAdd = new Button();
-            btnUpdate = new Button();
-            btnDelete = new Button();
+            btnAdd = new RoundedButton();
+            btnUpdate = new RoundedButton();
+            btnDelete = new RoundedButton();
 
             panelList = new Panel();
             panelSearch = new TableLayoutPanel();
-            txtKeyword = new TextBox();
-            cboFilterCategory = new ComboBox();
-            btnSearch = new Button();
-            btnLoad = new Button();
+            txtKeyword = new RoundedTextBox();
+            cboFilterCategory = new RoundedComboBox();
+            btnSearch = new RoundedButton();
+            btnLoad = new RoundedButton();
+            panelGridCard = new RoundedPanel();
             dgvProducts = new DataGridView();
 
             panelCrud.SuspendLayout();
@@ -78,11 +80,12 @@ namespace MiniSupermarket.WinForms
             panelActions.SuspendLayout();
             panelList.SuspendLayout();
             panelSearch.SuspendLayout();
+            panelGridCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvProducts).BeginInit();
             SuspendLayout();
 
             // 
-            // Section 2 - CRUD Form (DPI-safe FlowLayoutPanel)
+            // Section 2 - CRUD Form (Rounded + DPI-safe FlowLayoutPanel)
             // 
             lblCrudHeader.Text = "THÔNG TIN SẢN PHẨM";
             lblCrudHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
@@ -94,23 +97,24 @@ namespace MiniSupermarket.WinForms
             lblProductId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblProductId.ForeColor = ThemeColors.TextMuted;
             lblProductId.AutoSize = true;
-            lblProductId.Margin = new Padding(0, 6, 0, 3);
+            lblProductId.Margin = new Padding(0, 4, 0, 3);
 
             txtProductId.Name = "txtProductId";
-            txtProductId.Size = new Size(246, 26);
+            txtProductId.Size = new Size(246, 36);
+            txtProductId.CornerRadius = 9;
             txtProductId.Margin = new Padding(0, 0, 0, 2);
             txtProductId.ReadOnly = true;
-            txtProductId.BackColor = Color.FromArgb(238, 245, 240);
             txtProductId.PlaceholderText = "Tự động tăng";
 
             lblBarcode.Text = "Mã vạch";
             lblBarcode.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblBarcode.ForeColor = ThemeColors.TextMuted;
             lblBarcode.AutoSize = true;
-            lblBarcode.Margin = new Padding(0, 8, 0, 3);
+            lblBarcode.Margin = new Padding(0, 6, 0, 3);
 
             txtBarcode.Name = "txtBarcode";
-            txtBarcode.Size = new Size(246, 26);
+            txtBarcode.Size = new Size(246, 36);
+            txtBarcode.CornerRadius = 9;
             txtBarcode.Margin = new Padding(0, 0, 0, 2);
             txtBarcode.PlaceholderText = "Nhập mã vạch (VD: 8936...)";
 
@@ -118,10 +122,11 @@ namespace MiniSupermarket.WinForms
             lblProductName.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblProductName.ForeColor = ThemeColors.TextMuted;
             lblProductName.AutoSize = true;
-            lblProductName.Margin = new Padding(0, 8, 0, 3);
+            lblProductName.Margin = new Padding(0, 6, 0, 3);
 
             txtProductName.Name = "txtProductName";
-            txtProductName.Size = new Size(246, 26);
+            txtProductName.Size = new Size(246, 36);
+            txtProductName.CornerRadius = 9;
             txtProductName.Margin = new Padding(0, 0, 0, 2);
             txtProductName.PlaceholderText = "Nhập tên sản phẩm";
 
@@ -129,10 +134,11 @@ namespace MiniSupermarket.WinForms
             lblCategory.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblCategory.ForeColor = ThemeColors.TextMuted;
             lblCategory.AutoSize = true;
-            lblCategory.Margin = new Padding(0, 8, 0, 3);
+            lblCategory.Margin = new Padding(0, 6, 0, 3);
 
             cboCategory.Name = "cboCategory";
-            cboCategory.Size = new Size(246, 26);
+            cboCategory.Size = new Size(246, 36);
+            cboCategory.CornerRadius = 9;
             cboCategory.Margin = new Padding(0, 0, 0, 2);
             cboCategory.DropDownStyle = ComboBoxStyle.DropDownList;
 
@@ -140,10 +146,11 @@ namespace MiniSupermarket.WinForms
             lblPrice.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblPrice.ForeColor = ThemeColors.TextMuted;
             lblPrice.AutoSize = true;
-            lblPrice.Margin = new Padding(0, 8, 0, 3);
+            lblPrice.Margin = new Padding(0, 6, 0, 3);
 
             txtPrice.Name = "txtPrice";
-            txtPrice.Size = new Size(246, 26);
+            txtPrice.Size = new Size(246, 36);
+            txtPrice.CornerRadius = 9;
             txtPrice.Margin = new Padding(0, 0, 0, 2);
             txtPrice.Text = "0";
             txtPrice.PlaceholderText = "Nhập giá bán";
@@ -152,16 +159,18 @@ namespace MiniSupermarket.WinForms
             lblStockQuantity.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblStockQuantity.ForeColor = ThemeColors.TextMuted;
             lblStockQuantity.AutoSize = true;
-            lblStockQuantity.Margin = new Padding(0, 8, 0, 3);
+            lblStockQuantity.Margin = new Padding(0, 6, 0, 3);
 
             txtStockQuantity.Name = "txtStockQuantity";
-            txtStockQuantity.Size = new Size(246, 26);
+            txtStockQuantity.Size = new Size(246, 36);
+            txtStockQuantity.CornerRadius = 9;
             txtStockQuantity.Margin = new Padding(0, 0, 0, 4);
             txtStockQuantity.Text = "0";
             txtStockQuantity.PlaceholderText = "Nhập số lượng tồn";
 
             btnAdd.Name = "btnAdd";
             btnAdd.Text = "Thêm";
+            btnAdd.CornerRadius = 9;
             btnAdd.Dock = DockStyle.Fill;
             btnAdd.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StylePrimaryButton(btnAdd);
@@ -169,6 +178,7 @@ namespace MiniSupermarket.WinForms
 
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Text = "Cập nhật";
+            btnUpdate.CornerRadius = 9;
             btnUpdate.Dock = DockStyle.Fill;
             btnUpdate.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StyleSecondaryButton(btnUpdate);
@@ -176,11 +186,13 @@ namespace MiniSupermarket.WinForms
 
             btnDelete.Name = "btnDelete";
             btnDelete.Text = "Xóa";
+            btnDelete.CornerRadius = 9;
             btnDelete.Dock = DockStyle.Fill;
             btnDelete.Margin = new Padding(0);
             ThemeColors.StyleDangerButton(btnDelete);
             btnDelete.Click += btnDelete_Click;
 
+            panelActions.BackColor = ThemeColors.CrudPanelBg;
             panelActions.ColumnCount = 3;
             panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
             panelActions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
@@ -191,7 +203,7 @@ namespace MiniSupermarket.WinForms
             panelActions.Controls.Add(btnUpdate, 1, 0);
             panelActions.Controls.Add(btnDelete, 2, 0);
             panelActions.Size = new Size(246, 36);
-            panelActions.Margin = new Padding(0, 14, 0, 6);
+            panelActions.Margin = new Padding(0, 12, 0, 6);
 
             flowCrud.BackColor = ThemeColors.CrudPanelBg;
             flowCrud.Dock = DockStyle.Fill;
@@ -225,64 +237,78 @@ namespace MiniSupermarket.WinForms
             panelCrud.Controls.Add(panelCrudBorder);
 
             // 
-            // panelSearch
+            // panelSearch (Uniform 36px rounded row)
             // 
             txtKeyword.Name = "txtKeyword";
             txtKeyword.Dock = DockStyle.Fill;
-            txtKeyword.Font = new Font("Segoe UI", 10F);
-            txtKeyword.Margin = new Padding(0, 4, 8, 4);
+            txtKeyword.CornerRadius = 10;
+            txtKeyword.ShowSearchIcon = true;
+            txtKeyword.Font = new Font("Segoe UI", 9.5F);
+            txtKeyword.Margin = new Padding(0, 0, 8, 0);
             txtKeyword.PlaceholderText = "Nhập tên sản phẩm hoặc mã vạch...";
 
             cboFilterCategory.Name = "cboFilterCategory";
             cboFilterCategory.Dock = DockStyle.Fill;
+            cboFilterCategory.CornerRadius = 10;
             cboFilterCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboFilterCategory.Margin = new Padding(0, 5, 8, 4);
+            cboFilterCategory.Margin = new Padding(0, 0, 8, 0);
             cboFilterCategory.SelectedIndexChanged += cboFilterCategory_SelectedIndexChanged;
 
             btnSearch.Name = "btnSearch";
             btnSearch.Text = "Tìm kiếm";
+            btnSearch.CornerRadius = 10;
             btnSearch.Dock = DockStyle.Fill;
-            btnSearch.Margin = new Padding(0, 3, 6, 3);
+            btnSearch.Margin = new Padding(0, 0, 6, 0);
             ThemeColors.StylePrimaryButton(btnSearch);
             btnSearch.Click += btnSearch_Click;
 
             btnLoad.Name = "btnLoad";
             btnLoad.Text = "Tải lại";
+            btnLoad.CornerRadius = 10;
             btnLoad.Dock = DockStyle.Fill;
-            btnLoad.Margin = new Padding(0, 3, 0, 3);
+            btnLoad.Margin = new Padding(0);
             ThemeColors.StyleNeutralButton(btnLoad);
             btnLoad.Click += btnLoad_Click;
 
+            panelSearch.BackColor = ThemeColors.ContentBg;
             panelSearch.ColumnCount = 4;
             panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 195F));
-            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
+            panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
             panelSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 88F));
             panelSearch.RowCount = 1;
-            panelSearch.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            panelSearch.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             panelSearch.Controls.Add(txtKeyword, 0, 0);
             panelSearch.Controls.Add(cboFilterCategory, 1, 0);
             panelSearch.Controls.Add(btnSearch, 2, 0);
             panelSearch.Controls.Add(btnLoad, 3, 0);
             panelSearch.Dock = DockStyle.Top;
-            panelSearch.Height = 42;
-            panelSearch.Padding = new Padding(0, 0, 0, 6);
+            panelSearch.Height = 46;
+            panelSearch.Padding = new Padding(0, 0, 0, 10);
 
             // 
-            // dgvProducts
+            // panelGridCard (Rounded card wrapping DataGridView)
             // 
             dgvProducts.Name = "dgvProducts";
             dgvProducts.Dock = DockStyle.Fill;
             ThemeColors.StyleDataGridView(dgvProducts);
             dgvProducts.CellClick += dgvProducts_CellClick;
 
+            panelGridCard.BackColor = ThemeColors.ContentBg;
+            panelGridCard.FillColor = Color.White;
+            panelGridCard.BorderColor = ThemeColors.Divider;
+            panelGridCard.CornerRadius = 12;
+            panelGridCard.Dock = DockStyle.Fill;
+            panelGridCard.Padding = new Padding(6);
+            panelGridCard.Controls.Add(dgvProducts);
+
             // 
-            // panelList (Section 3 - Search + DataGridView)
+            // panelList (Section 3 - Search + Rounded Grid Card)
             // 
             panelList.BackColor = ThemeColors.ContentBg;
             panelList.Dock = DockStyle.Fill;
             panelList.Padding = new Padding(14, 14, 16, 16);
-            panelList.Controls.Add(dgvProducts);
+            panelList.Controls.Add(panelGridCard);
             panelList.Controls.Add(panelSearch);
 
             // 
@@ -306,7 +332,7 @@ namespace MiniSupermarket.WinForms
             panelActions.ResumeLayout(false);
             panelList.ResumeLayout(false);
             panelSearch.ResumeLayout(false);
-            panelSearch.PerformLayout();
+            panelGridCard.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvProducts).EndInit();
             ResumeLayout(false);
         }

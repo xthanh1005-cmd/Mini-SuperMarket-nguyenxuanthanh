@@ -8,18 +8,19 @@ namespace MiniSupermarket.WinForms
         private Panel panelSidebarBorder = null!;
         private Label lblLogo = null!;
         private FlowLayoutPanel panelMenuItems = null!;
-        private Button btnPOS = null!;
-        private Button btnCategory = null!;
-        private Button btnProduct = null!;
-        private Button btnCustomer = null!;
-        private Button btnReports = null!;
-        private Button btnUserManage = null!;
-        private Button btnOrderManage = null!;
-        private Button btnOrderDetailManage = null!;
-        private Panel panelUserFooter = null!;
+        private RoundedButton btnPOS = null!;
+        private RoundedButton btnCategory = null!;
+        private RoundedButton btnProduct = null!;
+        private RoundedButton btnCustomer = null!;
+        private RoundedButton btnReports = null!;
+        private RoundedButton btnUserManage = null!;
+        private RoundedButton btnOrderManage = null!;
+        private RoundedButton btnOrderDetailManage = null!;
+        private Panel panelUserFooterHost = null!;
+        private RoundedPanel panelUserFooter = null!;
         private Label lblFooterCaption = null!;
         private Label lblFooterUser = null!;
-        private Button btnLogout = null!;
+        private RoundedButton btnLogout = null!;
 
         private Panel panelTopHeader = null!;
         private Panel panelHeaderBorder = null!;
@@ -43,18 +44,19 @@ namespace MiniSupermarket.WinForms
             panelSidebarBorder = new Panel();
             lblLogo = new Label();
             panelMenuItems = new FlowLayoutPanel();
-            btnPOS = new Button();
-            btnCategory = new Button();
-            btnProduct = new Button();
-            btnCustomer = new Button();
-            btnReports = new Button();
-            btnUserManage = new Button();
-            btnOrderManage = new Button();
-            btnOrderDetailManage = new Button();
-            panelUserFooter = new Panel();
+            btnPOS = new RoundedButton();
+            btnCategory = new RoundedButton();
+            btnProduct = new RoundedButton();
+            btnCustomer = new RoundedButton();
+            btnReports = new RoundedButton();
+            btnUserManage = new RoundedButton();
+            btnOrderManage = new RoundedButton();
+            btnOrderDetailManage = new RoundedButton();
+            panelUserFooterHost = new Panel();
+            panelUserFooter = new RoundedPanel();
             lblFooterCaption = new Label();
             lblFooterUser = new Label();
-            btnLogout = new Button();
+            btnLogout = new RoundedButton();
             panelTopHeader = new Panel();
             panelHeaderBorder = new Panel();
             lblTitle = new Label();
@@ -63,6 +65,7 @@ namespace MiniSupermarket.WinForms
 
             panelSidebar.SuspendLayout();
             panelMenuItems.SuspendLayout();
+            panelUserFooterHost.SuspendLayout();
             panelUserFooter.SuspendLayout();
             panelTopHeader.SuspendLayout();
             SuspendLayout();
@@ -76,13 +79,13 @@ namespace MiniSupermarket.WinForms
             lblLogo.ForeColor = ThemeColors.SidebarText;
             lblLogo.Location = new Point(0, 0);
             lblLogo.Name = "lblLogo";
-            lblLogo.Padding = new Padding(8, 6, 8, 6);
+            lblLogo.Padding = new Padding(8, 8, 8, 6);
             lblLogo.Size = new Size(229, 76);
             lblLogo.Text = "🌿 Hệ thống Cửa hàng\nThực phẩm Sạch Organic Farm";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
 
             // 
-            // Helper layout for menu buttons
+            // Menu buttons (RoundedButton - no dotted focus cues)
             // 
             ConfigureSidebarButton(btnPOS, "btnPOS", "🛒  Bán hàng (POS)", 0, btnPOS_Click);
             ConfigureSidebarButton(btnCategory, "btnCategory", "📁  Quản lý Danh mục", 1, btnCategory_Click);
@@ -109,13 +112,14 @@ namespace MiniSupermarket.WinForms
             panelMenuItems.Dock = DockStyle.Fill;
             panelMenuItems.FlowDirection = FlowDirection.TopDown;
             panelMenuItems.Name = "panelMenuItems";
-            panelMenuItems.Padding = new Padding(0, 8, 0, 8);
+            panelMenuItems.Padding = new Padding(0, 6, 0, 8);
             panelMenuItems.WrapContents = false;
 
             // 
             // lblFooterCaption
             // 
             lblFooterCaption.AutoSize = true;
+            lblFooterCaption.BackColor = ThemeColors.SidebarFooterBg;
             lblFooterCaption.Dock = DockStyle.Top;
             lblFooterCaption.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
             lblFooterCaption.ForeColor = ThemeColors.TextMuted;
@@ -127,6 +131,7 @@ namespace MiniSupermarket.WinForms
             // lblFooterUser
             // 
             lblFooterUser.AutoSize = false;
+            lblFooterUser.BackColor = ThemeColors.SidebarFooterBg;
             lblFooterUser.Dock = DockStyle.Fill;
             lblFooterUser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblFooterUser.ForeColor = ThemeColors.SidebarText;
@@ -139,6 +144,7 @@ namespace MiniSupermarket.WinForms
             // btnLogout
             // 
             btnLogout.BackColor = Color.White;
+            btnLogout.CornerRadius = 9;
             btnLogout.Cursor = Cursors.Hand;
             btnLogout.Dock = DockStyle.Bottom;
             btnLogout.FlatAppearance.BorderColor = ThemeColors.PrimaryGreen;
@@ -155,16 +161,25 @@ namespace MiniSupermarket.WinForms
             btnLogout.Click += btnLogout_Click;
 
             // 
-            // panelUserFooter (Dock order: Fill -> Bottom -> Top)
+            // panelUserFooter (Rounded card inside Sidebar footer)
             // 
-            panelUserFooter.BackColor = ThemeColors.SidebarFooterBg;
+            panelUserFooter.BackColor = ThemeColors.SidebarBg;
+            panelUserFooter.FillColor = ThemeColors.SidebarFooterBg;
+            panelUserFooter.BorderColor = ThemeColors.SidebarBorder;
+            panelUserFooter.CornerRadius = 12;
             panelUserFooter.Controls.Add(lblFooterUser);
             panelUserFooter.Controls.Add(btnLogout);
             panelUserFooter.Controls.Add(lblFooterCaption);
-            panelUserFooter.Dock = DockStyle.Bottom;
-            panelUserFooter.Height = 122;
+            panelUserFooter.Dock = DockStyle.Fill;
             panelUserFooter.Name = "panelUserFooter";
             panelUserFooter.Padding = new Padding(12, 10, 12, 12);
+
+            panelUserFooterHost.BackColor = ThemeColors.SidebarBg;
+            panelUserFooterHost.Controls.Add(panelUserFooter);
+            panelUserFooterHost.Dock = DockStyle.Bottom;
+            panelUserFooterHost.Height = 136;
+            panelUserFooterHost.Name = "panelUserFooterHost";
+            panelUserFooterHost.Padding = new Padding(8, 4, 8, 10);
 
             // 
             // panelSidebarBorder
@@ -179,7 +194,7 @@ namespace MiniSupermarket.WinForms
             // 
             panelSidebar.BackColor = ThemeColors.SidebarBg;
             panelSidebar.Controls.Add(panelMenuItems);
-            panelSidebar.Controls.Add(panelUserFooter);
+            panelSidebar.Controls.Add(panelUserFooterHost);
             panelSidebar.Controls.Add(lblLogo);
             panelSidebar.Controls.Add(panelSidebarBorder);
             panelSidebar.Dock = DockStyle.Left;
@@ -244,7 +259,6 @@ namespace MiniSupermarket.WinForms
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1280, 720);
             MinimumSize = new Size(1100, 650);
-            // Thứ tự Add đảm bảo Dock đúng chuẩn: Sidebar (Left) -> TopHeader (Top) -> MainContent (Fill)
             Controls.Add(panelMainContent);
             Controls.Add(panelTopHeader);
             Controls.Add(panelSidebar);
@@ -256,29 +270,32 @@ namespace MiniSupermarket.WinForms
 
             panelSidebar.ResumeLayout(false);
             panelMenuItems.ResumeLayout(false);
+            panelUserFooterHost.ResumeLayout(false);
             panelUserFooter.ResumeLayout(false);
+            panelUserFooter.PerformLayout();
             panelTopHeader.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         private static void ConfigureSidebarButton(
-            Button btn,
+            RoundedButton btn,
             string name,
             string text,
             int tabIndex,
             EventHandler clickHandler)
         {
             btn.BackColor = ThemeColors.SidebarBg;
+            btn.CornerRadius = 10;
             btn.Cursor = Cursors.Hand;
             btn.FlatAppearance.BorderSize = 0;
             btn.FlatAppearance.MouseOverBackColor = ThemeColors.SidebarHoverBg;
             btn.FlatStyle = FlatStyle.Flat;
             btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btn.ForeColor = ThemeColors.SidebarText;
-            btn.Margin = new Padding(6, 2, 6, 2);
+            btn.Margin = new Padding(8, 2, 8, 2);
             btn.Name = name;
-            btn.Padding = new Padding(12, 0, 0, 0);
-            btn.Size = new Size(217, 42);
+            btn.Padding = new Padding(12, 0, 8, 0);
+            btn.Size = new Size(213, 40);
             btn.TabIndex = tabIndex;
             btn.Text = text;
             btn.TextAlign = ContentAlignment.MiddleLeft;

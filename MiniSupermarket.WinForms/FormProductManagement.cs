@@ -119,11 +119,7 @@ namespace MiniSupermarket.WinForms
                     ?? new List<ProductDto>();
 
                 dgvProducts.DataSource = products;
-
-                if (dgvProducts.Columns["Price"] is DataGridViewColumn priceCol)
-                {
-                    priceCol.DefaultCellStyle.Format = "N0";
-                }
+                FormatProductsGrid();
             }
             catch (Exception ex)
             {
@@ -132,6 +128,46 @@ namespace MiniSupermarket.WinForms
                     "Lỗi kết nối",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        // Định dạng tiêu đề tiếng Việt và độ rộng cột cho lưới sản phẩm
+        private void FormatProductsGrid()
+        {
+            if (dgvProducts.Columns["ProductId"] is DataGridViewColumn colId)
+            {
+                colId.HeaderText = "Mã SP";
+                colId.FillWeight = 52;
+            }
+            if (dgvProducts.Columns["Barcode"] is DataGridViewColumn colBarcode)
+            {
+                colBarcode.HeaderText = "Mã vạch";
+                colBarcode.FillWeight = 118;
+            }
+            if (dgvProducts.Columns["ProductName"] is DataGridViewColumn colName)
+            {
+                colName.HeaderText = "Tên sản phẩm";
+                colName.FillWeight = 175;
+            }
+            if (dgvProducts.Columns["Price"] is DataGridViewColumn colPrice)
+            {
+                colPrice.HeaderText = "Giá bán";
+                colPrice.DefaultCellStyle.Format = "N0";
+                colPrice.FillWeight = 78;
+            }
+            if (dgvProducts.Columns["StockQuantity"] is DataGridViewColumn colStock)
+            {
+                colStock.HeaderText = "Tồn kho";
+                colStock.FillWeight = 62;
+            }
+            if (dgvProducts.Columns["CategoryId"] is DataGridViewColumn colCatId)
+            {
+                colCatId.Visible = false;
+            }
+            if (dgvProducts.Columns["CategoryName"] is DataGridViewColumn colCatName)
+            {
+                colCatName.HeaderText = "Nhóm hàng";
+                colCatName.FillWeight = 120;
             }
         }
 
@@ -381,11 +417,7 @@ namespace MiniSupermarket.WinForms
                     ?? new List<ProductDto>();
 
                 dgvProducts.DataSource = result;
-
-                if (dgvProducts.Columns["Price"] is DataGridViewColumn priceCol)
-                {
-                    priceCol.DefaultCellStyle.Format = "N0";
-                }
+                FormatProductsGrid();
 
                 if (result.Count == 0)
                 {

@@ -277,6 +277,24 @@ namespace MiniSupermarket.WinForms
             }
         }
 
+        private void btnCashExact_Click(object? sender, EventArgs e)
+        {
+            decimal total = _cart.Sum(x => x.TotalPrice);
+            txtCashReceived.Text = ((long)Math.Ceiling(total)).ToString(CultureInfo.InvariantCulture);
+            txtCashReceived.SelectionStart = txtCashReceived.Text.Length;
+        }
+
+        private void btnCash50k_Click(object? sender, EventArgs e) => SetQuickCash(50000);
+        private void btnCash100k_Click(object? sender, EventArgs e) => SetQuickCash(100000);
+        private void btnCash200k_Click(object? sender, EventArgs e) => SetQuickCash(200000);
+        private void btnCash500k_Click(object? sender, EventArgs e) => SetQuickCash(500000);
+
+        private void SetQuickCash(long amount)
+        {
+            txtCashReceived.Text = amount.ToString(CultureInfo.InvariantCulture);
+            txtCashReceived.SelectionStart = txtCashReceived.Text.Length;
+        }
+
         private void txtCashReceived_TextChanged(object? sender, EventArgs e)
         {
             if (_isFormattingCash) return;

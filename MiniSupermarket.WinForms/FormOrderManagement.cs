@@ -105,27 +105,47 @@ namespace MiniSupermarket.WinForms
         private void FormatOrdersGrid()
         {
             if (dgvOrders.Columns["OrderId"] is DataGridViewColumn colId)
+            {
                 colId.HeaderText = "Mã HĐ";
+                colId.FillWeight = 72;
+            }
             if (dgvOrders.Columns["OrderDate"] is DataGridViewColumn colDate)
             {
                 colDate.HeaderText = "Ngày lập";
                 colDate.DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                colDate.FillWeight = 104;
             }
             if (dgvOrders.Columns["CustomerName"] is DataGridViewColumn colCust)
+            {
                 colCust.HeaderText = "Khách hàng";
+                colCust.FillWeight = 112;
+            }
             if (dgvOrders.Columns["StaffName"] is DataGridViewColumn colStaff)
+            {
                 colStaff.HeaderText = "Nhân viên";
+                colStaff.FillWeight = 98;
+            }
             if (dgvOrders.Columns["ItemCount"] is DataGridViewColumn colCount)
+            {
                 colCount.HeaderText = "Số SP";
+                colCount.FillWeight = 66;
+            }
             if (dgvOrders.Columns["TotalAmount"] is DataGridViewColumn colTotal)
             {
                 colTotal.HeaderText = "Tổng tiền";
                 colTotal.DefaultCellStyle.Format = "N0";
+                colTotal.FillWeight = 82;
             }
             if (dgvOrders.Columns["Status"] is DataGridViewColumn colStatus)
+            {
                 colStatus.HeaderText = "Trạng thái";
+                colStatus.FillWeight = 84;
+            }
             if (dgvOrders.Columns["Note"] is DataGridViewColumn colNote)
+            {
                 colNote.HeaderText = "Ghi chú";
+                colNote.FillWeight = 92;
+            }
         }
 
         private void dgvOrders_CellClick(object? sender, DataGridViewCellEventArgs e)
