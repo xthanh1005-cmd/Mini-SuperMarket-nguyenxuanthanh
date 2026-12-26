@@ -45,6 +45,9 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddSwaggerGen(options =>
 {
+    // Tránh lỗi trùng schemaId khi 2 class khác namespace/nested class có cùng tên (VD: CheckoutRequestDto)
+    options.CustomSchemaIds(type => type.FullName?.Replace("+", "."));
+
     // Khai báo cơ chế xác thực JWT Bearer
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
@@ -75,20 +78,6 @@ builder.Services.AddSwaggerGen(options =>
 
 // Khởi tạo ứng dụng
 var app = builder.Build();
-
-// Tự động áp dụng EF Core Migrations khi khởi động API
-using (var scope = app.Services.CreateScope())
-{
-    try
-    {
-        var db = scope.ServiceProvider.GetRequiredService<SupermarketDbContext>();
-        db.Database.Migrate();
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"[Migration Error] Không thể tự động migrate database: {ex.Message}");
-    }
-}
 
 // Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
